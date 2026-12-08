@@ -1,10 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { FatalCode } from '@retro/shared';
+import { animateTo } from '../board/camera.ts';
 import { Board } from '../board/Board.tsx';
+import { AmbientLayer } from '../fx/AmbientLayer.tsx';
+import { THEME_FX } from '../fx/themes.ts';
+import { loadStickerManifest } from '../lib/stickers.ts';
 import type { Identity } from '../lib/identity.ts';
 import { navigate } from '../lib/router.ts';
+import { PickerHost } from '../picker/PickerHost.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
-import { useRoomStore } from '../room/store.ts';
+import { selectIsHost, useRoomStore } from '../room/store.ts';
+import { selectLite, startFpsMonitor, toast, useUi } from '../room/ui.ts';
+import { ChatInput } from '../ui/ChatInput.tsx';
+import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
+import { HostPanel } from '../ui/HostPanel.tsx';
+import { MoodWidget } from '../ui/MoodWidget.tsx';
+import { RevealOverlay } from '../ui/RevealOverlay.tsx';
+import { Spotlight } from '../ui/Spotlight.tsx';
+import { StatusBar } from '../ui/StatusBar.tsx';
+import { StickerTray } from '../ui/StickerTray.tsx';
+import { Toasts } from '../ui/Toasts.tsx';
+import { Toolbar } from '../ui/Toolbar.tsx';
 import { TopBar } from '../ui/TopBar.tsx';
 import { ProfileForm } from './ProfileForm.tsx';
 
@@ -19,8 +35,30 @@ const FATAL_TEXT: Record<FatalCode, [string, string, string]> = {
 export function RoomView(props: { identity: Identity; onIdentityChange: (i: Identity) => void }) {
   const status = useRoomStore((s) => s.status);
   const fatal = useRoomStore((s) => s.fatal);
-  const { updateProfile } = useRoom();
+  const ready = useRoomStore((s) => !!s.room);
+  const theme = useRoomStore((s) => s.room?.theme ?? 'everyday');
+  const isHost = useRoomStore(selectIsHost);
+  const picking = useRoomStore((s) => !!s.room?.pick);
+  const lite = useUi(selectLite);
+  const ambientOn = useUi((s) => s.ambientOn);
+  const { updateProfile, connection } = useRoom();
   const [editingProfile, setEditingProfile] = useState(false);
+
+  useEffect(() => {
+    void loadStickerManifest();
+    return startFpsMonitor();
+  }, []);
+
+  // Summon: host ดึง viewport ทุกคนมาที่จุดเดียวกัน
+  useEffect(
+    () =>
+      connection.on('fx', (m) => {
+        if (m.kind !== 'summon') return;
+        animateTo(m.x, m.y, m.zoom);
+        toast('📍 Host เรียกทุกคนมาดูตรงนี้');
+      }),
+    [connection],
+  );
 
   if (status === 'fatal' && fatal) {
     const [emoji, title, desc] = FATAL_TEXT[fatal];
@@ -38,13 +76,34 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
     );
   }
 
+  const fx = THEME_FX[theme];
   return (
-    <div className="room">
-      <Board />
+    <div className={`room ${picking ? 'picking' : ''} ${lite ? 'lite' : ''}`} data-theme={theme}>
+      {ready && <Board />}
+      {fx.ambient && ambientOn && !lite && <AmbientLayer kind={fx.ambient} />}
+      {fx.lights && <div className="string-lights" aria-hidden />}
       <TopBar onEditProfile={() => setEditingProfile(true)} />
-      {status !== 'open' && (
-        <div className="conn-banner">{status === 'connecting' ? 'กำลังเชื่อมต่อ…' : 'กำลังเชื่อมต่อใหม่…'}</div>
+      <StatusBar />
+      {ready && (
+        <>
+          <Toolbar />
+          <StickerTray />
+          <MoodWidget />
+          {isHost && <HostPanel />}
+          <ErrorBoundary label="spotlight">
+            <Spotlight />
+          </ErrorBoundary>
+          <ErrorBoundary label="reveal">
+            <RevealOverlay />
+          </ErrorBoundary>
+          <ErrorBoundary label="picker">
+            <PickerHost />
+          </ErrorBoundary>
+          <ChatInput />
+        </>
       )}
+      <Toasts />
+      {status !== 'open' && <div className="conn-banner">{status === 'connecting' ? 'กำลังเชื่อมต่อ…' : 'กำลังเชื่อมต่อใหม่…'}</div>}
       {editingProfile && (
         <div className="modal-backdrop" onClick={() => setEditingProfile(false)}>
           <div className="card modal" onClick={(e) => e.stopPropagation()}>

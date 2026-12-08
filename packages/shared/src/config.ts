@@ -33,8 +33,8 @@ export const USER_ID_LENGTH = 16;
 export const USER_SECRET_LENGTH = 32;
 
 // --- Rate limit ต่อ connection (token bucket) ---
-export const RATE_LIMIT_BURST = 60;
-export const RATE_LIMIT_PER_SEC = 40;
+export const RATE_LIMIT_BURST = 120;
+export const RATE_LIMIT_PER_SEC = 60;
 
 // --- Clock sync ---
 export const CLOCK_SYNC_SAMPLES = 5;
@@ -51,3 +51,40 @@ export type FatalCode = keyof typeof CLOSE;
 export const FATAL_BY_CODE: Record<number, FatalCode> = Object.fromEntries(
   Object.entries(CLOSE).map(([k, v]) => [v, k as FatalCode]),
 );
+
+// --- บอร์ด / โน๊ต ---
+export const NOTE_W = 200;
+export const NOTE_H = 170;
+export const MAX_NOTES_TOTAL = 2_000;
+export const MAX_STICKERS_TOTAL = 3_000;
+export const NOTE_TEXT_DEBOUNCE_MS = 300;
+export const DRAG_HZ = 20;
+export const TYPING_THROTTLE_MS = 1_000;
+export const STICKER_SIZE = 96;
+export const STICKER_SCALE_MIN = 0.4;
+export const STICKER_SCALE_MAX = 3;
+
+// --- คอลัมน์ template (board coords) ---
+export const COLUMN_W = 560;
+export const COLUMN_GAP = 48;
+export const COLUMN_H = 1_800;
+export const COLUMN_HEADER_H = 96;
+
+// --- Phase / effects ---
+export const REVEAL_COUNTDOWN_MS = 3_000;
+export const PICK_LEAD_MS = 400;
+export const REACTION_MAX_ON_SCREEN = 30;
+export const REACTION_LIFE_MS = 1_500;
+export const CHAT_LIFE_MS = 5_000;
+export const REACT_PER_SEC = 8;
+export const STORAGE_FLUSH_MS = 1_500;
+export const TIMER_MAX_SECONDS = 60 * 60;
+export const MAX_VOTES_PER_PERSON = 20;
+
+// --- Lite mode ---
+export const LITE_FPS_THRESHOLD = 40;
+export const LITE_FPS_WINDOW_MS = 3_000;
+export const AMBIENT_MAX_PARTICLES = 150;
+export const ANIMATED_STICKERS_MAX = 10;
+/** ความยาวแอนิเมชันสุ่มคนพูด ก่อนเริ่มนับเวลาพูด */
+export const PICK_ANIM_MS = 6_000;

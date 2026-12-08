@@ -1,4 +1,5 @@
 import {
+  CHAT_LIFE_MS,
   CURSOR_CULL_THRESHOLD,
   CURSOR_HIDE_MS,
   CURSOR_LABEL_FADE_MS,
@@ -73,6 +74,20 @@ export class CursorRenderer {
       c.ty = d[i + 2]!;
       c.lastMove = now;
     }
+  }
+
+  /** cursor chat: ข้อความลอยข้าง cursor ของคนนั้น หายเองใน CHAT_LIFE_MS */
+  showChat(n: number, text: string): void {
+    const c = this.cursors.get(n);
+    if (!c) return;
+    c.el.querySelector('.cursor-chat')?.remove();
+    const bubble = document.createElement('div');
+    bubble.className = 'cursor-chat';
+    bubble.textContent = text;
+    bubble.style.background = c.label.style.background;
+    c.el.appendChild(bubble);
+    c.lastMove = performance.now();
+    setTimeout(() => bubble.remove(), CHAT_LIFE_MS);
   }
 
   removeUser(userId: string): void {

@@ -12,4 +12,6 @@ export default defineConfig({
     },
   },
   build: { target: 'es2022' },
+  // optimize ล่วงหน้า กัน dev server reload หน้าเว็บตอนเจอ dynamic import ครั้งแรก
+  optimizeDeps: { include: ['three', 'three/addons/geometries/RoundedBoxGeometry.js', 'canvas-confetti', 'qrcode-generator', 'zustand/react/shallow'] },
 });

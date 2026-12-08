@@ -1,0 +1,944 @@
+{
+ "credit": "Microsoft Fluent Emoji (MIT) — https://github.com/microsoft/fluentui-emoji",
+ "packs": [
+  {
+   "id": "yearend",
+   "name": "ส่งท้ายปี",
+   "icon": "yearend/fireworks.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "yearend/fireworks",
+     "file": "yearend/fireworks.svg",
+     "tags": [
+      "พลุ",
+      "ปีใหม่",
+      "new",
+      "year"
+     ]
+    },
+    {
+     "key": "yearend/gift",
+     "file": "yearend/gift.svg",
+     "tags": [
+      "ของขวัญ",
+      "gift"
+     ]
+    },
+    {
+     "key": "yearend/cheers",
+     "file": "yearend/cheers.svg",
+     "tags": [
+      "ชน",
+      "แก้ว",
+      "cheers"
+     ]
+    },
+    {
+     "key": "yearend/snowman",
+     "file": "yearend/snowman.svg",
+     "tags": [
+      "หิมะ",
+      "snowman"
+     ]
+    },
+    {
+     "key": "yearend/tree",
+     "file": "yearend/tree.svg",
+     "tags": [
+      "คริสต์มาส",
+      "ต้นไม้"
+     ]
+    },
+    {
+     "key": "yearend/ang-pao",
+     "file": "yearend/ang-pao.svg",
+     "tags": [
+      "อั่งเปา",
+      "ซอง"
+     ]
+    },
+    {
+     "key": "yearend/champagne",
+     "file": "yearend/champagne.svg",
+     "tags": [
+      "แชมเปญ",
+      "ฉลอง"
+     ]
+    },
+    {
+     "key": "yearend/sparkles",
+     "file": "yearend/sparkles.svg",
+     "tags": [
+      "ประกาย",
+      "วิ้ง"
+     ]
+    },
+    {
+     "key": "yearend/midnight",
+     "file": "yearend/midnight.svg",
+     "tags": [
+      "เที่ยงคืน",
+      "นาฬิกา",
+      "เคาต์ดาวน์"
+     ]
+    },
+    {
+     "key": "yearend/calendar",
+     "file": "yearend/calendar.svg",
+     "tags": [
+      "ปฏิทิน",
+      "calendar"
+     ]
+    },
+    {
+     "key": "yearend/party-popper",
+     "file": "yearend/party-popper.svg",
+     "tags": [
+      "ปาร์ตี้",
+      "ฉลอง"
+     ]
+    },
+    {
+     "key": "yearend/confetti",
+     "file": "yearend/confetti.svg",
+     "tags": [
+      "ฉลอง",
+      "confetti"
+     ]
+    },
+    {
+     "key": "yearend/sparkler",
+     "file": "yearend/sparkler.svg",
+     "tags": [
+      "ไฟเย็น"
+     ]
+    },
+    {
+     "key": "yearend/glowing-star",
+     "file": "yearend/glowing-star.svg",
+     "tags": [
+      "ดาว",
+      "star"
+     ]
+    },
+    {
+     "key": "yearend/balloon",
+     "file": "yearend/balloon.svg",
+     "tags": [
+      "ลูกโป่ง"
+     ]
+    },
+    {
+     "key": "yearend/ribbon",
+     "file": "yearend/ribbon.svg",
+     "tags": [
+      "โบว์"
+     ]
+    },
+    {
+     "key": "yearend/snowflake",
+     "file": "yearend/snowflake.svg",
+     "tags": [
+      "หิมะ",
+      "เกล็ด"
+     ]
+    },
+    {
+     "key": "yearend/bell",
+     "file": "yearend/bell.svg",
+     "tags": [
+      "ระฆัง",
+      "กระดิ่ง"
+     ]
+    },
+    {
+     "key": "yearend/trophy",
+     "file": "yearend/trophy.svg",
+     "tags": [
+      "ถ้วย",
+      "รางวัล",
+      "ภูมิใจ"
+     ]
+    },
+    {
+     "key": "yearend/dart",
+     "file": "yearend/dart.svg",
+     "tags": [
+      "เป้าหมาย",
+      "goal"
+     ]
+    },
+    {
+     "key": "label/happy-new-year",
+     "label": "Happy New Year 🎉",
+     "color": "#C08A1E",
+     "tags": [
+      "Happy New Year 🎉"
+     ]
+    },
+    {
+     "key": "label/better-next-year",
+     "label": "ปีหน้าปังกว่าเดิม",
+     "color": "#D6336C",
+     "tags": [
+      "ปีหน้าปังกว่าเดิม"
+     ]
+    },
+    {
+     "key": "label/thanks-all-year",
+     "label": "ขอบคุณที่อยู่ด้วยกันทั้งปี",
+     "color": "#7048E8",
+     "tags": [
+      "ขอบคุณที่อยู่ด้วยกันทั้งปี"
+     ]
+    },
+    {
+     "key": "label/hello-2027",
+     "label": "2027 มาเลย!",
+     "color": "#0C8599",
+     "tags": [
+      "2027 มาเลย!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "retro",
+   "name": "Retro",
+   "icon": "retro/fire.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "retro/fire",
+     "file": "retro/fire.svg",
+     "tags": [
+      "ปัง",
+      "hot",
+      "fire"
+     ]
+    },
+    {
+     "key": "retro/bug",
+     "file": "retro/bug.svg",
+     "tags": [
+      "บั๊ก",
+      "bug"
+     ]
+    },
+    {
+     "key": "retro/extinguisher",
+     "file": "retro/extinguisher.svg",
+     "tags": [
+      "ดับไฟ"
+     ]
+    },
+    {
+     "key": "retro/idea",
+     "file": "retro/idea.svg",
+     "tags": [
+      "ไอเดีย",
+      "idea"
+     ]
+    },
+    {
+     "key": "retro/thanks",
+     "file": "retro/thanks.svg",
+     "tags": [
+      "ขอบคุณ",
+      "thanks"
+     ]
+    },
+    {
+     "key": "retro/warning",
+     "file": "retro/warning.svg",
+     "tags": [
+      "ระวัง"
+     ]
+    },
+    {
+     "key": "retro/rocket",
+     "file": "retro/rocket.svg",
+     "tags": [
+      "shipped",
+      "ปล่อย"
+     ]
+    },
+    {
+     "key": "retro/blocker",
+     "file": "retro/blocker.svg",
+     "tags": [
+      "blocker",
+      "ติด"
+     ]
+    },
+    {
+     "key": "retro/late",
+     "file": "retro/late.svg",
+     "tags": [
+      "ไม่ทัน",
+      "deadline"
+     ]
+    },
+    {
+     "key": "retro/hundred",
+     "file": "retro/hundred.svg",
+     "tags": [
+      "100",
+      "เต็ม"
+     ]
+    },
+    {
+     "key": "retro/done",
+     "file": "retro/done.svg",
+     "tags": [
+      "เสร็จ",
+      "done"
+     ]
+    },
+    {
+     "key": "retro/no",
+     "file": "retro/no.svg",
+     "tags": [
+      "ไม่",
+      "no"
+     ]
+    },
+    {
+     "key": "retro/thinking",
+     "file": "retro/thinking.svg",
+     "tags": [
+      "คิด",
+      "สงสัย"
+     ]
+    },
+    {
+     "key": "retro/tools",
+     "file": "retro/tools.svg",
+     "tags": [
+      "แก้",
+      "fix"
+     ]
+    },
+    {
+     "key": "retro/up",
+     "file": "retro/up.svg",
+     "tags": [
+      "ดีขึ้น",
+      "up"
+     ]
+    },
+    {
+     "key": "retro/down",
+     "file": "retro/down.svg",
+     "tags": [
+      "แย่ลง",
+      "down"
+     ]
+    },
+    {
+     "key": "retro/slow",
+     "file": "retro/slow.svg",
+     "tags": [
+      "ช้า",
+      "slow"
+     ]
+    },
+    {
+     "key": "retro/fast",
+     "file": "retro/fast.svg",
+     "tags": [
+      "เร็ว",
+      "ไว"
+     ]
+    },
+    {
+     "key": "retro/construction",
+     "file": "retro/construction.svg",
+     "tags": [
+      "กำลังทำ",
+      "wip"
+     ]
+    },
+    {
+     "key": "retro/magnifier",
+     "file": "retro/magnifier.svg",
+     "tags": [
+      "สืบ",
+      "ตรวจ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reactions",
+   "name": "Reactions",
+   "icon": "reactions/heart.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "reactions/heart",
+     "file": "reactions/heart.svg",
+     "tags": [
+      "รัก",
+      "heart"
+     ]
+    },
+    {
+     "key": "reactions/thumbs-up",
+     "file": "reactions/thumbs-up.svg",
+     "tags": [
+      "ดี",
+      "like"
+     ]
+    },
+    {
+     "key": "reactions/lol",
+     "file": "reactions/lol.svg",
+     "tags": [
+      "ขำ",
+      "ฮา"
+     ]
+    },
+    {
+     "key": "reactions/wow",
+     "file": "reactions/wow.svg",
+     "tags": [
+      "ว้าว",
+      "wow"
+     ]
+    },
+    {
+     "key": "reactions/clap",
+     "file": "reactions/clap.svg",
+     "tags": [
+      "ปรบมือ"
+     ]
+    },
+    {
+     "key": "reactions/cry",
+     "file": "reactions/cry.svg",
+     "tags": [
+      "เศร้า",
+      "ร้องไห้"
+     ]
+    },
+    {
+     "key": "reactions/love",
+     "file": "reactions/love.svg",
+     "tags": [
+      "ชอบ",
+      "love"
+     ]
+    },
+    {
+     "key": "reactions/party",
+     "file": "reactions/party.svg",
+     "tags": [
+      "ปาร์ตี้"
+     ]
+    },
+    {
+     "key": "reactions/star-struck",
+     "file": "reactions/star-struck.svg",
+     "tags": [
+      "ตื่นเต้น"
+     ]
+    },
+    {
+     "key": "reactions/scream",
+     "file": "reactions/scream.svg",
+     "tags": [
+      "กลัว",
+      "ตกใจ"
+     ]
+    },
+    {
+     "key": "reactions/mind-blown",
+     "file": "reactions/mind-blown.svg",
+     "tags": [
+      "งง",
+      "ระเบิด"
+     ]
+    },
+    {
+     "key": "reactions/cool",
+     "file": "reactions/cool.svg",
+     "tags": [
+      "เท่",
+      "cool"
+     ]
+    },
+    {
+     "key": "reactions/hug",
+     "file": "reactions/hug.svg",
+     "tags": [
+      "กอด"
+     ]
+    },
+    {
+     "key": "reactions/please",
+     "file": "reactions/please.svg",
+     "tags": [
+      "ขอร้อง"
+     ]
+    },
+    {
+     "key": "reactions/hooray",
+     "file": "reactions/hooray.svg",
+     "tags": [
+      "เย้"
+     ]
+    },
+    {
+     "key": "reactions/melting",
+     "file": "reactions/melting.svg",
+     "tags": [
+      "ละลาย",
+      "เหนื่อย"
+     ]
+    },
+    {
+     "key": "reactions/salute",
+     "file": "reactions/salute.svg",
+     "tags": [
+      "รับทราบ"
+     ]
+    },
+    {
+     "key": "reactions/touched",
+     "file": "reactions/touched.svg",
+     "tags": [
+      "ซึ้ง"
+     ]
+    },
+    {
+     "key": "reactions/grin",
+     "file": "reactions/grin.svg",
+     "tags": [
+      "ยิ้ม"
+     ]
+    },
+    {
+     "key": "reactions/sleepy",
+     "file": "reactions/sleepy.svg",
+     "tags": [
+      "ง่วง",
+      "นอน"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": "สัตว์น่ารัก",
+   "icon": "animals/cat.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "animals/cat",
+     "file": "animals/cat.svg",
+     "tags": [
+      "แมว",
+      "cat"
+     ]
+    },
+    {
+     "key": "animals/dog",
+     "file": "animals/dog.svg",
+     "tags": [
+      "หมา",
+      "dog"
+     ]
+    },
+    {
+     "key": "animals/dino",
+     "file": "animals/dino.svg",
+     "tags": [
+      "ไดโนเสาร์"
+     ]
+    },
+    {
+     "key": "animals/panda",
+     "file": "animals/panda.svg",
+     "tags": [
+      "แพนด้า"
+     ]
+    },
+    {
+     "key": "animals/penguin",
+     "file": "animals/penguin.svg",
+     "tags": [
+      "เพนกวิน"
+     ]
+    },
+    {
+     "key": "animals/rabbit",
+     "file": "animals/rabbit.svg",
+     "tags": [
+      "กระต่าย"
+     ]
+    },
+    {
+     "key": "animals/fox",
+     "file": "animals/fox.svg",
+     "tags": [
+      "จิ้งจอก"
+     ]
+    },
+    {
+     "key": "animals/koala",
+     "file": "animals/koala.svg",
+     "tags": [
+      "โคอาล่า"
+     ]
+    },
+    {
+     "key": "animals/hamster",
+     "file": "animals/hamster.svg",
+     "tags": [
+      "แฮมสเตอร์"
+     ]
+    },
+    {
+     "key": "animals/bear",
+     "file": "animals/bear.svg",
+     "tags": [
+      "หมี"
+     ]
+    },
+    {
+     "key": "animals/unicorn",
+     "file": "animals/unicorn.svg",
+     "tags": [
+      "ยูนิคอร์น"
+     ]
+    },
+    {
+     "key": "animals/frog",
+     "file": "animals/frog.svg",
+     "tags": [
+      "กบ"
+     ]
+    },
+    {
+     "key": "animals/owl",
+     "file": "animals/owl.svg",
+     "tags": [
+      "นกฮูก"
+     ]
+    },
+    {
+     "key": "animals/chick",
+     "file": "animals/chick.svg",
+     "tags": [
+      "ลูกเจี๊ยบ"
+     ]
+    },
+    {
+     "key": "animals/sloth",
+     "file": "animals/sloth.svg",
+     "tags": [
+      "สลอธ",
+      "ขี้เกียจ"
+     ]
+    },
+    {
+     "key": "animals/otter",
+     "file": "animals/otter.svg",
+     "tags": [
+      "นาก"
+     ]
+    },
+    {
+     "key": "animals/octopus",
+     "file": "animals/octopus.svg",
+     "tags": [
+      "ปลาหมึก"
+     ]
+    },
+    {
+     "key": "animals/dolphin",
+     "file": "animals/dolphin.svg",
+     "tags": [
+      "โลมา"
+     ]
+    },
+    {
+     "key": "animals/hedgehog",
+     "file": "animals/hedgehog.svg",
+     "tags": [
+      "เม่น"
+     ]
+    },
+    {
+     "key": "animals/butterfly",
+     "file": "animals/butterfly.svg",
+     "tags": [
+      "ผีเสื้อ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thai",
+   "name": "ไทยๆ",
+   "icon": "thai/bubble-tea.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "thai/bubble-tea",
+     "file": "thai/bubble-tea.svg",
+     "tags": [
+      "ชานม",
+      "ไข่มุก"
+     ]
+    },
+    {
+     "key": "thai/elephant",
+     "file": "thai/elephant.svg",
+     "tags": [
+      "ช้าง"
+     ]
+    },
+    {
+     "key": "thai/tuk-tuk",
+     "file": "thai/tuk-tuk.svg",
+     "tags": [
+      "ตุ๊กตุ๊ก"
+     ]
+    },
+    {
+     "key": "thai/mango",
+     "file": "thai/mango.svg",
+     "tags": [
+      "มะม่วง"
+     ]
+    },
+    {
+     "key": "thai/sticky-rice",
+     "file": "thai/sticky-rice.svg",
+     "tags": [
+      "ข้าว",
+      "ข้าวเหนียว"
+     ]
+    },
+    {
+     "key": "thai/hibiscus",
+     "file": "thai/hibiscus.svg",
+     "tags": [
+      "ดอกไม้",
+      "พวงมาลัย"
+     ]
+    },
+    {
+     "key": "thai/lotus",
+     "file": "thai/lotus.svg",
+     "tags": [
+      "บัว"
+     ]
+    },
+    {
+     "key": "thai/noodles",
+     "file": "thai/noodles.svg",
+     "tags": [
+      "ก๋วยเตี๋ยว"
+     ]
+    },
+    {
+     "key": "thai/shaved-ice",
+     "file": "thai/shaved-ice.svg",
+     "tags": [
+      "น้ำแข็งใส"
+     ]
+    },
+    {
+     "key": "thai/pineapple",
+     "file": "thai/pineapple.svg",
+     "tags": [
+      "สับปะรด"
+     ]
+    },
+    {
+     "key": "thai/coconut",
+     "file": "thai/coconut.svg",
+     "tags": [
+      "มะพร้าว"
+     ]
+    },
+    {
+     "key": "thai/palm",
+     "file": "thai/palm.svg",
+     "tags": [
+      "ทะเล",
+      "ต้นมะพร้าว"
+     ]
+    },
+    {
+     "key": "thai/water-gun",
+     "file": "thai/water-gun.svg",
+     "tags": [
+      "สงกรานต์",
+      "ปืนฉีดน้ำ"
+     ]
+    },
+    {
+     "key": "thai/sun",
+     "file": "thai/sun.svg",
+     "tags": [
+      "ร้อน",
+      "แดด"
+     ]
+    },
+    {
+     "key": "thai/chili",
+     "file": "thai/chili.svg",
+     "tags": [
+      "เผ็ด",
+      "พริก"
+     ]
+    },
+    {
+     "key": "thai/lantern",
+     "file": "thai/lantern.svg",
+     "tags": [
+      "โคม"
+     ]
+    },
+    {
+     "key": "thai/wave",
+     "file": "thai/wave.svg",
+     "tags": [
+      "น้ำ",
+      "คลื่น"
+     ]
+    },
+    {
+     "key": "thai/durian",
+     "file": "thai/durian.svg",
+     "tags": [
+      "ผลไม้"
+     ]
+    },
+    {
+     "key": "thai/coffee",
+     "file": "thai/coffee.svg",
+     "tags": [
+      "กาแฟ"
+     ]
+    },
+    {
+     "key": "thai/banana",
+     "file": "thai/banana.svg",
+     "tags": [
+      "กล้วย"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "name": "ป้ายคำ",
+   "icon": "label/well-done",
+   "credit": "Retro Room",
+   "stickers": [
+    {
+     "key": "label/well-done",
+     "label": "ทำดีมาก!",
+     "color": "#2F9E44",
+     "tags": [
+      "ทำดีมาก!"
+     ]
+    },
+    {
+     "key": "label/discuss",
+     "label": "ไว้คุยกัน",
+     "color": "#1C7ED6",
+     "tags": [
+      "ไว้คุยกัน"
+     ]
+    },
+    {
+     "key": "label/plus-one",
+     "label": "+1",
+     "color": "#7048E8",
+     "tags": [
+      "+1"
+     ]
+    },
+    {
+     "key": "label/wip",
+     "label": "WIP",
+     "color": "#E67700",
+     "tags": [
+      "WIP"
+     ]
+    },
+    {
+     "key": "label/done",
+     "label": "Done ✅",
+     "color": "#099268",
+     "tags": [
+      "Done ✅"
+     ]
+    },
+    {
+     "key": "label/agree",
+     "label": "เห็นด้วย",
+     "color": "#0C8599",
+     "tags": [
+      "เห็นด้วย"
+     ]
+    },
+    {
+     "key": "label/help",
+     "label": "ช่วยด้วย 🆘",
+     "color": "#E03131",
+     "tags": [
+      "ช่วยด้วย 🆘"
+     ]
+    },
+    {
+     "key": "label/awesome",
+     "label": "สุดยอด",
+     "color": "#D6336C",
+     "tags": [
+      "สุดยอด"
+     ]
+    },
+    {
+     "key": "label/question",
+     "label": "สงสัย ❓",
+     "color": "#AE3EC9",
+     "tags": [
+      "สงสัย ❓"
+     ]
+    },
+    {
+     "key": "label/next-sprint",
+     "label": "Sprint หน้า",
+     "color": "#4263EB",
+     "tags": [
+      "Sprint หน้า"
+     ]
+    },
+    {
+     "key": "label/action",
+     "label": "Action item",
+     "color": "#C2255C",
+     "tags": [
+      "Action item"
+     ]
+    },
+    {
+     "key": "label/kudos",
+     "label": "Kudos 🙌",
+     "color": "#E8590C",
+     "tags": [
+      "Kudos 🙌"
+     ]
+    }
+   ]
+  }
+ ]
+}

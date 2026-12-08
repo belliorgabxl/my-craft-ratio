@@ -2,17 +2,51 @@ import PartySocket from 'partysocket';
 import {
   CLOCK_SYNC_SAMPLES,
   CURSOR_HZ,
+  CURSOR_HZ_LITE,
+  DRAG_HZ,
   FATAL_BY_CODE,
+  TYPING_THROTTLE_MS,
+  randomId,
+  type BoardIntent,
   type ClientMessage,
   type ClockSample,
+  type FxMsg,
   type HelloMsg,
   type ServerMessage,
   computeClockOffset,
 } from '@retro/shared';
 import { applyServerMessage, setStatus } from './store.ts';
+import { isLite, reasonText, toast } from './ui.ts';
 
-type CursorListener = (d: number[]) => void;
-type LeaveListener = (userId: string) => void;
+type Listener<T> = (v: T) => void;
+
+/** ส่งไม่เกิน hz ครั้ง/วินาที โดยค่าล่าสุดไม่หาย (trailing) */
+class Throttle<T> {
+  private pending: T | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
+  constructor(
+    private hz: () => number,
+    private emit: (v: T) => void,
+  ) {}
+  push(v: T): void {
+    this.pending = v;
+    if (!this.timer) this.flush();
+  }
+  /** ส่งค่าค้างทันที */
+  drain(): void {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+    this.pending = null;
+  }
+  private flush = (): void => {
+    this.timer = null;
+    if (this.pending === null) return;
+    const v = this.pending;
+    this.pending = null;
+    this.emit(v);
+    this.timer = setTimeout(this.flush, 1000 / this.hz());
+  };
+}
 
 /**
  * ตัวเดียวที่แตะ WebSocket — component ใช้ผ่าน useRoom()
@@ -20,20 +54,39 @@ type LeaveListener = (userId: string) => void;
 export class RoomConnection {
   private socket: PartySocket;
   private everOpened = false;
-  private cursorListeners = new Set<CursorListener>();
-  private leaveListeners = new Set<LeaveListener>();
+  private listeners = {
+    cursors: new Set<Listener<number[]>>(),
+    leave: new Set<Listener<string>>(),
+    fx: new Set<Listener<FxMsg>>(),
+    reveal: new Set<Listener<void>>(),
+  };
+  /** optimistic update ที่รอ ack: cid → ฟังก์ชันย้อนกลับ */
+  private pending = new Map<string, () => void>();
 
   // clock sync
   private clockSamples: ClockSample[] = [];
   clockOffset = 0;
 
-  // cursor throttle
-  private cursorPending: [number, number] | null = null;
-  private cursorLastSent: [number, number] | null = null;
-  private cursorTimer: ReturnType<typeof setTimeout> | null = null;
-  cursorHz = CURSOR_HZ;
+  private lastCursor = '';
+  private cursor = new Throttle<[number, number]>(
+    () => (isLite() ? CURSOR_HZ_LITE : CURSOR_HZ),
+    ([x, y]) => {
+      const key = `${x},${y}`;
+      if (key === this.lastCursor) return;
+      this.lastCursor = key;
+      this.send({ t: 'c', x, y });
+    },
+  );
+  private drag = new Throttle<{ id: string; x: number; y: number }>(
+    () => DRAG_HZ,
+    (d) => this.send({ t: 'note.drag', ...d }),
+  );
+  private lastTyping = new Map<string, number>();
 
-  constructor(roomId: string, private hello: () => HelloMsg) {
+  constructor(
+    roomId: string,
+    private hello: () => HelloMsg,
+  ) {
     this.socket = new PartySocket({ host: window.location.host, party: 'room', room: roomId });
     this.socket.addEventListener('open', this.onOpen);
     this.socket.addEventListener('message', this.onMessage);
@@ -41,14 +94,15 @@ export class RoomConnection {
   }
 
   destroy(): void {
-    if (this.cursorTimer) clearTimeout(this.cursorTimer);
+    this.cursor.drain();
+    this.drag.drain();
     this.socket.removeEventListener('open', this.onOpen);
     this.socket.removeEventListener('message', this.onMessage);
     this.socket.removeEventListener('close', this.onClose);
     this.socket.close();
   }
 
-  /** เวลาของ server ณ ตอนนี้ (ใช้กับ timer / startAt) */
+  /** เวลาของ server ณ ตอนนี้ (ใช้กับ timer / revealAt / startAt) */
   serverNow(): number {
     return Date.now() + this.clockOffset;
   }
@@ -57,31 +111,39 @@ export class RoomConnection {
     if (this.socket.readyState === WebSocket.OPEN) this.socket.send(JSON.stringify(msg));
   }
 
-  /** เรียกได้ทุก pointermove — จะส่งจริงไม่เกิน cursorHz ครั้ง/วินาที */
+  /** intent ที่บันทึกถาวร: ทำ optimistic ในเครื่องก่อน ถ้า server ปฏิเสธจะย้อนกลับ */
+  intent(i: BoardIntent, optimistic?: () => () => void): void {
+    const cid = randomId(10);
+    if (optimistic) this.pending.set(cid, optimistic());
+    this.send({ ...i, cid } as ClientMessage);
+  }
+
   moveCursor(x: number, y: number): void {
-    this.cursorPending = [Math.round(x), Math.round(y)];
-    if (!this.cursorTimer) this.flushCursor();
+    this.cursor.push([Math.round(x), Math.round(y)]);
   }
 
-  private flushCursor = (): void => {
-    this.cursorTimer = null;
-    const p = this.cursorPending;
-    if (!p) return;
-    this.cursorPending = null;
-    if (this.cursorLastSent && this.cursorLastSent[0] === p[0] && this.cursorLastSent[1] === p[1]) return;
-    this.cursorLastSent = p;
-    this.send({ t: 'c', x: p[0], y: p[1] });
-    this.cursorTimer = setTimeout(this.flushCursor, 1000 / this.cursorHz);
-  };
-
-  onCursors(fn: CursorListener): () => void {
-    this.cursorListeners.add(fn);
-    return () => this.cursorListeners.delete(fn);
+  dragNote(id: string, x: number, y: number): void {
+    this.drag.push({ id, x: Math.round(x), y: Math.round(y) });
   }
 
-  onLeave(fn: LeaveListener): () => void {
-    this.leaveListeners.add(fn);
-    return () => this.leaveListeners.delete(fn);
+  endDrag(): void {
+    this.drag.drain();
+  }
+
+  typing(noteId: string): void {
+    const now = Date.now();
+    if (now - (this.lastTyping.get(noteId) ?? 0) < TYPING_THROTTLE_MS) return;
+    this.lastTyping.set(noteId, now);
+    this.send({ t: 'typing', noteId });
+  }
+
+  on<K extends keyof RoomConnection['listeners']>(
+    kind: K,
+    fn: RoomConnection['listeners'][K] extends Set<infer L> ? L : never,
+  ): () => void {
+    const set = this.listeners[kind] as Set<typeof fn>;
+    set.add(fn);
+    return () => set.delete(fn);
   }
 
   // ------------------------------------------------------------------ events
@@ -89,7 +151,9 @@ export class RoomConnection {
   private onOpen = (): void => {
     if (this.everOpened) setStatus('reconnecting');
     this.everOpened = true;
-    this.cursorLastSent = null;
+    this.lastCursor = '';
+    // reconnect: optimistic ที่ค้างไม่ต้องย้อน — init ใหม่จะทับ state ทั้งก้อน
+    this.pending.clear();
     this.send(this.hello());
     this.clockSamples = [];
     this.send({ t: 'ping', t0: Date.now() });
@@ -114,7 +178,7 @@ export class RoomConnection {
     }
     switch (msg.t) {
       case 'cursors':
-        for (const fn of this.cursorListeners) fn(msg.d);
+        for (const fn of this.listeners.cursors) fn(msg.d);
         return;
       case 'pong': {
         this.clockSamples.push({ t0: msg.t0, t1: Date.now(), serverNow: msg.serverNow });
@@ -122,9 +186,26 @@ export class RoomConnection {
         if (this.clockSamples.length < CLOCK_SYNC_SAMPLES) this.send({ t: 'ping', t0: Date.now() });
         return;
       }
-      case 'presence.leave':
-        for (const fn of this.leaveListeners) fn(msg.userId);
+      case 'ack':
+        this.pending.delete(msg.cid);
+        return;
+      case 'reject': {
+        this.pending.get(msg.cid)?.();
+        this.pending.delete(msg.cid);
+        toast(reasonText(msg.reason));
+        return;
+      }
+      case 'fx':
+        for (const fn of this.listeners.fx) fn(msg);
+        if (msg.kind === 'react' || msg.kind === 'chat' || msg.kind === 'summon') return;
         break;
+      case 'presence.leave':
+        for (const fn of this.listeners.leave) fn(msg.userId);
+        break;
+      case 'reveal.payload':
+        applyServerMessage(msg);
+        for (const fn of this.listeners.reveal) fn();
+        return;
     }
     applyServerMessage(msg);
   };

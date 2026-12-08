@@ -23,8 +23,13 @@ export function CursorLayer() {
         return id ? useRoomStore.getState().users[id] : undefined;
       },
     );
-    const offCursors = connection.onCursors((d) => renderer.ingest(d));
-    const offLeave = connection.onLeave((id) => renderer.removeUser(id));
+    const offCursors = connection.on('cursors', (d) => renderer.ingest(d));
+    const offLeave = connection.on('leave', (id) => renderer.removeUser(id));
+    const offFx = connection.on('fx', (m) => {
+      if (m.kind !== 'chat') return;
+      const u = useRoomStore.getState().users[m.by];
+      if (u) renderer.showChat(u.n, m.text);
+    });
     const offStore = useRoomStore.subscribe((s, prev) => {
       if (s.users !== prev.users) {
         rebuild();
@@ -34,6 +39,7 @@ export function CursorLayer() {
     return () => {
       offCursors();
       offLeave();
+      offFx();
       offStore();
       renderer.destroy();
     };

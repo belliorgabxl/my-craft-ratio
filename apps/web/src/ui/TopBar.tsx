@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import type { Phase, UserView } from '@retro/shared';
 import { selectIsHost, useRoomStore } from '../room/store.ts';
+import { ExportDialog } from './ExportDialog.tsx';
 import { InvitePopover } from './InvitePopover.tsx';
+import { TimerRing } from './TimerRing.tsx';
 import { ParticipantsPanel } from './ParticipantsPanel.tsx';
 
 const PHASE_LABEL: Record<Phase, string> = {
@@ -18,6 +20,8 @@ export function TopBar(props: { onEditProfile: () => void }) {
   const users = useRoomStore((s) => s.users);
   const isHost = useRoomStore(selectIsHost);
   const [open, setOpen] = useState<'invite' | 'people' | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const noteCount = useRoomStore((s) => Object.keys(s.notes).length);
 
   const online = useMemo(() => Object.values(users).filter((u) => u.online).sort((a, b) => a.n - b.n), [users]);
   if (!room) return null;
@@ -32,8 +36,15 @@ export function TopBar(props: { onEditProfile: () => void }) {
           <span className="room-title">{room.title}</span>
           <span className={`phase-pill phase-${room.phase}`}>● {PHASE_LABEL[room.phase]}</span>
           {isHost && <span className="host-badge">👑 คุณเป็น host</span>}
+          {!isHost && room.phase === 'writing' && <span className="muted small note-count">📝 {noteCount} ใบ</span>}
         </div>
         <div className="topbar-right">
+          <TimerRing />
+          {room.phase !== 'writing' && (
+            <button className="btn" onClick={() => setExporting(true)} data-testid="export-btn">
+              📤 Export
+            </button>
+          )}
           <button className="faces" onClick={() => toggle('people')} title="ผู้เข้าร่วม">
             {online.slice(0, MAX_FACES).map((u) => (
               <Face key={u.id} user={u} />
@@ -47,6 +58,7 @@ export function TopBar(props: { onEditProfile: () => void }) {
       </header>
       {open === 'invite' && <InvitePopover onClose={() => setOpen(null)} />}
       {open === 'people' && <ParticipantsPanel onClose={() => setOpen(null)} onEditProfile={props.onEditProfile} />}
+      {exporting && <ExportDialog onClose={() => setExporting(false)} />}
     </>
   );
 }

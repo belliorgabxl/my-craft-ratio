@@ -36,6 +36,8 @@ export function makeIdentity(name: string, i = 0): BotIdentity {
 export class Bot {
   ws: WebSocket;
   inbox: ServerMessage[] = [];
+  /** raw frames ทั้งหมดที่ได้รับ (ใช้ใน privacy test) */
+  raw: string[] = [];
   closed: { code: number } | null = null;
   private waiters: Array<{ pred: (m: ServerMessage) => boolean; resolve: (m: ServerMessage) => void }> = [];
 
@@ -49,11 +51,20 @@ export class Bot {
       this.send({ t: 'hello', ...id, ...(hostKey ? { hostKey } : {}) } as ClientMessage),
     );
     this.ws.addEventListener('message', (e) => {
+      this.raw.push(String(e.data));
       const msg = JSON.parse(String(e.data)) as ServerMessage;
       this.inbox.push(msg);
       this.waiters = this.waiters.filter((w) => (w.pred(msg) ? (w.resolve(msg), false) : true));
     });
     this.ws.addEventListener('close', (e) => (this.closed = { code: e.code }));
+  }
+
+  /** intent ที่มี cid แล้วรอ ack/reject */
+  async intent(msg: Record<string, unknown>): Promise<{ ok: true } | { ok: false; reason: string }> {
+    const cid = Math.random().toString(36).slice(2, 12);
+    this.send({ ...msg, cid } as unknown as ClientMessage);
+    const m = await this.waitAny((x) => (x.t === 'ack' || x.t === 'reject') && x.cid === cid);
+    return m.t === 'reject' ? { ok: false, reason: m.reason } : { ok: true };
   }
 
   send(msg: ClientMessage): void {
@@ -72,6 +83,15 @@ export class Bot {
           resolve(m as Extract<ServerMessage, { t: T }>);
         },
       });
+    });
+  }
+
+  waitAny(pred: (m: ServerMessage) => boolean, ms = 3000): Promise<ServerMessage> {
+    const existing = this.inbox.find(pred);
+    if (existing) return Promise.resolve(existing);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`timeout waitAny (${this.id.name})`)), ms);
+      this.waiters.push({ pred, resolve: (m) => (clearTimeout(timer), resolve(m)) });
     });
   }
 
