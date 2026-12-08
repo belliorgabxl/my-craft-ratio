@@ -12,10 +12,10 @@ export interface ThemeMeta {
 
 /** เรียงตามลำดับความสำคัญเวลาแนะนำ */
 export const THEMES: ThemeMeta[] = [
-  { id: 'year-end', name: 'ส่งท้ายปี', emoji: '🎆', pickerStyle: 'gift', suggestBetween: ['12-01', '01-15'] },
-  { id: 'christmas', name: 'คริสต์มาสอบอุ่น', emoji: '🎄', pickerStyle: 'gift', suggestBetween: ['12-01', '12-26'] },
-  { id: 'songkran', name: 'สงกรานต์', emoji: '💦', pickerStyle: 'wheel', suggestBetween: ['04-01', '04-30'] },
-  { id: 'everyday', name: 'Everyday', emoji: '☁️', pickerStyle: 'rubik' },
+  { id: 'year-end', name: 'ส่งท้ายปี', emoji: '🎆', pickerStyle: 'orb', suggestBetween: ['12-01', '01-15'] },
+  { id: 'christmas', name: 'คริสต์มาสอบอุ่น', emoji: '🎄', pickerStyle: 'orb', suggestBetween: ['12-01', '12-26'] },
+  { id: 'songkran', name: 'สงกรานต์', emoji: '💦', pickerStyle: 'orb', suggestBetween: ['04-01', '04-30'] },
+  { id: 'everyday', name: 'Everyday', emoji: '☁️', pickerStyle: 'orb' },
 ];
 
 export const THEME_IDS = THEMES.map((t) => t.id) as [ThemeId, ...ThemeId[]];

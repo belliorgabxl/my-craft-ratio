@@ -37,6 +37,13 @@ export function Home() {
           </div>
         </div>
 
+        <ul className="features">
+          <li>🙈 เขียนลับ ไม่มีใครเห็นจนกว่าจะ Reveal</li>
+          <li>🖱️ เห็น cursor ทุกคนสด ๆ บนบอร์ด</li>
+          <li>🎁 สุ่มคนพูดด้วยกล่องของขวัญ / รูบิก 3D</li>
+          <li>🗳️ โหวต จับเวลา แล้ว export เป็น Markdown หรือ PNG</li>
+        </ul>
+
         <label className="field">
           <span>ชื่อห้อง</span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="เช่น Sprint 42 Retro" maxLength={60} autoFocus />

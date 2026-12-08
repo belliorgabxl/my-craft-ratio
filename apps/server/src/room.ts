@@ -5,6 +5,7 @@ import {
   MAX_MESSAGE_BYTES,
   MAX_USERS_DEFAULT,
   PICK_ANIM_MS,
+  PICK_ANNOUNCE_MS,
   PICK_LEAD_MS,
   REACT_PER_SEC,
   REVEAL_COUNTDOWN_MS,
@@ -507,7 +508,7 @@ export class Room extends Server {
       pick: { style, winnerId, pool, seed: rnd[1]!, startAt },
       speaker: { ...room.speaker, current: winnerId },
       spotlight: null,
-      timer: speak ? { endsAt: startAt + PICK_ANIM_MS + speak * 1000, total: speak } : { endsAt: null, total: 0 },
+      timer: speak ? { endsAt: startAt + PICK_ANIM_MS + PICK_ANNOUNCE_MS + speak * 1000, total: speak } : { endsAt: null, total: 0 },
     });
   }
 

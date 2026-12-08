@@ -28,7 +28,7 @@ const coord = z.number().int().min(-BOARD_LIMIT).max(BOARD_LIMIT);
 const cid = z.string().max(24);
 const userId = token(USER_ID_LENGTH);
 const phase = z.enum(['writing', 'revealed', 'voting', 'done']);
-const pickerStyle = z.enum(['gift', 'rubik', 'wheel']);
+const pickerStyle = z.enum(['orb', 'gift', 'rubik', 'wheel']);
 const visibility = z.enum(['private', 'public']);
 
 const profile = {

@@ -7,6 +7,7 @@ import { useRoomStore } from '../room/store.ts';
 import { SettingsDialog } from './SettingsDialog.tsx';
 
 const PICKERS: Array<[PickerStyle, string]> = [
+  ['orb', '🔮 ลูกบอล 3D'],
   ['gift', '🎁 กล่องของขวัญ'],
   ['rubik', '🧊 รูบิก'],
   ['wheel', '🎡 วงล้อ'],
@@ -21,7 +22,7 @@ export function HostPanel() {
   const [collapsed, setCollapsed] = useState(false);
   const [settings, setSettings] = useState(false);
   const [custom, setCustom] = useState('');
-  const defaultPicker = THEMES.find((t) => t.id === room.theme)?.pickerStyle ?? 'gift';
+  const defaultPicker = THEMES.find((t) => t.id === room.theme)?.pickerStyle ?? 'orb';
   const [picker, setPicker] = useState<PickerStyle>(defaultPicker);
 
   const online = useMemo(() => Object.values(users).filter((u) => u.online), [users]);

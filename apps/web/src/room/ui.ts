@@ -23,6 +23,8 @@ interface UiState {
   soundOn: boolean;
   /** ปิด spotlight ดูเฉพาะเครื่องตัวเอง */
   spotlightDismissed: string | null;
+  /** หลังสุ่มคนพูด: หรี่บอร์ด สว่างเฉพาะโน๊ต/สติ๊กเกอร์ของ userId นี้ */
+  speakerFocus: string | null;
 }
 
 const stored = <T,>(key: string, fallback: T): T => {
@@ -33,6 +35,9 @@ const stored = <T,>(key: string, fallback: T): T => {
     return fallback;
   }
 };
+
+/** z-index ของโน๊ต/สติ๊กเกอร์ที่ถูก spotlight (ม่านหรี่อยู่ที่ LIT_Z พอดี) */
+export const LIT_Z = 1e8;
 
 export const useUi = create<UiState>(() => ({
   selected: null,
@@ -46,6 +51,7 @@ export const useUi = create<UiState>(() => ({
   ambientOn: stored('retro:ambient', true),
   soundOn: stored('retro:sound', false),
   spotlightDismissed: null,
+  speakerFocus: null,
 }));
 
 export const ui = useUi.getState;

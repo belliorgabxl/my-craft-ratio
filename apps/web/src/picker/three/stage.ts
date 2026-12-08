@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { PICK_ANIM_MS } from '@retro/shared';
+import { PICK_ANIM_MS, PICK_ANNOUNCE_MS } from '@retro/shared';
 import { disposeScene } from './common.ts';
 import { createGiftScene } from './gift.ts';
+import { createOrbScene } from './orb.ts';
 import { createRubikScene } from './rubik.ts';
 import type { Scene3D, StageOpts } from './types.ts';
 
@@ -9,7 +10,9 @@ import type { Scene3D, StageOpts } from './types.ts';
  * Canvas เต็มจอ 1 อัน, DPR ≤ 1.75, ไม่มี shadow map
  * render เฉพาะช่วงแอนิเมชัน แล้วหยุด (เฟรมสุดท้ายค้างไว้เป็นพื้นหลังของผลลัพธ์)
  */
-export function createStage(style: 'gift' | 'rubik', canvas: HTMLCanvasElement, opts: StageOpts): { dispose(): void } {
+export type Style3D = 'orb' | 'gift' | 'rubik';
+
+export function createStage(style: Style3D, canvas: HTMLCanvasElement, opts: StageOpts): { dispose(): void } {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(Math.max(1, window.devicePixelRatio || 1), 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -20,7 +23,8 @@ export function createStage(style: 'gift' | 'rubik', canvas: HTMLCanvasElement, 
   sun.position.set(4, 8, 6);
   scene.add(sun);
 
-  const inner: Scene3D = style === 'rubik' ? createRubikScene(scene, camera, opts) : createGiftScene(scene, camera, opts);
+  const inner: Scene3D =
+    style === 'rubik' ? createRubikScene(scene, camera, opts) : style === 'gift' ? createGiftScene(scene, camera, opts) : createOrbScene(scene, camera, opts);
 
   const resize = () => {
     const w = canvas.clientWidth || window.innerWidth;
@@ -37,14 +41,14 @@ export function createStage(style: 'gift' | 'rubik', canvas: HTMLCanvasElement, 
     const t = opts.getT();
     inner.update(Math.max(0, t));
     renderer.render(scene, camera);
-    if (t < PICK_ANIM_MS + 200) raf = requestAnimationFrame(frame);
+    if (t < PICK_ANIM_MS + PICK_ANNOUNCE_MS + 800) raf = requestAnimationFrame(frame);
     else stopped = true;
   };
   raf = requestAnimationFrame(frame);
   const onResize = () => {
     resize();
     if (stopped) {
-      inner.update(PICK_ANIM_MS + 200);
+      inner.update(PICK_ANIM_MS + PICK_ANNOUNCE_MS + 800);
       renderer.render(scene, camera);
     }
   };

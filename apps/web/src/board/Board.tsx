@@ -184,6 +184,7 @@ export function Board() {
         <Columns template={template} />
         <StickersLayer />
         <NotesLayer />
+        <FocusDim />
         <ReactionLayer />
       </div>
       <CursorLayer />
@@ -206,6 +207,12 @@ const Columns = memo(function Columns({ template }: { template: Parameters<typeo
     </>
   );
 });
+
+/** ม่านหรี่ทั้งบอร์ด — อยู่ใต้ของที่ .lit (z-index สูงกว่า) */
+function FocusDim() {
+  const on = useUi((s) => !!s.speakerFocus);
+  return on ? <div className="focus-dim" /> : null;
+}
 
 function NotesLayer() {
   const ids = useRoomStore(useShallow((s) => Object.keys(s.notes)));

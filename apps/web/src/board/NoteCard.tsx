@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { NOTE_PALETTES, NOTE_TEXT_DEBOUNCE_MS, NOTE_TEXT_MAX, checkNote, type ActorCtx } from '@retro/shared';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectIsHost, selectPhase, useRoomStore } from '../room/store.ts';
-import { setUi, toast, ui, useUi } from '../room/ui.ts';
+import { LIT_Z, setUi, toast, ui, useUi } from '../room/ui.ts';
 import { screenToBoard } from './camera.ts';
 
 const fontSizeFor = (len: number) => (len < 40 ? 20 : len < 90 ? 17 : len < 180 ? 15 : 13);
@@ -28,6 +28,7 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
   const theme = useRoomStore((s) => s.room?.theme ?? 'everyday');
   const anonymous = useRoomStore((s) => s.room?.settings.anonymous ?? false);
   const everRevealed = useRoomStore((s) => s.room?.everRevealed ?? false);
+  const lit = useUi((s) => !!s.speakerFocus && s.speakerFocus === note?.authorId);
   const selected = useUi((s) => s.selected?.kind === 'note' && s.selected.id === id);
   const editing = useUi((s) => s.editingNoteId === id);
 
@@ -140,8 +141,9 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
         remoteFresh ? 'remote-drag' : '',
         phase === 'voting' && !note.hidden ? 'votable' : '',
         note.mine ? 'mine' : '',
+        lit ? 'lit' : '',
       ].join(' ')}
-      style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`, zIndex: drag.current?.moved ? 1e9 : note.z, ['--d' as string]: `${flipDelay ?? 0}ms` }}
+      style={{ transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`, zIndex: drag.current?.moved ? 1e9 : lit ? LIT_Z + note.z : note.z, ['--d' as string]: `${flipDelay ?? 0}ms` }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

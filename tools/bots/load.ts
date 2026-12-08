@@ -13,9 +13,13 @@ if (!roomId) {
 }
 console.log(`ห้อง: ${BASE}/r/${roomId} — ${N} bots, ${SECONDS}s`);
 
+// ทยอยเข้าห้องครั้งละ 20 (เหมือนคนจริงที่ไม่ได้กดลิงก์พร้อมกันเป๊ะ)
 const bots: Bot[] = [];
-for (let i = 0; i < N; i++) bots.push(new Bot(roomId, makeIdentity(`bot${i}`, i)));
-await Promise.all(bots.map((b) => b.waitFor('init', () => true, 15_000)));
+for (let i = 0; i < N; i += 20) {
+  const batch = Array.from({ length: Math.min(20, N - i) }, (_, k) => new Bot(roomId!, makeIdentity(`bot${i + k}`, i + k)));
+  await Promise.all(batch.map((b) => b.waitFor('init', () => true, 20_000)));
+  bots.push(...batch);
+}
 console.log('ทุก bot เข้าห้องแล้ว');
 
 const probe = bots[0]!;

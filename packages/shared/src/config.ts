@@ -88,3 +88,5 @@ export const AMBIENT_MAX_PARTICLES = 150;
 export const ANIMATED_STICKERS_MAX = 10;
 /** ความยาวแอนิเมชันสุ่มคนพูด ก่อนเริ่มนับเวลาพูด */
 export const PICK_ANIM_MS = 6_000;
+/** หลังแอนิเมชันจบ: โชว์ชื่อผู้ถูกเลือกค้างไว้ก่อนเข้าโหมด spotlight บนบอร์ด */
+export const PICK_ANNOUNCE_MS = 2_200;

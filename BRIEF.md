@@ -561,9 +561,25 @@ interface Theme {
 
 ## สถานะ
 
-- [x] M0 · [x] M1 · [ ] M2 · [ ] M3 · [ ] M4 · [ ] M5 · [ ] M6 · [ ] M7 · [ ] M8 · [ ] M9
+- [x] M0 · [x] M1 · [x] M2 · [x] M3 · [x] M4 · [x] M5 · [x] M6 · [x] M7 · [x] M8 · [ ] M9 (บางส่วน)
 - เดินตาม **Fast track (§7.6)** · การตัดสินใจทั้งหมดบันทึกใน README หัวข้อ "การตัดสินใจด้านการออกแบบ"
 
 **M0 (6 ธ.ค. 2026)** — monorepo (npm workspaces), Vite + React, Worker + Room DO (partyserver, hibernation), shared package, `npm run dev` รันทั้งสองฝั่ง · ⏸ ยังไม่ deploy เพราะยังไม่มีบัญชี Cloudflare (`npm run deploy` พร้อมแล้ว)
 
 **M1 (6 ธ.ค. 2026)** — สร้างห้อง, host/guest link (ลบ `?k=` ออกจาก URL), หน้า join (ชื่อ/สี/avatar), presence หลายแท็บ, live cursors (batch 50ms + smoothing ใน rAF, ป้ายชื่อจาง 3 วิ, ซ่อน 10 วิ, culling เกิน 30 คน), invite link + QR (lazy), clock sync, rate limit, กันสวมรอยตัวตน, ห้องหมดอายุ 30 วัน · ทดสอบ: `npm run smoke` 12 ข้อผ่าน, `npm test` 12 ข้อผ่าน, ทดสอบ 2 เบราว์เซอร์ผ่าน Playwright · bundle แรก 81 KB gzip
+
+**M2 (7 ธ.ค. 2026)** — canvas pan/zoom (ลากพื้นหลัง, ล้อเมาส์, pinch), โน๊ต สร้าง/แก้/ลาก/ลบ, template 6 แบบ, บันทึก storage (debounce 1.5 วิ) · ทดสอบ: ปิดทุก client แล้วต่อใหม่ โน๊ตครบ, รีสตาร์ท wrangler แล้ว 300 โน๊ต + 200 สติ๊กเกอร์ยังอยู่
+
+**M3 (7 ธ.ค. 2026)** — private/public, การ์ดคว่ำ, typing indicator, Reveal (นับถอยหลัง 3 วิ + flip wave) + Lock, ตัวนับความคืบหน้า · ทดสอบ: `smoke-board` ยืนยันว่า WebSocket ของคนอื่นไม่มีข้อความ private ก่อน reveal และ participant แก้/ย้าย/ลบหลัง lock ไม่ได้ (server reject)
+
+**M4 (7 ธ.ค. 2026)** — สติ๊กเกอร์ 6 แพ็ก (ส่งท้ายปี 24, retro 20, reactions 20, สัตว์ 20, ไทย 20, ป้าย 12), ถาด + ค้นหา + ล่าสุด, stamp, ลาก/หมุน/ย่อขยาย · วัดผล: 300 โน๊ต + 200 สติ๊กเกอร์ 120 fps (p95 frame 9.3ms)
+
+**M5 (8 ธ.ค. 2026)** — timer (วงแหวน + เสียง), voting, sort FLIP, export Markdown/PNG, host settings, kick, transfer host, spotlight, anonymous mode, mood check-in · ทดสอบ: `smoke-board` 24 ข้อผ่าน, Playwright e2e จบ flow ครบ
+
+**M6 (8 ธ.ค. 2026)** — Tier A: reveal show, confetti, reactions ลอย, ambient particles (≤150), ไฟประดับ, เสียง WebAudio, Lite mode (อัตโนมัติ + ปุ่ม), ธีม ส่งท้ายปี / คริสต์มาส / สงกรานต์ / Everyday ที่ host เปลี่ยนแล้วทุกคนเปลี่ยนตาม
+
+**M7 (8 ธ.ค. 2026)** — Speaker Picker: กล่องของขวัญ 3D, รูบิก 3D, วงล้อ 2D (fallback), clock sync (ping 5 ครั้ง เลือก RTT ต่ำสุด), ผลลัพธ์กำหนดโดย server · ทดสอบ: หลาย client ได้ผู้ชนะคนเดียวกัน; bundle แรกไม่มี three.js · ⚠ ยังไม่ได้วัด fps บนการ์ดจอออนบอร์ดจริง (วัดบน Mac เท่านั้น)
+
+**M8 (8 ธ.ค. 2026)** — load test 100 bots: latency cursor p95 73ms (localhost), ~16 KB/s ต่อ client; browser ที่มี 100 cursor ขยับพร้อม 300 โน๊ต + 200 สติ๊กเกอร์ได้ 120 fps ทั้งตอนนิ่ง pan และซูมออก; ปรับ layout มือถือ; หน้า landing มีจุดเด่น 4 ข้อ · ⚠ latency วัดบนเครื่องเดียว ยังไม่ได้วัดผ่านเน็ตจริงเพราะยังไม่ deploy
+
+**ยังไม่ได้ทำ** — deploy ขึ้น Cloudflare (รอบัญชี; `wrangler deploy --dry-run` ผ่าน), M9: high-five, picker เซียมซี/พลุ/กาชาปอง/ลูกแก้วหิมะ, สติ๊กเกอร์ขยับได้, ธีมลอยกระทง/ฮาโลวีน

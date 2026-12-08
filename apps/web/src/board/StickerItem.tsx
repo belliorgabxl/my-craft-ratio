@@ -3,7 +3,7 @@ import { STICKER_SCALE_MAX, STICKER_SCALE_MIN, STICKER_SIZE, checkSticker } from
 import { stickerUrl, useStickerDef } from '../lib/stickers.ts';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectIsHost, useRoomStore } from '../room/store.ts';
-import { setUi, ui, useUi } from '../room/ui.ts';
+import { LIT_Z, setUi, ui, useUi } from '../room/ui.ts';
 import { screenToBoard } from './camera.ts';
 
 function canTransform(mine: boolean): boolean {
@@ -20,6 +20,7 @@ type Gesture =
 export const StickerItem = memo(function StickerItem({ id }: { id: string }) {
   const api = useRoom();
   const st = useRoomStore((s) => s.stickers[id]);
+  const lit = useUi((s) => !!s.speakerFocus && s.speakerFocus === st?.ownerId);
   const fresh = useRoomStore((s) => (s.freshStickers[id] ?? 0) > Date.now() - 1000);
   const def = useStickerDef(st?.key ?? '');
   const selected = useUi((s) => s.selected?.kind === 'sticker' && s.selected.id === id);
@@ -83,8 +84,8 @@ export const StickerItem = memo(function StickerItem({ id }: { id: string }) {
   return (
     <div
       ref={ref}
-      className={`sticker ${selected ? 'selected' : ''} ${editable ? 'editable' : ''}`}
-      style={{ transform: `translate3d(${st.x}px, ${st.y}px, 0) rotate(${st.rotation}deg) scale(${st.scale})`, zIndex: st.z }}
+      className={`sticker ${selected ? 'selected' : ''} ${editable ? 'editable' : ''} ${lit ? 'lit' : ''}`}
+      style={{ transform: `translate3d(${st.x}px, ${st.y}px, 0) rotate(${st.rotation}deg) scale(${st.scale})`, zIndex: lit ? LIT_Z + st.z : st.z }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

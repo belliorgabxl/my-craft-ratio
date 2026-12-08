@@ -3,7 +3,7 @@ import type { FatalCode } from './config.ts';
 export type Phase = 'writing' | 'revealed' | 'voting' | 'done';
 export type TemplateId = 'went-well' | 'start-stop-continue' | 'mad-sad-glad' | '4ls' | 'year-end' | 'blank';
 export type ThemeId = 'everyday' | 'year-end' | 'christmas' | 'songkran';
-export type PickerStyle = 'gift' | 'rubik' | 'wheel';
+export type PickerStyle = 'orb' | 'gift' | 'rubik' | 'wheel';
 export type Visibility = 'private' | 'public';
 export type Mood = 'sunny' | 'cloudy' | 'rainy' | 'stormy';
 
