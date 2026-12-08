@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "retro-room",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // หน้าเว็บ (Vite build) ถูกเสิร์ฟเป็น static assets; /api และ /parties วิ่งเข้า Worker ก่อน
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/parties/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "Room", "class_name": "Room" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "observability": { "enabled": true }
+}

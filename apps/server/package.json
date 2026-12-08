@@ -1,0 +1,19 @@
+{
+  "name": "@retro/server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "mkdir -p ../web/dist && wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@retro/shared": "*",
+    "partyserver": "^0.5.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "wrangler": "^4.171.0"
+  }
+}

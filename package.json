@@ -1,0 +1,28 @@
+{
+  "name": "retro-room",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c magenta,cyan \"npm run dev -w @retro/server\" \"npm run dev -w @retro/web\"",
+    "build": "npm run build -w @retro/web",
+    "deploy": "npm run build && npm run deploy -w @retro/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "bots": "node tools/bots/bots.ts",
+    "smoke": "node tools/bots/smoke-m1.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261201.1": true
+  }
+}
