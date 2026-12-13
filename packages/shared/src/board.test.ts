@@ -7,7 +7,7 @@ import type { Note, Phase, RoomSettings } from './types.ts';
 
 const settings: RoomSettings = {
   anonymous: false, defaultVisibility: 'private', votesPerPerson: 2, stickersEnabled: true,
-  hostCanArrangeWhenLocked: true, pickIncludeNoNotes: false, speakSeconds: 60, maxUsers: 150,
+  hostCanArrangeWhenLocked: true, pickIncludeNoNotes: false, speakSeconds: 60, musicControl: 'everyone', maxUsers: 150,
 };
 const ctx = (userId: string, phase: Phase, isHost = false, extra: Partial<ActorCtx> = {}): ActorCtx => ({
   userId, isHost, phase, everRevealed: false, settings, ...extra,

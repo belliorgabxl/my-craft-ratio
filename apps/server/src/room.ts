@@ -2,8 +2,15 @@ import { Server, type Connection, type WSMessage } from 'partyserver';
 import {
   CLOSE,
   DEFAULT_VOTES_PER_PERSON,
+  IMAGE_ID_LENGTH,
+  IMAGE_KEY,
+  IMAGE_ORPHAN_MS,
+  MAX_IMAGE_BYTES,
+  MAX_IMAGES_PER_USER,
+  MAX_IMAGES_TOTAL,
   MAX_MESSAGE_BYTES,
   MAX_USERS_DEFAULT,
+  MUSIC_TITLE_MAX,
   PICK_ANIM_MS,
   PICK_ANNOUNCE_MS,
   PICK_LEAD_MS,
@@ -12,19 +19,37 @@ import {
   ROOM_TTL_MS,
   STORAGE_FLUSH_MS,
   TICK_MS,
+  addTrack,
+  applyGame,
   applyIntent,
+  applyMusic,
+  canAddTrack,
   canTouchNote,
+  checkSticker,
   computeProgress,
+  emptyMusic,
+  mulberry32,
+  openLobby,
+  parseYouTubeId,
+  projectGame,
+  randomId,
   projectNote,
   projectSticker,
   sortLayout,
+  startGame,
   type ActorCtx,
   type BoardIntent,
   type BoardState,
   type ClientMessage,
   type FatalCode,
+  type GameIntent,
+  type GameState,
+  type GameView,
   type HelloMsg,
   type HostIntent,
+  type MusicIntent,
+  type MusicReason,
+  type MusicTrack,
   type Note,
   type Phase,
   type PickerStyle,
@@ -40,7 +65,10 @@ import {
 } from '@retro/shared';
 import { ClientMessageSchema } from '@retro/shared/protocol';
 import { safeEqual, sha256Hex } from './auth.ts';
+import { chunkKey, chunkKeys, imageKey, joinChunks, sniffImageType, splitChunks, type ImageType, type StoredImage } from './images.ts';
 import { RateLimiter } from './rateLimit.ts';
+
+export type UploadResult = { ok: true; id: string } | { ok: false; status: number; error: string };
 
 /** ข้อมูลห้องที่เก็บใน storage (มี secret) */
 interface StoredRoom extends RoomView {
@@ -48,6 +76,8 @@ interface StoredRoom extends RoomView {
   nextN: number;
   nextZ: number;
   kicked: string[];
+  /** เกมปริศนา (มีเฉลย — ส่งออกผ่าน projectGame เท่านั้น) */
+  game: GameState | null;
 }
 
 interface StoredUser extends UserProfile {
@@ -74,8 +104,33 @@ const PHASE_EDGES: Record<Phase, Phase[]> = {
 
 const BOARD_INTENTS = new Set<BoardIntent['t']>([
   'note.create', 'note.move', 'note.text', 'note.color', 'note.visibility', 'note.delete',
-  'sticker.add', 'sticker.transform', 'sticker.remove', 'vote',
+  'sticker.add', 'sticker.transform', 'sticker.edit', 'sticker.remove', 'vote',
 ]);
+
+const MUSIC_INTENTS = new Set<MusicIntent['t']>(['music.add', 'music.remove', 'music.play', 'music.pause', 'music.next', 'music.ended']);
+
+const GAME_INTENTS = new Set<GameIntent['t']>(['game.vote', 'game.dial', 'game.light', 'game.pipe', 'game.reset', 'game.hint']);
+
+/** RNG สำหรับสร้างโจทย์/คำใบ้ (seed จาก crypto ทุกครั้ง) */
+const gameRand = () => mulberry32(crypto.getRandomValues(new Uint32Array(1))[0]!);
+
+/** ชื่อเพลง + ช่อง จาก YouTube oEmbed (ไม่ต้องใช้ API key) — 401/403/404 = ฝังไม่ได้/ไม่มีคลิปนี้ */
+async function fetchVideoInfo(videoId: string): Promise<{ title: string; author: string } | 'unavailable'> {
+  const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (res.status === 401 || res.status === 403 || res.status === 404) return 'unavailable';
+    if (!res.ok) throw new Error(String(res.status));
+    // ไลฟ์สดบางช่องไม่มี title ใน oEmbed → ใช้ชื่อสำรอง
+    const j = (await res.json()) as { title?: unknown; author_name?: unknown };
+    const s = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, MUSIC_TITLE_MAX) : '');
+    return { title: s(j.title) || `YouTube ${videoId}`, author: s(j.author_name) };
+  } catch (e) {
+    console.warn('oembed failed', videoId, String(e));
+    // ดึงชื่อไม่ได้ (เน็ตช้า/ล่ม) ยังเพิ่มคิวได้ — ถ้าเล่นไม่ได้จริง client จะแจ้ง error แล้วข้ามเอง
+    return { title: `YouTube ${videoId}`, author: '' };
+  }
+}
 
 function defaultRoom(id: string, title: string, template: TemplateId, theme: ThemeId, hostKeyHash: string, createdAt: number): StoredRoom {
   return {
@@ -95,8 +150,10 @@ function defaultRoom(id: string, title: string, template: TemplateId, theme: The
       hostCanArrangeWhenLocked: true,
       pickIncludeNoNotes: false,
       speakSeconds: 120,
+      musicControl: 'everyone',
       maxUsers: MAX_USERS_DEFAULT,
     },
+    music: emptyMusic(),
     timer: { endsAt: null, total: 0 },
     spotlight: null,
     speaker: { spoken: [], current: null },
@@ -107,6 +164,7 @@ function defaultRoom(id: string, title: string, template: TemplateId, theme: The
     nextN: 1,
     nextZ: 1,
     kicked: [],
+    game: null,
   };
 }
 
@@ -116,6 +174,8 @@ export class Room extends Server {
   private room: StoredRoom | null = null;
   private users = new Map<string, StoredUser>();
   private board: BoardState = { notes: new Map(), stickers: new Map(), nextZ: 1 };
+  /** ข้อมูลรูปที่อัปโหลด (ตัวไฟล์อยู่ใน storage เท่านั้น ไม่ค้างใน memory) */
+  private images = new Map<string, StoredImage>();
   private limiter = new RateLimiter();
   private reactLimiter = new RateLimiter();
   private cursorBuf = new Map<number, [number, number]>();
@@ -135,12 +195,14 @@ export class Room extends Server {
     // migration: เติม field ที่เพิ่มทีหลังให้ห้องเก่า
     const d = defaultRoom(stored.id, stored.title, stored.template, stored.theme, stored.hostKeyHash, stored.createdAt);
     this.room = { ...d, ...stored, settings: { ...d.settings, ...stored.settings }, speaker: stored.speaker ?? d.speaker };
-    const [users, notes, stickers] = await Promise.all([
+    const [users, notes, stickers, images] = await Promise.all([
       this.ctx.storage.list<StoredUser>({ prefix: 'user:' }),
       this.ctx.storage.list<Note>({ prefix: 'note:' }),
       this.ctx.storage.list<Sticker>({ prefix: 'sticker:' }),
+      this.ctx.storage.list<StoredImage>({ prefix: 'img:' }),
     ]);
     this.users = new Map([...users.values()].map((u) => [u.id, u]));
+    this.images = new Map([...images.values()].map((m) => [m.id, m]));
     this.board = {
       notes: new Map([...notes.values()].map((n) => [n.id, n])),
       stickers: new Map([...stickers.values()].map((s) => [s.id, s])),
@@ -175,7 +237,70 @@ export class Room extends Server {
     await this.ctx.storage.deleteAll();
     this.room = null;
     this.users.clear();
+    this.images.clear();
     this.board = { notes: new Map(), stickers: new Map(), nextZ: 1 };
+  }
+
+  // ---------------------------------------------------------------- images (RPC จาก Worker)
+
+  /** POST /api/rooms/:id/images — ต้องเป็นสมาชิกห้อง (userId + secret) และแปะสติ๊กเกอร์ได้ตอนนี้ */
+  async uploadImage(p: { userId: string; userSecret: string; data: ArrayBuffer }): Promise<UploadResult> {
+    const room = this.room;
+    if (!room) return { ok: false, status: 404, error: 'room not found' };
+    const user = this.users.get(p.userId);
+    if (!user || room.kicked.includes(p.userId) || !safeEqual(user.secretHash, await sha256Hex(p.userSecret))) {
+      return { ok: false, status: 403, error: 'forbidden' };
+    }
+    const reason = checkSticker('sticker.add', this.actor(user.id), null);
+    if (reason) return { ok: false, status: 409, error: reason };
+    const bytes = new Uint8Array(p.data);
+    if (bytes.length === 0 || bytes.length > MAX_IMAGE_BYTES) return { ok: false, status: 413, error: 'too-large' };
+    const type: ImageType | null = sniffImageType(bytes);
+    if (!type) return { ok: false, status: 415, error: 'unsupported' };
+
+    await this.collectOrphanImages(user.id);
+    let mine = 0;
+    for (const img of this.images.values()) if (img.ownerId === user.id) mine++;
+    if (mine >= MAX_IMAGES_PER_USER || this.images.size >= MAX_IMAGES_TOTAL) return { ok: false, status: 409, error: 'limit' };
+
+    const id = randomId(IMAGE_ID_LENGTH);
+    const parts = splitChunks(bytes);
+    const meta: StoredImage = { id, ownerId: user.id, type, size: bytes.length, chunks: parts.length, createdAt: Date.now() };
+    const puts: Record<string, unknown> = { [imageKey(id)]: meta };
+    parts.forEach((part, i) => (puts[chunkKey(id, i)] = part));
+    await this.ctx.storage.put(puts);
+    this.images.set(id, meta);
+    return { ok: true, id };
+  }
+
+  /** GET /api/rooms/:id/images/:imageId */
+  async getImage(id: string): Promise<{ type: ImageType; data: Uint8Array } | null> {
+    const meta = this.images.get(id);
+    if (!meta) return null;
+    const parts = await this.ctx.storage.get<Uint8Array>(chunkKeys(meta));
+    const list = chunkKeys(meta).map((k) => parts.get(k));
+    if (list.some((x) => !x)) return null;
+    return { type: meta.type, data: joinChunks(list as Uint8Array[], meta.size) };
+  }
+
+  private imageInUse(id: string): boolean {
+    for (const s of this.board.stickers.values()) if (s.img?.id === id) return true;
+    return false;
+  }
+
+  private async deleteImage(id: string): Promise<void> {
+    const meta = this.images.get(id);
+    if (!meta) return;
+    this.images.delete(id);
+    await this.ctx.storage.delete([imageKey(id), ...chunkKeys(meta)]);
+  }
+
+  /** รูปที่อัปโหลดแล้วไม่ได้แปะ (ปิดแท็บกลางคัน/แปะไม่ผ่าน) ไม่ให้กินโควตาถาวร */
+  private async collectOrphanImages(ownerId: string): Promise<void> {
+    const cutoff = Date.now() - IMAGE_ORPHAN_MS;
+    for (const img of [...this.images.values()]) {
+      if (img.ownerId === ownerId && img.createdAt < cutoff && !this.imageInUse(img.id)) await this.deleteImage(img.id);
+    }
   }
 
   override onConnect(conn: Connection): void {
@@ -217,6 +342,8 @@ export class Room extends Server {
     const room = this.room;
 
     if (BOARD_INTENTS.has(msg.t as BoardIntent['t'])) return this.handleIntent(conn, st, msg as BoardIntent & { cid: string });
+    if (MUSIC_INTENTS.has(msg.t as MusicIntent['t'])) return this.handleMusic(conn, st, msg as MusicIntent & { cid: string });
+    if (GAME_INTENTS.has(msg.t as GameIntent['t'])) return this.handleGame(conn, st, msg as GameIntent & { cid: string });
     if (msg.t.startsWith('host.')) {
       if (room.hostUserId !== st.userId) return; // ต้องเป็น host
       return this.handleHost(conn, st, msg as HostIntent);
@@ -289,6 +416,8 @@ export class Room extends Server {
 
     this.sendInit(conn, user);
     this.broadcastMsg({ t: 'presence.join', user: this.userView(user, this.onlineUserIds()) }, [conn.id]);
+    // ตู้เซฟ: มีคนเข้ามา → แจกการ์ดเบาะแสใหม่ให้ครบทุกคน
+    if (this.room?.game?.puzzle?.kind === 'safe') this.broadcastGame();
   }
 
   private sendInit(conn: Connection, user: StoredUser): void {
@@ -302,6 +431,7 @@ export class Room extends Server {
       notes: [...this.board.notes.values()].map((n) => projectNote(n, v)),
       stickers: [...this.board.stickers.values()].map((s) => projectSticker(s, v)),
       progress: computeProgress(this.board.notes.values()),
+      game: this.gameView(user.id, this.cardHolders()),
       serverNow: Date.now(),
     });
   }
@@ -331,15 +461,24 @@ export class Room extends Server {
     if (this.onlineUserIds(conn.id).has(st.userId)) return;
     this.cursorBuf.delete(st.n);
     this.broadcastMsg({ t: 'presence.leave', userId: st.userId }, [conn.id]);
+    // ตู้เซฟ: การ์ดของคนที่ออกไปต้องมีคนอื่นถือแทน
+    if (this.room?.game?.puzzle?.kind === 'safe') this.broadcastGame(conn.id);
     if (this.onlineUserIds(conn.id).size === 0) void this.flush();
   }
 
   // ---------------------------------------------------------------- board intents
 
   private handleIntent(conn: Connection, st: ConnState, msg: BoardIntent & { cid: string }): void {
-    const { cid, ...intent } = msg;
-    const res = applyIntent(this.board, intent as BoardIntent, this.actor(st.userId), Date.now());
+    const { cid, ...rest } = msg;
+    const intent = rest as BoardIntent;
+    // รูปต้องเป็นรูปที่คนนี้อัปโหลดไว้ในห้องนี้จริง
+    if (intent.t === 'sticker.add' && intent.key === IMAGE_KEY && this.images.get(intent.img?.id ?? '')?.ownerId !== st.userId) {
+      return this.send(conn, { t: 'reject', cid, reason: 'invalid' });
+    }
+    const removedImage = intent.t === 'sticker.remove' ? this.board.stickers.get(intent.id)?.img?.id : undefined;
+    const res = applyIntent(this.board, intent, this.actor(st.userId), Date.now());
     if (!res.ok) return this.send(conn, { t: 'reject', cid, reason: res.reason });
+    if (removedImage && !this.imageInUse(removedImage)) void this.deleteImage(removedImage);
     this.send(conn, { t: 'ack', cid });
     this.room!.nextZ = this.board.nextZ;
     this.markRoom();
@@ -366,6 +505,67 @@ export class Room extends Server {
     if (res.removedSticker) {
       this.markDeleted(`sticker:${res.removedSticker}`);
       this.broadcastMsg({ t: 'sticker.remove', id: res.removedSticker });
+    }
+  }
+
+  // ---------------------------------------------------------------- music
+
+  private async handleMusic(conn: Connection, st: ConnState, msg: MusicIntent & { cid: string }): Promise<void> {
+    const { cid, ...intent } = msg;
+    const room = this.room!;
+    const reject = (reason: MusicReason) => this.send(conn, { t: 'reject', cid, reason });
+    let res;
+    if (intent.t === 'music.add') {
+      const videoId = parseYouTubeId(intent.url);
+      if (!videoId) return reject('invalid-link');
+      const early = canAddTrack(room.music, st.userId);
+      if (early) return reject(early);
+      const info = await fetchVideoInfo(videoId);
+      if (info === 'unavailable') return reject('video-unavailable');
+      if (!this.room) return;
+      const track: MusicTrack = { id: randomId(12), videoId, title: info.title, author: info.author, addedBy: st.userId };
+      // ระหว่างรอ oEmbed state อาจเปลี่ยน → ใช้คิวล่าสุด
+      res = addTrack(this.room.music, track);
+    } else {
+      const canControl = room.hostUserId === st.userId || room.settings.musicControl === 'everyone';
+      res = applyMusic(room.music, intent, { userId: st.userId, canControl }, Date.now());
+    }
+    if (!res.ok) return reject(res.reason);
+    this.send(conn, { t: 'ack', cid });
+    if (res.changed) this.patchRoom({ music: res.music });
+  }
+
+  // ---------------------------------------------------------------- game (ปริศนา)
+
+  private handleGame(conn: Connection, st: ConnState, msg: GameIntent & { cid: string }): void {
+    const { cid, ...intent } = msg;
+    const res = applyGame(this.room!.game, intent as GameIntent, st.userId, Date.now(), gameRand());
+    if (!res.ok) return this.send(conn, { t: 'reject', cid, reason: res.reason });
+    this.send(conn, { t: 'ack', cid });
+    if (res.changed) this.setGame(res.game);
+  }
+
+  private setGame(game: GameState | null): void {
+    this.room!.game = game;
+    this.markRoom();
+    this.broadcastGame();
+  }
+
+  /** userId ที่ออนไลน์ เรียงตามลำดับเข้าห้อง (ใช้แจกการ์ดตู้เซฟ) */
+  private cardHolders(excludeConnId?: string): string[] {
+    return [...this.onlineUserIds(excludeConnId)].sort((a, b) => (this.users.get(a)?.n ?? 0) - (this.users.get(b)?.n ?? 0));
+  }
+
+  private gameView(userId: string, holders: string[]): GameView | null {
+    const g = this.room?.game;
+    return g ? projectGame(g, { userId, anonymous: this.room!.settings.anonymous }, holders) : null;
+  }
+
+  private broadcastGame(excludeConnId?: string): void {
+    const holders = this.cardHolders(excludeConnId);
+    for (const c of this.getConnections<ConnState>()) {
+      if (c.id === excludeConnId || !c.state?.userId) continue;
+      this.send(c, { t: 'game', game: this.gameView(c.state.userId, holders) });
     }
   }
 
@@ -462,6 +662,14 @@ export class Room extends Server {
         return this.patchRoom({ pick: null, speaker: { ...room.speaker, current: null }, timer: { endsAt: null, total: 0 } });
       case 'host.pickReset':
         return this.patchRoom({ speaker: { spoken: [], current: null } });
+      case 'host.game':
+        if (msg.op === 'close') return this.setGame(null);
+        // เปิดเกม = ปิดวงล้อสุ่มคนพูดที่ค้างอยู่ (overlay ซ้อนกันไม่ได้)
+        if (room.pick) this.patchRoom({ pick: null, speaker: { ...room.speaker, current: null } });
+        return this.setGame(openLobby(room.game));
+      case 'host.gameStart':
+        if (room.pick) this.patchRoom({ pick: null, speaker: { ...room.speaker, current: null } });
+        return this.setGame(startGame(room.game, msg.puzzle, now, gameRand()));
     }
   }
 
@@ -493,7 +701,7 @@ export class Room extends Server {
   /** Speaker picker (BRIEF §7.4): server สุ่มเอง แล้วทุกเครื่องเล่น timeline เดียวกัน */
   private startPick(style: PickerStyle): void {
     const room = this.room!;
-    if (room.phase === 'writing') return;
+    if (room.phase === 'writing' || room.game) return;
     const online = this.onlineUserIds();
     const writers = new Set([...this.board.notes.values()].map((n) => n.authorId));
     const pool = [...online].filter(
@@ -603,7 +811,7 @@ export class Room extends Server {
   }
 
   private roomView(): RoomView {
-    const { hostKeyHash: _h, nextN: _n, nextZ: _z, kicked: _k, ...view } = this.room!;
+    const { hostKeyHash: _h, nextN: _n, nextZ: _z, kicked: _k, game: _g, ...view } = this.room!;
     return view;
   }
 

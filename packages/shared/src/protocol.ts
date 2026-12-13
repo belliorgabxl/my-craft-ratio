@@ -6,8 +6,15 @@ import { z } from 'zod';
 import {
   BOARD_LIMIT,
   CHAT_MAX,
+  ELEMENT_TEXT_MAX,
   HOST_KEY_LENGTH,
+  IMAGE_ID_LENGTH,
+  IMAGE_MAX_DIM,
+  LIGHTS_SIZE,
   MAX_VOTES_PER_PERSON,
+  PIPES_H,
+  PIPES_W,
+  SAFE_DIGITS,
   NAME_MAX,
   NOTE_TEXT_MAX,
   STICKER_SCALE_MAX,
@@ -19,6 +26,8 @@ import {
 } from './config.ts';
 import type { ClientMessage, CreateRoomRequest } from './types.ts';
 import { ALL_NOTE_COLORS, AVATARS, REACTIONS, USER_COLORS } from './palette.ts';
+import { ELEMENT_COLORS } from './elements.ts';
+import { PUZZLE_IDS } from './games.ts';
 import { TEMPLATE_IDS } from './templates.ts';
 import { THEME_IDS } from './themes.ts';
 
@@ -30,6 +39,7 @@ const userId = token(USER_ID_LENGTH);
 const phase = z.enum(['writing', 'revealed', 'voting', 'done']);
 const pickerStyle = z.enum(['orb', 'gift', 'rubik', 'wheel']);
 const visibility = z.enum(['private', 'public']);
+const puzzle = z.enum(PUZZLE_IDS);
 
 const profile = {
   name: z.string().trim().min(1).max(NAME_MAX),
@@ -42,6 +52,16 @@ const stickerXform = {
   scale: z.number().min(STICKER_SCALE_MIN).max(STICKER_SCALE_MAX),
   rotation: z.number().min(-720).max(720),
 };
+// ข้อความยาวเกินถูกปฏิเสธ (ไม่ตัดเงียบๆ) — normalizeElement ตัดช่องว่างซ้ำอีกชั้น
+const elementText = z.string().max(ELEMENT_TEXT_MAX * 2);
+const elementColor = z.enum(ELEMENT_COLORS);
+const imageDim = z.number().int().min(1).max(IMAGE_MAX_DIM * 2);
+const elementExtra = {
+  text: elementText.optional(),
+  color: elementColor.optional(),
+  img: z.object({ id: token(IMAGE_ID_LENGTH), w: imageDim, h: imageDim }).optional(),
+};
+const trackId = z.string().regex(/^[A-Za-z0-9_-]{8,24}$/);
 
 export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('hello'), userId, userSecret: token(USER_SECRET_LENGTH), hostKey: token(HOST_KEY_LENGTH).optional(), ...profile }),
@@ -63,8 +83,17 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('note.color'), cid, id: entityId, color: z.enum(ALL_NOTE_COLORS) }),
   z.object({ t: z.literal('note.visibility'), cid, id: entityId, visibility }),
   z.object({ t: z.literal('note.delete'), cid, id: entityId }),
-  z.object({ t: z.literal('sticker.add'), cid, id: entityId, key: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).max(64), ...stickerXform }),
+  z.object({ t: z.literal('sticker.add'), cid, id: entityId, key: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).max(64), ...stickerXform, ...elementExtra }),
   z.object({ t: z.literal('sticker.transform'), cid, id: entityId, ...stickerXform }),
+  z.object({ t: z.literal('sticker.edit'), cid, id: entityId, text: elementText.optional(), color: elementColor.optional() }),
+
+  // เพลง (YouTube) — ลิงก์ถูก parse ที่ server อีกครั้ง
+  z.object({ t: z.literal('music.add'), cid, url: z.string().trim().min(1).max(300) }),
+  z.object({ t: z.literal('music.remove'), cid, trackId }),
+  z.object({ t: z.literal('music.play'), cid }),
+  z.object({ t: z.literal('music.pause'), cid }),
+  z.object({ t: z.literal('music.next'), cid }),
+  z.object({ t: z.literal('music.ended'), cid, trackId, error: z.boolean().optional() }),
   z.object({ t: z.literal('sticker.remove'), cid, id: entityId }),
   z.object({ t: z.literal('vote'), cid, noteId: entityId }),
 
@@ -86,6 +115,7 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
         hostCanArrangeWhenLocked: z.boolean(),
         pickIncludeNoNotes: z.boolean(),
         speakSeconds: z.number().int().min(0).max(600),
+        musicControl: z.enum(['everyone', 'host']),
       })
       .partial(),
   }),
@@ -101,6 +131,16 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('host.pickSkip') }),
   z.object({ t: z.literal('host.pickClose') }),
   z.object({ t: z.literal('host.pickReset') }),
+  z.object({ t: z.literal('host.game'), op: z.enum(['open', 'close']) }),
+  z.object({ t: z.literal('host.gameStart'), puzzle }),
+
+  // เกมปริศนา (ทุกคน) — ช่วงค่า index ตรวจซ้ำใน applyMove อีกชั้น
+  z.object({ t: z.literal('game.vote'), cid, puzzle }),
+  z.object({ t: z.literal('game.dial'), cid, i: z.number().int().min(0).max(SAFE_DIGITS - 1), d: z.union([z.literal(1), z.literal(-1)]) }),
+  z.object({ t: z.literal('game.light'), cid, i: z.number().int().min(0).max(LIGHTS_SIZE * LIGHTS_SIZE - 1) }),
+  z.object({ t: z.literal('game.pipe'), cid, i: z.number().int().min(0).max(PIPES_W * PIPES_H - 1) }),
+  z.object({ t: z.literal('game.reset'), cid }),
+  z.object({ t: z.literal('game.hint'), cid }),
 ]);
 
 export const CreateRoomSchema = z.object({

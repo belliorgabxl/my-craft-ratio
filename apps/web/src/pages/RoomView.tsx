@@ -7,6 +7,7 @@ import { THEME_FX } from '../fx/themes.ts';
 import { loadStickerManifest } from '../lib/stickers.ts';
 import type { Identity } from '../lib/identity.ts';
 import { navigate } from '../lib/router.ts';
+import { GameHost } from '../game/GameHost.tsx';
 import { PickerHost } from '../picker/PickerHost.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { selectIsHost, useRoomStore } from '../room/store.ts';
@@ -15,6 +16,7 @@ import { ChatInput } from '../ui/ChatInput.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import { HostPanel } from '../ui/HostPanel.tsx';
 import { MoodWidget } from '../ui/MoodWidget.tsx';
+import { MusicDock } from '../ui/MusicDock.tsx';
 import { RevealOverlay } from '../ui/RevealOverlay.tsx';
 import { Spotlight } from '../ui/Spotlight.tsx';
 import { StatusBar } from '../ui/StatusBar.tsx';
@@ -39,6 +41,7 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
   const theme = useRoomStore((s) => s.room?.theme ?? 'everyday');
   const isHost = useRoomStore(selectIsHost);
   const picking = useRoomStore((s) => !!s.room?.pick);
+  const gaming = useRoomStore((s) => !!s.game);
   const lite = useUi(selectLite);
   const ambientOn = useUi((s) => s.ambientOn);
   const { updateProfile, connection } = useRoom();
@@ -78,7 +81,7 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
 
   const fx = THEME_FX[theme];
   return (
-    <div className={`room ${picking ? 'picking' : ''} ${lite ? 'lite' : ''}`} data-theme={theme}>
+    <div className={`room ${picking ? 'picking' : ''} ${gaming ? 'gaming' : ''} ${lite ? 'lite' : ''}`} data-theme={theme}>
       {ready && <Board />}
       {fx.ambient && ambientOn && !lite && <AmbientLayer kind={fx.ambient} />}
       {fx.lights && <div className="string-lights" aria-hidden />}
@@ -89,6 +92,9 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
           <Toolbar />
           <StickerTray />
           <MoodWidget />
+          <ErrorBoundary label="music">
+            <MusicDock />
+          </ErrorBoundary>
           {isHost && <HostPanel />}
           <ErrorBoundary label="spotlight">
             <Spotlight />
@@ -98,6 +104,9 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
           </ErrorBoundary>
           <ErrorBoundary label="picker">
             <PickerHost />
+          </ErrorBoundary>
+          <ErrorBoundary label="game">
+            <GameHost />
           </ErrorBoundary>
           <ChatInput />
         </>

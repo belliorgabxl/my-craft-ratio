@@ -837,6 +837,1059 @@
    ]
   },
   {
+   "id": "work",
+   "name": "ทำงาน",
+   "icon": "work/laptop.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "work/laptop",
+     "file": "work/laptop.svg",
+     "tags": [
+      "คอม",
+      "โค้ด",
+      "laptop"
+     ]
+    },
+    {
+     "key": "work/desktop",
+     "file": "work/desktop.svg",
+     "tags": [
+      "คอม",
+      "จอ"
+     ]
+    },
+    {
+     "key": "work/memo",
+     "file": "work/memo.svg",
+     "tags": [
+      "จด",
+      "โน้ต",
+      "memo"
+     ]
+    },
+    {
+     "key": "work/clipboard",
+     "file": "work/clipboard.svg",
+     "tags": [
+      "เช็กลิสต์",
+      "checklist"
+     ]
+    },
+    {
+     "key": "work/pushpin",
+     "file": "work/pushpin.svg",
+     "tags": [
+      "ปักหมุด",
+      "สำคัญ",
+      "pin"
+     ]
+    },
+    {
+     "key": "work/paperclip",
+     "file": "work/paperclip.svg",
+     "tags": [
+      "แนบ",
+      "คลิป"
+     ]
+    },
+    {
+     "key": "work/bar-chart",
+     "file": "work/bar-chart.svg",
+     "tags": [
+      "กราฟ",
+      "ตัวเลข",
+      "metric"
+     ]
+    },
+    {
+     "key": "work/briefcase",
+     "file": "work/briefcase.svg",
+     "tags": [
+      "งาน",
+      "ทำงาน"
+     ]
+    },
+    {
+     "key": "work/money-bag",
+     "file": "work/money-bag.svg",
+     "tags": [
+      "เงิน",
+      "งบ",
+      "budget"
+     ]
+    },
+    {
+     "key": "work/hourglass",
+     "file": "work/hourglass.svg",
+     "tags": [
+      "รอ",
+      "wait"
+     ]
+    },
+    {
+     "key": "work/stopwatch",
+     "file": "work/stopwatch.svg",
+     "tags": [
+      "เวลา",
+      "จับเวลา"
+     ]
+    },
+    {
+     "key": "work/megaphone",
+     "file": "work/megaphone.svg",
+     "tags": [
+      "ประกาศ",
+      "announce"
+     ]
+    },
+    {
+     "key": "work/speech",
+     "file": "work/speech.svg",
+     "tags": [
+      "คุย",
+      "พูด"
+     ]
+    },
+    {
+     "key": "work/handshake",
+     "file": "work/handshake.svg",
+     "tags": [
+      "ร่วมมือ",
+      "ตกลง",
+      "deal"
+     ]
+    },
+    {
+     "key": "work/muscle",
+     "file": "work/muscle.svg",
+     "tags": [
+      "สู้",
+      "แข็งแรง"
+     ]
+    },
+    {
+     "key": "work/brain",
+     "file": "work/brain.svg",
+     "tags": [
+      "คิด",
+      "สมอง"
+     ]
+    },
+    {
+     "key": "work/eyes",
+     "file": "work/eyes.svg",
+     "tags": [
+      "ดู",
+      "มอง",
+      "review"
+     ]
+    },
+    {
+     "key": "work/key",
+     "file": "work/key.svg",
+     "tags": [
+      "กุญแจ",
+      "สำคัญ",
+      "key"
+     ]
+    },
+    {
+     "key": "work/lock",
+     "file": "work/lock.svg",
+     "tags": [
+      "ล็อก",
+      "ปลอดภัย",
+      "security"
+     ]
+    },
+    {
+     "key": "work/package",
+     "file": "work/package.svg",
+     "tags": [
+      "ส่งของ",
+      "release"
+     ]
+    },
+    {
+     "key": "work/gear",
+     "file": "work/gear.svg",
+     "tags": [
+      "ตั้งค่า",
+      "ระบบ",
+      "config"
+     ]
+    },
+    {
+     "key": "work/link",
+     "file": "work/link.svg",
+     "tags": [
+      "ลิงก์",
+      "เชื่อม"
+     ]
+    },
+    {
+     "key": "work/robot",
+     "file": "work/robot.svg",
+     "tags": [
+      "บอท",
+      "ai",
+      "automation"
+     ]
+    },
+    {
+     "key": "work/books",
+     "file": "work/books.svg",
+     "tags": [
+      "เรียนรู้",
+      "อ่าน",
+      "docs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": "ของกิน",
+   "icon": "food/pizza.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "food/pizza",
+     "file": "food/pizza.svg",
+     "tags": [
+      "พิซซ่า"
+     ]
+    },
+    {
+     "key": "food/burger",
+     "file": "food/burger.svg",
+     "tags": [
+      "เบอร์เกอร์"
+     ]
+    },
+    {
+     "key": "food/fries",
+     "file": "food/fries.svg",
+     "tags": [
+      "เฟรนช์ฟรายส์"
+     ]
+    },
+    {
+     "key": "food/sushi",
+     "file": "food/sushi.svg",
+     "tags": [
+      "ซูชิ"
+     ]
+    },
+    {
+     "key": "food/donut",
+     "file": "food/donut.svg",
+     "tags": [
+      "โดนัท"
+     ]
+    },
+    {
+     "key": "food/cake",
+     "file": "food/cake.svg",
+     "tags": [
+      "เค้ก",
+      "วันเกิด"
+     ]
+    },
+    {
+     "key": "food/shortcake",
+     "file": "food/shortcake.svg",
+     "tags": [
+      "เค้ก",
+      "ขนม"
+     ]
+    },
+    {
+     "key": "food/ice-cream",
+     "file": "food/ice-cream.svg",
+     "tags": [
+      "ไอติม"
+     ]
+    },
+    {
+     "key": "food/cookie",
+     "file": "food/cookie.svg",
+     "tags": [
+      "คุกกี้"
+     ]
+    },
+    {
+     "key": "food/popcorn",
+     "file": "food/popcorn.svg",
+     "tags": [
+      "ป๊อปคอร์น",
+      "ดูหนัง"
+     ]
+    },
+    {
+     "key": "food/taco",
+     "file": "food/taco.svg",
+     "tags": [
+      "ทาโก้"
+     ]
+    },
+    {
+     "key": "food/hot-dog",
+     "file": "food/hot-dog.svg",
+     "tags": [
+      "ฮอตดอก"
+     ]
+    },
+    {
+     "key": "food/watermelon",
+     "file": "food/watermelon.svg",
+     "tags": [
+      "แตงโม"
+     ]
+    },
+    {
+     "key": "food/strawberry",
+     "file": "food/strawberry.svg",
+     "tags": [
+      "สตรอว์เบอร์รี"
+     ]
+    },
+    {
+     "key": "food/avocado",
+     "file": "food/avocado.svg",
+     "tags": [
+      "อะโวคาโด"
+     ]
+    },
+    {
+     "key": "food/candy",
+     "file": "food/candy.svg",
+     "tags": [
+      "ลูกอม",
+      "ขนม"
+     ]
+    },
+    {
+     "key": "food/lollipop",
+     "file": "food/lollipop.svg",
+     "tags": [
+      "อมยิ้ม"
+     ]
+    },
+    {
+     "key": "food/chocolate",
+     "file": "food/chocolate.svg",
+     "tags": [
+      "ช็อกโกแลต"
+     ]
+    },
+    {
+     "key": "food/beer",
+     "file": "food/beer.svg",
+     "tags": [
+      "เบียร์",
+      "ฉลอง"
+     ]
+    },
+    {
+     "key": "food/cocktail",
+     "file": "food/cocktail.svg",
+     "tags": [
+      "น้ำผลไม้",
+      "ค็อกเทล"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nature",
+   "name": "ฟ้า & ธรรมชาติ",
+   "icon": "nature/rainbow.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "nature/rainbow",
+     "file": "nature/rainbow.svg",
+     "tags": [
+      "สายรุ้ง"
+     ]
+    },
+    {
+     "key": "nature/cloud",
+     "file": "nature/cloud.svg",
+     "tags": [
+      "เมฆ"
+     ]
+    },
+    {
+     "key": "nature/rain",
+     "file": "nature/rain.svg",
+     "tags": [
+      "ฝน"
+     ]
+    },
+    {
+     "key": "nature/storm",
+     "file": "nature/storm.svg",
+     "tags": [
+      "พายุ",
+      "ฟ้าผ่า"
+     ]
+    },
+    {
+     "key": "nature/sun-cloud",
+     "file": "nature/sun-cloud.svg",
+     "tags": [
+      "มีเมฆ"
+     ]
+    },
+    {
+     "key": "nature/tornado",
+     "file": "nature/tornado.svg",
+     "tags": [
+      "พายุหมุน",
+      "วุ่นวาย"
+     ]
+    },
+    {
+     "key": "nature/umbrella",
+     "file": "nature/umbrella.svg",
+     "tags": [
+      "ร่ม"
+     ]
+    },
+    {
+     "key": "nature/cherry-blossom",
+     "file": "nature/cherry-blossom.svg",
+     "tags": [
+      "ซากุระ",
+      "ดอกไม้"
+     ]
+    },
+    {
+     "key": "nature/sunflower",
+     "file": "nature/sunflower.svg",
+     "tags": [
+      "ทานตะวัน"
+     ]
+    },
+    {
+     "key": "nature/clover",
+     "file": "nature/clover.svg",
+     "tags": [
+      "โชคดี",
+      "lucky"
+     ]
+    },
+    {
+     "key": "nature/cactus",
+     "file": "nature/cactus.svg",
+     "tags": [
+      "กระบองเพชร"
+     ]
+    },
+    {
+     "key": "nature/seedling",
+     "file": "nature/seedling.svg",
+     "tags": [
+      "ต้นกล้า",
+      "เติบโต",
+      "grow"
+     ]
+    },
+    {
+     "key": "nature/maple",
+     "file": "nature/maple.svg",
+     "tags": [
+      "ใบไม้"
+     ]
+    },
+    {
+     "key": "nature/moon",
+     "file": "nature/moon.svg",
+     "tags": [
+      "พระจันทร์",
+      "กลางคืน"
+     ]
+    },
+    {
+     "key": "nature/star",
+     "file": "nature/star.svg",
+     "tags": [
+      "ดาว"
+     ]
+    },
+    {
+     "key": "nature/comet",
+     "file": "nature/comet.svg",
+     "tags": [
+      "ดาวหาง"
+     ]
+    },
+    {
+     "key": "nature/globe",
+     "file": "nature/globe.svg",
+     "tags": [
+      "โลก",
+      "global"
+     ]
+    },
+    {
+     "key": "nature/volcano",
+     "file": "nature/volcano.svg",
+     "tags": [
+      "ภูเขาไฟ",
+      "ระเบิด"
+     ]
+    },
+    {
+     "key": "nature/mushroom",
+     "file": "nature/mushroom.svg",
+     "tags": [
+      "เห็ด"
+     ]
+    },
+    {
+     "key": "nature/ocean",
+     "file": "nature/ocean.svg",
+     "tags": [
+      "ทะเล",
+      "คลื่น"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fun",
+   "name": "ของเล่น & สนุก",
+   "icon": "fun/game-die.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "fun/ghost",
+     "file": "fun/ghost.svg",
+     "tags": [
+      "ผี"
+     ]
+    },
+    {
+     "key": "fun/alien",
+     "file": "fun/alien.svg",
+     "tags": [
+      "เอเลี่ยน"
+     ]
+    },
+    {
+     "key": "fun/clown",
+     "file": "fun/clown.svg",
+     "tags": [
+      "ตัวตลก"
+     ]
+    },
+    {
+     "key": "fun/poop",
+     "file": "fun/poop.svg",
+     "tags": [
+      "อึ"
+     ]
+    },
+    {
+     "key": "fun/crown",
+     "file": "fun/crown.svg",
+     "tags": [
+      "มงกุฎ",
+      "ราชา",
+      "king"
+     ]
+    },
+    {
+     "key": "fun/gem",
+     "file": "fun/gem.svg",
+     "tags": [
+      "เพชร",
+      "ล้ำค่า"
+     ]
+    },
+    {
+     "key": "fun/magic",
+     "file": "fun/magic.svg",
+     "tags": [
+      "เวทมนตร์",
+      "magic"
+     ]
+    },
+    {
+     "key": "fun/crystal-ball",
+     "file": "fun/crystal-ball.svg",
+     "tags": [
+      "ทำนาย",
+      "ลูกแก้ว"
+     ]
+    },
+    {
+     "key": "fun/game-die",
+     "file": "fun/game-die.svg",
+     "tags": [
+      "ลูกเต๋า",
+      "สุ่ม"
+     ]
+    },
+    {
+     "key": "fun/game",
+     "file": "fun/game.svg",
+     "tags": [
+      "เกม",
+      "game"
+     ]
+    },
+    {
+     "key": "fun/puzzle",
+     "file": "fun/puzzle.svg",
+     "tags": [
+      "จิ๊กซอว์",
+      "ชิ้นส่วน"
+     ]
+    },
+    {
+     "key": "fun/teddy",
+     "file": "fun/teddy.svg",
+     "tags": [
+      "ตุ๊กตาหมี"
+     ]
+    },
+    {
+     "key": "fun/frisbee",
+     "file": "fun/frisbee.svg",
+     "tags": [
+      "จานร่อน"
+     ]
+    },
+    {
+     "key": "fun/kite",
+     "file": "fun/kite.svg",
+     "tags": [
+      "ว่าว"
+     ]
+    },
+    {
+     "key": "fun/soccer",
+     "file": "fun/soccer.svg",
+     "tags": [
+      "ฟุตบอล"
+     ]
+    },
+    {
+     "key": "fun/basketball",
+     "file": "fun/basketball.svg",
+     "tags": [
+      "บาส"
+     ]
+    },
+    {
+     "key": "fun/medal",
+     "file": "fun/medal.svg",
+     "tags": [
+      "เหรียญ",
+      "ที่หนึ่ง",
+      "winner"
+     ]
+    },
+    {
+     "key": "fun/boxing",
+     "file": "fun/boxing.svg",
+     "tags": [
+      "ชก",
+      "สู้"
+     ]
+    },
+    {
+     "key": "fun/yo-yo",
+     "file": "fun/yo-yo.svg",
+     "tags": [
+      "โยโย่",
+      "ขึ้นลง"
+     ]
+    },
+    {
+     "key": "fun/slot",
+     "file": "fun/slot.svg",
+     "tags": [
+      "ดวง",
+      "เสี่ยงโชค"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hands",
+   "name": "มือ & ท่าทาง",
+   "icon": "hands/ok.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "hands/ok",
+     "file": "hands/ok.svg",
+     "tags": [
+      "โอเค",
+      "ok"
+     ]
+    },
+    {
+     "key": "hands/victory",
+     "file": "hands/victory.svg",
+     "tags": [
+      "ชูสองนิ้ว",
+      "peace"
+     ]
+    },
+    {
+     "key": "hands/wave",
+     "file": "hands/wave.svg",
+     "tags": [
+      "สวัสดี",
+      "บาย",
+      "hi"
+     ]
+    },
+    {
+     "key": "hands/love-you",
+     "file": "hands/love-you.svg",
+     "tags": [
+      "รัก",
+      "love"
+     ]
+    },
+    {
+     "key": "hands/call-me",
+     "file": "hands/call-me.svg",
+     "tags": [
+      "โทร",
+      "call"
+     ]
+    },
+    {
+     "key": "hands/crossed",
+     "file": "hands/crossed.svg",
+     "tags": [
+      "ขอให้ผ่าน",
+      "ลุ้น"
+     ]
+    },
+    {
+     "key": "hands/thumbs-down",
+     "file": "hands/thumbs-down.svg",
+     "tags": [
+      "ไม่ชอบ",
+      "dislike"
+     ]
+    },
+    {
+     "key": "hands/fist",
+     "file": "hands/fist.svg",
+     "tags": [
+      "สู้ๆ"
+     ]
+    },
+    {
+     "key": "hands/pinched",
+     "file": "hands/pinched.svg",
+     "tags": [
+      "อิตาลี",
+      "เป๊ะ"
+     ]
+    },
+    {
+     "key": "hands/writing",
+     "file": "hands/writing.svg",
+     "tags": [
+      "เขียน",
+      "จด"
+     ]
+    },
+    {
+     "key": "hands/point-up",
+     "file": "hands/point-up.svg",
+     "tags": [
+      "ข้างบน",
+      "ชี้"
+     ]
+    },
+    {
+     "key": "hands/point-right",
+     "file": "hands/point-right.svg",
+     "tags": [
+      "ชี้",
+      "ขวา"
+     ]
+    },
+    {
+     "key": "hands/point-left",
+     "file": "hands/point-left.svg",
+     "tags": [
+      "ชี้",
+      "ซ้าย"
+     ]
+    },
+    {
+     "key": "hands/heart-hands",
+     "file": "hands/heart-hands.svg",
+     "tags": [
+      "มือหัวใจ",
+      "รัก"
+     ]
+    },
+    {
+     "key": "hands/palms-up",
+     "file": "hands/palms-up.svg",
+     "tags": [
+      "ขอ",
+      "ยื่น"
+     ]
+    },
+    {
+     "key": "hands/open-hands",
+     "file": "hands/open-hands.svg",
+     "tags": [
+      "ต้อนรับ"
+     ]
+    },
+    {
+     "key": "hands/raised-hand",
+     "file": "hands/raised-hand.svg",
+     "tags": [
+      "ยกมือ",
+      "ถาม"
+     ]
+    },
+    {
+     "key": "hands/fist-bump",
+     "file": "hands/fist-bump.svg",
+     "tags": [
+      "ชนกำปั้น"
+     ]
+    },
+    {
+     "key": "hands/vulcan",
+     "file": "hands/vulcan.svg",
+     "tags": [
+      "สป็อก"
+     ]
+    },
+    {
+     "key": "hands/nail-polish",
+     "file": "hands/nail-polish.svg",
+     "tags": [
+      "ชิลๆ",
+      "สวย"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "symbols",
+   "name": "หัวใจ & สัญลักษณ์",
+   "icon": "symbols/sparkling-heart.svg",
+   "credit": "Microsoft Fluent Emoji (MIT)",
+   "stickers": [
+    {
+     "key": "symbols/sparkling-heart",
+     "file": "symbols/sparkling-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "วิ้ง"
+     ]
+    },
+    {
+     "key": "symbols/growing-heart",
+     "file": "symbols/growing-heart.svg",
+     "tags": [
+      "หัวใจ"
+     ]
+    },
+    {
+     "key": "symbols/two-hearts",
+     "file": "symbols/two-hearts.svg",
+     "tags": [
+      "หัวใจ",
+      "คู่"
+     ]
+    },
+    {
+     "key": "symbols/heart-fire",
+     "file": "symbols/heart-fire.svg",
+     "tags": [
+      "หัวใจ",
+      "ไฟ",
+      "หลงใหล"
+     ]
+    },
+    {
+     "key": "symbols/broken-heart",
+     "file": "symbols/broken-heart.svg",
+     "tags": [
+      "อกหัก",
+      "เศร้า"
+     ]
+    },
+    {
+     "key": "symbols/orange-heart",
+     "file": "symbols/orange-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "ส้ม"
+     ]
+    },
+    {
+     "key": "symbols/yellow-heart",
+     "file": "symbols/yellow-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "เหลือง"
+     ]
+    },
+    {
+     "key": "symbols/green-heart",
+     "file": "symbols/green-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "เขียว"
+     ]
+    },
+    {
+     "key": "symbols/blue-heart",
+     "file": "symbols/blue-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "ฟ้า"
+     ]
+    },
+    {
+     "key": "symbols/purple-heart",
+     "file": "symbols/purple-heart.svg",
+     "tags": [
+      "หัวใจ",
+      "ม่วง"
+     ]
+    },
+    {
+     "key": "symbols/exclamation",
+     "file": "symbols/exclamation.svg",
+     "tags": [
+      "ตกใจ",
+      "สำคัญ",
+      "!"
+     ]
+    },
+    {
+     "key": "symbols/question-mark",
+     "file": "symbols/question-mark.svg",
+     "tags": [
+      "สงสัย",
+      "คำถาม",
+      "?"
+     ]
+    },
+    {
+     "key": "symbols/collision",
+     "file": "symbols/collision.svg",
+     "tags": [
+      "ปัง",
+      "ชน",
+      "boom"
+     ]
+    },
+    {
+     "key": "symbols/dizzy",
+     "file": "symbols/dizzy.svg",
+     "tags": [
+      "มึน",
+      "หมุน"
+     ]
+    },
+    {
+     "key": "symbols/zzz",
+     "file": "symbols/zzz.svg",
+     "tags": [
+      "ง่วง",
+      "หลับ"
+     ]
+    },
+    {
+     "key": "symbols/notes",
+     "file": "symbols/notes.svg",
+     "tags": [
+      "เพลง",
+      "ดนตรี",
+      "music"
+     ]
+    },
+    {
+     "key": "symbols/new",
+     "file": "symbols/new.svg",
+     "tags": [
+      "ใหม่",
+      "new"
+     ]
+    },
+    {
+     "key": "symbols/free",
+     "file": "symbols/free.svg",
+     "tags": [
+      "ฟรี",
+      "free"
+     ]
+    },
+    {
+     "key": "symbols/sos",
+     "file": "symbols/sos.svg",
+     "tags": [
+      "ช่วยด้วย",
+      "sos"
+     ]
+    },
+    {
+     "key": "symbols/cool-button",
+     "file": "symbols/cool-button.svg",
+     "tags": [
+      "เจ๋ง",
+      "cool"
+     ]
+    },
+    {
+     "key": "symbols/hundred-up",
+     "file": "symbols/hundred-up.svg",
+     "tags": [
+      "เติบโต",
+      "growth"
+     ]
+    },
+    {
+     "key": "symbols/recycle",
+     "file": "symbols/recycle.svg",
+     "tags": [
+      "วนซ้ำ",
+      "refactor"
+     ]
+    },
+    {
+     "key": "symbols/infinity",
+     "file": "symbols/infinity.svg",
+     "tags": [
+      "ไม่สิ้นสุด"
+     ]
+    },
+    {
+     "key": "symbols/stop-sign",
+     "file": "symbols/stop-sign.svg",
+     "tags": [
+      "หยุด",
+      "stop"
+     ]
+    }
+   ]
+  },
+  {
    "id": "labels",
    "name": "ป้ายคำ",
    "icon": "label/well-done",
@@ -936,6 +1989,134 @@
      "color": "#E8590C",
      "tags": [
       "Kudos 🙌"
+     ]
+    },
+    {
+     "key": "label/thank-you",
+     "label": "ขอบคุณนะ 🙏",
+     "color": "#D6336C",
+     "tags": [
+      "ขอบคุณนะ 🙏"
+     ]
+    },
+    {
+     "key": "label/love-it",
+     "label": "ชอบมาก 💖",
+     "color": "#E64980",
+     "tags": [
+      "ชอบมาก 💖"
+     ]
+    },
+    {
+     "key": "label/blocker",
+     "label": "Blocker 🧱",
+     "color": "#E03131",
+     "tags": [
+      "Blocker 🧱"
+     ]
+    },
+    {
+     "key": "label/risk",
+     "label": "ความเสี่ยง ⚠️",
+     "color": "#E67700",
+     "tags": [
+      "ความเสี่ยง ⚠️"
+     ]
+    },
+    {
+     "key": "label/idea",
+     "label": "ไอเดียดี 💡",
+     "color": "#F08C00",
+     "tags": [
+      "ไอเดียดี 💡"
+     ]
+    },
+    {
+     "key": "label/learned",
+     "label": "ได้เรียนรู้ 📚",
+     "color": "#1971C2",
+     "tags": [
+      "ได้เรียนรู้ 📚"
+     ]
+    },
+    {
+     "key": "label/keep",
+     "label": "ทำต่อไป 👍",
+     "color": "#2F9E44",
+     "tags": [
+      "ทำต่อไป 👍"
+     ]
+    },
+    {
+     "key": "label/stop",
+     "label": "เลิกทำ ✋",
+     "color": "#C92A2A",
+     "tags": [
+      "เลิกทำ ✋"
+     ]
+    },
+    {
+     "key": "label/try",
+     "label": "ลองดู 🧪",
+     "color": "#7048E8",
+     "tags": [
+      "ลองดู 🧪"
+     ]
+    },
+    {
+     "key": "label/me-too",
+     "label": "ฉันด้วย 🙋",
+     "color": "#0C8599",
+     "tags": [
+      "ฉันด้วย 🙋"
+     ]
+    },
+    {
+     "key": "label/owner",
+     "label": "ใครรับ? 👀",
+     "color": "#5F3DC4",
+     "tags": [
+      "ใครรับ? 👀"
+     ]
+    },
+    {
+     "key": "label/ship-it",
+     "label": "Ship it! 🚀",
+     "color": "#1C7ED6",
+     "tags": [
+      "Ship it! 🚀"
+     ]
+    },
+    {
+     "key": "label/tech-debt",
+     "label": "Tech debt 💸",
+     "color": "#862E9C",
+     "tags": [
+      "Tech debt 💸"
+     ]
+    },
+    {
+     "key": "label/quick-win",
+     "label": "Quick win ⚡",
+     "color": "#E8590C",
+     "tags": [
+      "Quick win ⚡"
+     ]
+    },
+    {
+     "key": "label/proud",
+     "label": "ภูมิใจ 🏆",
+     "color": "#C08A1E",
+     "tags": [
+      "ภูมิใจ 🏆"
+     ]
+    },
+    {
+     "key": "label/team-power",
+     "label": "ทีมเวิร์ก 🤝",
+     "color": "#099268",
+     "tags": [
+      "ทีมเวิร์ก 🤝"
      ]
     }
    ]

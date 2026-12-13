@@ -19,6 +19,7 @@ export function HostPanel() {
   const room = useRoomStore((s) => s.room!);
   const users = useRoomStore((s) => s.users);
   const progress = useRoomStore((s) => s.progress);
+  const game = useRoomStore((s) => s.game);
   const [collapsed, setCollapsed] = useState(false);
   const [settings, setSettings] = useState(false);
   const [custom, setCustom] = useState('');
@@ -106,6 +107,31 @@ export function HostPanel() {
         </div>
       )}
 
+      <div className="hp-section">
+        <div className="hp-label">
+          🧩 เกมปริศนา
+          {game ? ` · ${game.stage === 'lobby' ? 'กำลังโหวตเลือกเกม' : game.stage === 'playing' ? 'กำลังเล่น' : 'ปลดล็อกแล้ว'}` : ' · ช่วยกันไขหลัง retro'}
+        </div>
+        <div className="hp-row">
+          {game ? (
+            <>
+              {game.stage !== 'lobby' && (
+                <button className="btn small" onClick={() => host({ t: 'host.game', op: 'open' })}>
+                  🔁 เลือกเกมใหม่
+                </button>
+              )}
+              <button className="btn small" onClick={() => host({ t: 'host.game', op: 'close' })} data-testid="hp-game-close">
+                ✕ ปิดเกม
+              </button>
+            </>
+          ) : (
+            <button className="btn primary" onClick={() => host({ t: 'host.game', op: 'open' })} data-testid="game-open">
+              🧩 เริ่มเกม
+            </button>
+          )}
+        </div>
+      </div>
+
       {room.phase !== 'writing' && (
         <div className="hp-section" onPointerEnter={prefetchPicker}>
           <div className="hp-label">
@@ -119,7 +145,7 @@ export function HostPanel() {
                 </option>
               ))}
             </select>
-            <button className="btn primary" onClick={() => host({ t: 'host.pick', style: picker })} disabled={!!room.pick} data-testid="spin">
+            <button className="btn primary" onClick={() => host({ t: 'host.pick', style: picker })} disabled={!!room.pick || !!game} title={game ? 'ปิดเกมปริศนาก่อนถึงจะสุ่มคนพูดได้' : undefined} data-testid="spin">
               Spin!
             </button>
             {spoken.length > 0 && (

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { FatalCode, NoteView, Progress, RoomView, ServerMessage, StickerView, UserView } from '@retro/shared';
+import type { FatalCode, GameView, NoteView, Progress, RoomView, ServerMessage, StickerView, UserView } from '@retro/shared';
 
 export type ConnStatus = 'connecting' | 'open' | 'reconnecting' | 'fatal';
 
@@ -19,6 +19,8 @@ export interface RoomState {
   notes: Record<string, NoteView>;
   stickers: Record<string, StickerView>;
   progress: Progress;
+  /** เกมปริศนา (null = ไม่มีเกม) */
+  game: GameView | null;
   /** คนอื่นกำลังลากการ์ด (ephemeral) */
   remoteDrag: Record<string, RemoteDrag>;
   /** noteId → เวลาที่ได้ typing ล่าสุด */
@@ -40,6 +42,7 @@ const initial: RoomState = {
   notes: {},
   stickers: {},
   progress: { notes: 0, writers: [] },
+  game: null,
   remoteDrag: {},
   typing: {},
   flip: null,
@@ -89,6 +92,7 @@ export function applyServerMessage(msg: ServerMessage): void {
         notes: Object.fromEntries(msg.notes.map((n) => [n.id, n])),
         stickers: Object.fromEntries(msg.stickers.map((s) => [s.id, s])),
         progress: msg.progress,
+        game: msg.game,
         remoteDrag: {},
       });
       return;
@@ -121,6 +125,9 @@ export function applyServerMessage(msg: ServerMessage): void {
       return;
     case 'progress':
       setRoom({ progress: msg.progress });
+      return;
+    case 'game':
+      setRoom({ game: msg.game });
       return;
     case 'reveal.countdown':
       setRoom((s) => (s.room ? { room: { ...s.room, revealAt: msg.revealAt } } : s));

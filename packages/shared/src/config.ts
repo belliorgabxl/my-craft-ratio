@@ -63,6 +63,45 @@ export const TYPING_THROTTLE_MS = 1_000;
 export const STICKER_SIZE = 96;
 export const STICKER_SCALE_MIN = 0.4;
 export const STICKER_SCALE_MAX = 3;
+/** ป้ายข้อความ / คำพูดในบับเบิลที่ผู้ใช้พิมพ์เอง */
+export const ELEMENT_TEXT_MAX = 60;
+
+// --- รูปภาพที่ผู้ใช้อัปโหลด ---
+/** ขนาดไฟล์สูงสุดหลังย่อในเครื่อง (GIF ส่งไฟล์เดิม) */
+export const MAX_IMAGE_BYTES = 1_500_000;
+export const MAX_IMAGES_PER_USER = 20;
+export const MAX_IMAGES_TOTAL = 200;
+/** client ย่อรูปให้ด้านยาวไม่เกินนี้ก่อนอัปโหลด */
+export const IMAGE_MAX_DIM = 1_600;
+/** ด้านยาวของรูปบนบอร์ดที่ scale = 1 */
+export const IMAGE_BOARD_SIZE = 240;
+/** DO storage เก็บค่าละไม่เกิน 128 KiB → แบ่งรูปเป็นชิ้น */
+export const IMAGE_CHUNK_BYTES = 120_000;
+export const IMAGE_ID_LENGTH = 16;
+/** รูปที่อัปโหลดแล้วไม่ได้แปะเกินเวลานี้ถูกลบตอนอัปโหลดรูปถัดไป */
+export const IMAGE_ORPHAN_MS = 15 * 60 * 1000;
+
+// --- เพลง (YouTube) ---
+export const MUSIC_QUEUE_MAX = 50;
+export const MUSIC_PER_USER = 10;
+export const MUSIC_TITLE_MAX = 100;
+/** เริ่มเล่นล่วงหน้าเท่านี้ ให้ทุกเครื่องเริ่มพร้อมกัน */
+export const MUSIC_LEAD_MS = 800;
+/** เพลงในเครื่องคลาดจากเวลา server เกินนี้ (วินาที) → seek ให้ตรง */
+export const MUSIC_DRIFT_S = 2;
+
+// --- เกมปริศนา (หลัง retro) ---
+/** คำใบ้ที่ใช้ได้ต่อหนึ่งเกม */
+export const GAME_HINTS_MAX = 3;
+/** ตู้เซฟ: จำนวนหลักของรหัส และจำนวนสัญลักษณ์ทั้งหมด (ที่เกินจากรหัส = ตัวหลอก) */
+export const SAFE_DIGITS = 4;
+export const SAFE_SYMBOL_COUNT = 6;
+/** แผงไฟ: ขนาดตาราง และจำนวนสวิตช์ที่สุ่มกดตอนสร้างโจทย์ (= จำนวนครั้งที่กดน้อยสุดเพื่อแก้) */
+export const LIGHTS_SIZE = 5;
+export const LIGHTS_PRESSES = 4;
+/** ท่อน้ำ: ขนาดตาราง */
+export const PIPES_W = 6;
+export const PIPES_H = 4;
 
 // --- คอลัมน์ template (board coords) ---
 export const COLUMN_W = 560;

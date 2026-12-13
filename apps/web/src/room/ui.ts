@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { LITE_FPS_THRESHOLD, LITE_FPS_WINDOW_MS } from '@retro/shared';
+import { LITE_FPS_THRESHOLD, LITE_FPS_WINDOW_MS, type ElementExtra } from '@retro/shared';
 
 export type Selection = { kind: 'note' | 'sticker'; id: string } | null;
 
@@ -13,6 +13,14 @@ interface UiState {
   editingNoteId: string | null;
   /** โหมดแปะสติ๊กเกอร์ (stamp) */
   stampKey: string | null;
+  /** ข้อความ/สีของชิ้นงานที่สร้างเอง (ป้ายข้อความ, รูปทรง) ที่จะแปะ */
+  stampExtra: ElementExtra | null;
+  /** ชิ้นงาน (ป้าย/บับเบิล) ที่กำลังแก้ข้อความบนบอร์ด */
+  editingStickerId: string | null;
+  musicOpen: boolean;
+  /** เปิดฟังเพลงในเครื่องนี้ (ต้องกดเองทุกครั้งที่เข้าห้อง — นโยบาย autoplay ของเบราว์เซอร์) */
+  musicListening: boolean;
+  musicVolume: number;
   trayOpen: boolean;
   chatOpen: boolean;
   toasts: Toast[];
@@ -43,6 +51,11 @@ export const useUi = create<UiState>(() => ({
   selected: null,
   editingNoteId: null,
   stampKey: null,
+  stampExtra: null,
+  editingStickerId: null,
+  musicOpen: false,
+  musicListening: false,
+  musicVolume: stored('retro:musicVolume', 60),
   trayOpen: false,
   chatOpen: false,
   toasts: [],
@@ -57,9 +70,9 @@ export const useUi = create<UiState>(() => ({
 export const ui = useUi.getState;
 export const setUi = useUi.setState;
 
-export function persistPref(key: 'litePref' | 'ambientOn' | 'soundOn', value: UiState[typeof key]): void {
+export function persistPref(key: 'litePref' | 'ambientOn' | 'soundOn' | 'musicVolume', value: UiState[typeof key]): void {
   setUi({ [key]: value } as Partial<UiState>);
-  const storageKey = { litePref: 'retro:lite', ambientOn: 'retro:ambient', soundOn: 'retro:sound' }[key];
+  const storageKey = { litePref: 'retro:lite', ambientOn: 'retro:ambient', soundOn: 'retro:sound', musicVolume: 'retro:musicVolume' }[key];
   localStorage.setItem(storageKey, JSON.stringify(value));
 }
 
@@ -111,5 +124,21 @@ const REASON_TEXT: Record<string, string> = {
   'no-votes-left': 'แต้มโหวตหมดแล้ว — กดการ์ดที่โหวตไว้เพื่อถอน',
   'stickers-disabled': 'host ปิดการแปะสติ๊กเกอร์ไว้',
   'already-public': 'หลัง reveal แล้วโน๊ตเป็น public ถาวร',
+  invalid: 'ข้อมูลชิ้นงานไม่ถูกต้อง',
+  // เพลง
+  'not-allowed': '🎵 host ตั้งให้เฉพาะ host ควบคุมเพลงได้',
+  'queue-full': '🎵 คิวเพลงเต็มแล้ว',
+  'user-queue-full': '🎵 คุณเพิ่มเพลงในคิวครบโควตาแล้ว — รอให้เพลงของคุณเล่นก่อนนะ',
+  'invalid-link': '🎵 ลิงก์นี้ไม่ใช่ลิงก์ YouTube',
+  'video-unavailable': '🎵 คลิปนี้เล่นนอก YouTube ไม่ได้ (ถูกลบ / ตั้งเป็นส่วนตัว / ปิดการฝัง)',
+  empty: '🎵 ยังไม่มีเพลงในคิว',
+  // เกมปริศนา
+  'no-game': '🧩 ตอนนี้ไม่มีเกมเปิดอยู่',
+  'not-lobby': '🧩 เลือกเกมไปแล้ว — โหวตไม่ได้แล้ว',
+  'not-playing': '🧩 เกมนี้จบไปแล้ว',
+  'wrong-puzzle': '🧩 เกมเปลี่ยนไปแล้ว',
+  'no-hints': '💡 คำใบ้หมดแล้ว',
+  'tile-locked': '🔩 ท่อนี้ถูกยึดไว้ด้วยคำใบ้แล้ว',
+  'out-of-range': '🧩 ข้อมูลไม่ถูกต้อง',
 };
 export const reasonText = (r: string) => REASON_TEXT[r] ?? r;

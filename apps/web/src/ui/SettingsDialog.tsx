@@ -49,6 +49,11 @@ export function SettingsDialog({ onClose }: { onClose: () => void }) {
           <Toggle label="😀 อนุญาตให้แปะสติ๊กเกอร์" value={s.stickersEnabled} onChange={(v) => set({ stickersEnabled: v })} />
           <Toggle label="🧲 Host จัดเรียงการ์ดได้ตอนล็อก" value={s.hostCanArrangeWhenLocked} onChange={(v) => set({ hostCanArrangeWhenLocked: v })} />
           <Toggle label="🎲 สุ่มคนพูดรวมคนที่ไม่มีโน๊ต" value={s.pickIncludeNoNotes} onChange={(v) => set({ pickIncludeNoNotes: v })} />
+          <Toggle
+            label="🎵 ทุกคนกดเล่น/หยุด/ข้ามเพลงได้ (ปิด = เฉพาะ host, แต่ทุกคนยังเพิ่มคิวได้)"
+            value={s.musicControl !== 'host'}
+            onChange={(v) => set({ musicControl: v ? 'everyone' : 'host' })}
+          />
           <label className="pref">
             <span>🗳️ แต้มโหวตต่อคน</span>
             <input type="number" min={1} max={20} value={s.votesPerPerson} onChange={(e) => set({ votesPerPerson: Math.max(1, Math.min(20, Number(e.target.value) || 1)) })} />

@@ -11,7 +11,10 @@ import {
   type ClientMessage,
   type ClockSample,
   type FxMsg,
+  type GameIntent,
+  type GameView,
   type HelloMsg,
+  type MusicIntent,
   type ServerMessage,
   computeClockOffset,
 } from '@retro/shared';
@@ -62,6 +65,12 @@ export class RoomConnection {
   };
   /** optimistic update ที่รอ ack: cid → ฟังก์ชันย้อนกลับ */
   private pending = new Map<string, () => void>();
+  /**
+   * เกม: ระหว่างรอ ack ของการกดตัวเอง เก็บ state จาก server ไว้ก่อน (ไม่ให้ภาพเด้งกลับไปมาตอนกดรัวๆ)
+   * แล้วใช้ state ล่าสุดเมื่อ ack ครบ
+   */
+  private gameCids = new Set<string>();
+  private heldGame: { game: GameView | null } | null = null;
 
   // clock sync
   private clockSamples: ClockSample[] = [];
@@ -112,10 +121,24 @@ export class RoomConnection {
   }
 
   /** intent ที่บันทึกถาวร: ทำ optimistic ในเครื่องก่อน ถ้า server ปฏิเสธจะย้อนกลับ */
-  intent(i: BoardIntent, optimistic?: () => () => void): void {
+  intent(i: BoardIntent | MusicIntent, optimistic?: () => () => void): void {
     const cid = randomId(10);
     if (optimistic) this.pending.set(cid, optimistic());
     this.send({ ...i, cid } as ClientMessage);
+  }
+
+  /** intent เกม: optimistic เหมือน board แต่ state จริงมาจาก server เสมอ */
+  gameIntent(i: GameIntent, optimistic?: () => () => void): void {
+    const cid = randomId(10);
+    if (optimistic) this.pending.set(cid, optimistic());
+    this.gameCids.add(cid);
+    this.send({ ...i, cid } as ClientMessage);
+  }
+
+  private settleGame(cid: string): void {
+    if (!this.gameCids.delete(cid) || this.gameCids.size || !this.heldGame) return;
+    applyServerMessage({ t: 'game', game: this.heldGame.game });
+    this.heldGame = null;
   }
 
   moveCursor(x: number, y: number): void {
@@ -154,6 +177,8 @@ export class RoomConnection {
     this.lastCursor = '';
     // reconnect: optimistic ที่ค้างไม่ต้องย้อน — init ใหม่จะทับ state ทั้งก้อน
     this.pending.clear();
+    this.gameCids.clear();
+    this.heldGame = null;
     this.send(this.hello());
     this.clockSamples = [];
     this.send({ t: 'ping', t0: Date.now() });
@@ -188,13 +213,21 @@ export class RoomConnection {
       }
       case 'ack':
         this.pending.delete(msg.cid);
+        this.settleGame(msg.cid);
         return;
       case 'reject': {
         this.pending.get(msg.cid)?.();
         this.pending.delete(msg.cid);
+        this.settleGame(msg.cid);
         toast(reasonText(msg.reason));
         return;
       }
+      case 'game':
+        if (this.gameCids.size) {
+          this.heldGame = { game: msg.game };
+          return;
+        }
+        break;
       case 'fx':
         for (const fn of this.listeners.fx) fn(msg);
         if (msg.kind === 'react' || msg.kind === 'chat' || msg.kind === 'summon') return;

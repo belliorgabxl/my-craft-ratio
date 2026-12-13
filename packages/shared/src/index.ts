@@ -11,3 +11,6 @@ export * from './permissions.ts';
 export * from './reducer.ts';
 export * from './projection.ts';
 export * from './rng.ts';
+export * from './elements.ts';
+export * from './music.ts';
+export * from './games.ts';

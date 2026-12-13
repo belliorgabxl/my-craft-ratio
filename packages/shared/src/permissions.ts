@@ -17,7 +17,9 @@ export type Reason =
   | 'not-voting'
   | 'no-votes-left'
   | 'stickers-disabled'
-  | 'already-public';
+  | 'already-public'
+  /** ข้อมูลชิ้นงานไม่ครบ/ไม่ถูก (เช่น ป้ายไม่มีข้อความ, รูปที่ไม่ได้อัปโหลดไว้) */
+  | 'invalid';
 
 const writing = (c: ActorCtx) => c.phase === 'writing';
 const hostArranging = (c: ActorCtx) => c.isHost && (writing(c) || c.settings.hostCanArrangeWhenLocked);
@@ -64,6 +66,11 @@ export function checkSticker(intent: BoardIntent['t'], c: ActorCtx, sticker: Pic
       if (!sticker) return 'not-found';
       if (own && writing(c)) return null;
       return hostArranging(c) ? null : own ? 'locked' : 'not-owner';
+    case 'sticker.edit':
+      // แก้ข้อความ/สีได้เฉพาะเจ้าของ ช่วง writing
+      if (!sticker) return 'not-found';
+      if (!own) return 'not-owner';
+      return writing(c) ? null : 'locked';
     case 'sticker.remove':
       if (!sticker) return 'not-found';
       if (c.isHost) return null;

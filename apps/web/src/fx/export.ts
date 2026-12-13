@@ -1,4 +1,22 @@
-import { COLUMN_HEADER_H, NOTE_H, NOTE_W, STICKER_SIZE, columnOf, columnRects, getTemplate, type NoteView, type RoomView, type StickerView, type UserView } from '@retro/shared';
+import {
+  COLUMN_HEADER_H,
+  ELEMENT_COLORS,
+  NOTE_H,
+  NOTE_W,
+  STICKER_SIZE,
+  columnOf,
+  columnRects,
+  elementInk,
+  elementKind,
+  getTemplate,
+  type NoteView,
+  type RoomView,
+  type ShapeKey,
+  type StickerView,
+  type UserView,
+} from '@retro/shared';
+import { imageUrl } from '../lib/images.ts';
+import { SHAPE_DEFS, elementBox, shapeDataUrl } from '../lib/shapes.ts';
 import { stickerDef, stickerUrl } from '../lib/stickers.ts';
 
 type Visible = Extract<NoteView, { hidden: false }>;
@@ -68,7 +86,13 @@ export async function toPng(room: RoomView, notes: NoteView[], stickers: Sticker
   const ys: number[] = [];
   for (const c of cols) xs.push(c.x, c.x + c.w), ys.push(c.y, c.y + Math.max(600, Math.min(c.h, maxNoteBottom(notes) + 40)));
   for (const n of notes) xs.push(n.x, n.x + NOTE_W), ys.push(n.y, n.y + NOTE_H);
-  for (const s of stickers) xs.push(s.x - STICKER_SIZE, s.x + STICKER_SIZE), ys.push(s.y - STICKER_SIZE, s.y + STICKER_SIZE);
+  for (const s of stickers) {
+    // ป้ายข้อความไม่มีขนาดตายตัว — ประมาณจากความยาวข้อความ
+    const b = elementBox(s) ?? { w: 40 + (s.text?.length ?? 4) * 14, h: 40 };
+    const r = (Math.max(b.w, b.h) * s.scale) / 2;
+    xs.push(s.x - r, s.x + r);
+    ys.push(s.y - r, s.y + r);
+  }
   if (!xs.length) xs.push(0, 800), ys.push(0, 600);
   const pad = 60;
   const minX = Math.min(...xs) - pad;
@@ -104,7 +128,7 @@ export async function toPng(room: RoomView, notes: NoteView[], stickers: Sticker
 
   const items = [
     ...notes.map((n) => ({ z: n.z, draw: () => drawNote(ctx, n, users, room.settings.anonymous) })),
-    ...stickers.map((s) => ({ z: s.z, draw: () => drawSticker(ctx, s) })),
+    ...stickers.map((s) => ({ z: s.z, draw: () => drawSticker(ctx, s, room.id) })),
   ].sort((a, b) => a.z - b.z);
   for (const it of items) await it.draw();
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'));
@@ -139,25 +163,61 @@ function drawNote(ctx: CanvasRenderingContext2D, n: NoteView, users: Record<stri
   }
 }
 
-async function drawSticker(ctx: CanvasRenderingContext2D, s: StickerView) {
-  const def = stickerDef(s.key);
-  if (!def) return;
+function drawPill(ctx: CanvasRenderingContext2D, text: string, bg: string, ink: string) {
+  ctx.font = '600 20px "IBM Plex Sans Thai", sans-serif';
+  const tw = ctx.measureText(text).width + 28;
+  ctx.fillStyle = bg;
+  roundRect(ctx, -tw / 2, -20, tw, 40, 20);
+  ctx.fill();
+  ctx.fillStyle = ink;
+  ctx.fillText(text, -tw / 2 + 14, 7);
+}
+
+async function drawSticker(ctx: CanvasRenderingContext2D, s: StickerView, roomId: string) {
+  const kind = elementKind(s.key);
+  const color = s.color ?? ELEMENT_COLORS[0];
   ctx.save();
   ctx.translate(s.x, s.y);
   ctx.rotate((s.rotation * Math.PI) / 180);
   ctx.scale(s.scale, s.scale);
-  const url = stickerUrl(def);
-  if (url) {
-    const img = await loadImg(url);
-    if (img) ctx.drawImage(img, -STICKER_SIZE / 2, -STICKER_SIZE / 2, STICKER_SIZE, STICKER_SIZE);
-  } else if (def.label) {
-    ctx.font = '600 20px "IBM Plex Sans Thai", sans-serif';
-    const tw = ctx.measureText(def.label).width + 28;
-    ctx.fillStyle = def.color ?? '#333';
-    roundRect(ctx, -tw / 2, -20, tw, 40, 20);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.fillText(def.label, -tw / 2 + 14, 7);
+  if (kind === 'text' && s.text) {
+    drawPill(ctx, s.text, color, elementInk(color));
+  } else if (kind === 'image' && s.img) {
+    const b = elementBox(s)!;
+    const img = await loadImg(imageUrl(roomId, s.img.id));
+    if (img) {
+      // กรอบขาวแบบโพลารอยด์ให้เหมือนบนบอร์ด
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(-b.w / 2 - 5, -b.h / 2 - 5, b.w + 10, b.h + 10);
+      ctx.drawImage(img, -b.w / 2, -b.h / 2, b.w, b.h);
+    }
+  } else if (kind === 'shape') {
+    const sd = SHAPE_DEFS[s.key as ShapeKey];
+    const url = shapeDataUrl(s.key, color);
+    const img = url ? await loadImg(url) : null;
+    if (sd && img) {
+      ctx.drawImage(img, -sd.w / 2, -sd.h / 2, sd.w, sd.h);
+      if (sd.textBox && s.text) {
+        const tb = sd.textBox;
+        const size = s.text.length <= 10 ? 26 : s.text.length <= 20 ? 20 : s.text.length <= 36 ? 16 : 13;
+        ctx.font = `${size}px Itim, "IBM Plex Sans Thai", cursive`;
+        ctx.fillStyle = sd.textInk?.(color) ?? '#3b3226';
+        ctx.textAlign = 'center';
+        const lines = wrap(ctx, s.text, tb.w * sd.w).slice(0, Math.max(1, Math.floor((tb.h * sd.h) / (size * 1.2))));
+        const cx = -sd.w / 2 + (tb.x + tb.w / 2) * sd.w;
+        const cy = -sd.h / 2 + (tb.y + tb.h / 2) * sd.h - ((lines.length - 1) * size * 1.2) / 2 + size * 0.35;
+        lines.forEach((l, i) => ctx.fillText(l, cx, cy + i * size * 1.2));
+      }
+    }
+  } else {
+    const def = stickerDef(s.key);
+    const url = def && stickerUrl(def);
+    if (url) {
+      const img = await loadImg(url);
+      if (img) ctx.drawImage(img, -STICKER_SIZE / 2, -STICKER_SIZE / 2, STICKER_SIZE, STICKER_SIZE);
+    } else if (def?.label) {
+      drawPill(ctx, def.label, def.color ?? '#333', '#fff');
+    }
   }
   ctx.restore();
 }

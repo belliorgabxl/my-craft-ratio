@@ -1,8 +1,15 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
+  applyMove,
+  editElement,
+  normalizeElement,
   randomId,
+  type ElementExtra,
+  type GameIntent,
   type HostIntent,
   type Mood,
+  type MusicIntent,
+  type StickerImage,
   type NoteView,
   type StickerView,
   type UserProfile,
@@ -11,6 +18,7 @@ import {
 import { RoomConnection } from './connection.ts';
 import { getRoom, resetRoomStore, setRoom } from './store.ts';
 import type { Identity } from '../lib/identity.ts';
+import { uploadImage } from '../lib/images.ts';
 
 type StickerXform = Pick<StickerView, 'x' | 'y' | 'scale' | 'rotation'>;
 
@@ -29,8 +37,14 @@ export interface RoomApi {
   deleteNote(id: string): void;
   vote(noteId: string): void;
   typing(noteId: string): void;
-  addSticker(key: string, x: number, y: number): void;
+  addSticker(key: string, x: number, y: number, extra?: ElementExtra): void;
   transformSticker(id: string, t: StickerXform): void;
+  editSticker(id: string, patch: { text?: string; color?: string }): void;
+  /** ย่อ + อัปโหลดรูปไปที่ห้อง → ได้ข้อมูลรูปไว้แปะด้วย addSticker(IMAGE_KEY, …) */
+  uploadImage(file: Blob): Promise<StickerImage>;
+  music(intent: MusicIntent): void;
+  /** เกมปริศนา — การกดบนโจทย์แสดงผลทันทีในเครื่อง */
+  game(intent: GameIntent): void;
   removeSticker(id: string): void;
   react(emoji: string, x: number, y: number): void;
   chat(text: string): void;
@@ -144,12 +158,34 @@ export function RoomProvider(props: { roomId: string; identity: Identity; hostKe
           return patchNote(noteId, { myVotes: n.myVotes + delta, votes: n.votes + delta });
         }),
       typing: (noteId) => c.typing(noteId),
-      addSticker: (key, x, y) => {
+      addSticker: (key, x, y, extra = {}) => {
+        const el = normalizeElement(key, extra);
+        if (!el) return;
         const id = randomId(12);
-        const t = { x: Math.round(x), y: Math.round(y), scale: 1, rotation: Math.round((Math.random() - 0.5) * 24) };
-        c.intent({ t: 'sticker.add', id, key, ...t }, () =>
-          patchSticker(id, {}, { id, key, ...t, z: Number.MAX_SAFE_INTEGER, mine: true }),
+        // ลูกศร/ขีดเส้น/รูปภาพ วางตรงๆ ส่วนสติ๊กเกอร์เอียงนิดๆ ให้ดูแปะมือ
+        const tilt = key.startsWith('shape/') || key === 'custom/image' ? 0 : Math.round((Math.random() - 0.5) * 24);
+        const t = { x: Math.round(x), y: Math.round(y), scale: 1, rotation: tilt };
+        c.intent({ t: 'sticker.add', id, key, ...t, ...el }, () =>
+          patchSticker(id, {}, { id, key, ...t, ...el, z: Number.MAX_SAFE_INTEGER, mine: true }),
         );
+      },
+      editSticker: (id, patch) => {
+        const st = getRoom().stickers[id];
+        const next = st && editElement(st.key, st, patch);
+        if (!next) return;
+        c.intent({ t: 'sticker.edit', id, ...patch }, () => patchSticker(id, next));
+      },
+      uploadImage: (file) => uploadImage(roomId, idRef.current, file),
+      music: (intent) => c.intent(intent),
+      game: (intent) => {
+        if (intent.t !== 'game.dial' && intent.t !== 'game.light' && intent.t !== 'game.pipe') return c.gameIntent(intent);
+        c.gameIntent(intent, () => {
+          const prev = getRoom().game;
+          const next = prev?.puzzle && prev.stage === 'playing' ? applyMove(prev.puzzle, intent) : null;
+          if (!prev || !next || typeof next === 'string') return () => {};
+          setRoom({ game: { ...prev, puzzle: next, moves: prev.moves + 1 } });
+          return () => setRoom({ game: prev });
+        });
       },
       transformSticker: (id, t) => {
         const r = { x: Math.round(t.x), y: Math.round(t.y), scale: Math.round(t.scale * 100) / 100, rotation: Math.round(t.rotation) };

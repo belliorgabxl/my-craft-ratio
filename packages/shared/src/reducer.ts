@@ -7,6 +7,7 @@ import {
   STICKER_SCALE_MAX,
   STICKER_SCALE_MIN,
 } from './config.ts';
+import { editElement, normalizeElement } from './elements.ts';
 import { checkNote, checkSticker, type ActorCtx, type Reason } from './permissions.ts';
 import type { BoardIntent, Note, Sticker } from './types.ts';
 
@@ -109,7 +110,10 @@ export function applyIntent(s: BoardState, i: BoardIntent, c: ActorCtx, now: num
       let mine = 0;
       for (const st of s.stickers.values()) if (st.ownerId === c.userId) mine++;
       if (mine >= MAX_STICKERS_PER_USER || s.stickers.size >= MAX_STICKERS_TOTAL) return fail('limit');
+      const extra = normalizeElement(i.key, i);
+      if (!extra) return fail('invalid');
       s.stickers.set(i.id, {
+        ...extra,
         id: i.id,
         ownerId: c.userId,
         key: i.key,
@@ -130,6 +134,12 @@ export function applyIntent(s: BoardState, i: BoardIntent, c: ActorCtx, now: num
         rotation: i.rotation % 360,
       });
       return { ok: true, changedSticker: i.id };
+    case 'sticker.edit': {
+      const extra = editElement(sticker!.key, sticker!, i);
+      if (!extra) return fail('invalid');
+      Object.assign(sticker!, extra);
+      return { ok: true, changedSticker: i.id };
+    }
     case 'sticker.remove':
       s.stickers.delete(i.id);
       return { ok: true, removedSticker: i.id };

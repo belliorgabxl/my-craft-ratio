@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { NOTE_H, NOTE_PALETTES, NOTE_W, REACTIONS } from '@retro/shared';
 import { screenToBoard } from '../board/camera.ts';
+import { placeImages, viewCenterPoint } from '../board/placeImages.ts';
 import { reactionBus } from '../board/ReactionLayer.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectPhase, useRoomStore } from '../room/store.ts';
@@ -16,6 +17,7 @@ export function Toolbar() {
   const litePref = useUi((s) => s.litePref);
   const ambientOn = useUi((s) => s.ambientOn);
   const soundOn = useUi((s) => s.soundOn);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const newNote = () => {
     if (!writing) return toast('🔒 บอร์ดถูกล็อกอยู่ — เพิ่มโน๊ตไม่ได้');
@@ -33,9 +35,24 @@ export function Toolbar() {
       <button className="tool" title="โน๊ตใหม่ (N หรือดับเบิลคลิกบนบอร์ด)" onClick={newNote} disabled={!writing} data-testid="new-note">
         📝
       </button>
-      <button className={`tool ${trayOpen ? 'on' : ''}`} title="สติ๊กเกอร์ (S)" onClick={() => setUi({ trayOpen: !trayOpen, stampKey: null })}>
+      <button className={`tool ${trayOpen ? 'on' : ''}`} title="สติ๊กเกอร์ / ป้าย / รูปทรง (S)" onClick={() => setUi({ trayOpen: !trayOpen, stampKey: null, stampExtra: null })}>
         😀
       </button>
+      <button className="tool" title="แปะรูปจากเครื่อง (หรือลากไฟล์มาวาง / Ctrl+V)" onClick={() => fileRef.current?.click()} disabled={!writing} data-testid="add-image">
+        🖼️
+      </button>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/png,image/jpeg,image/gif,image/webp"
+        multiple
+        hidden
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          e.target.value = '';
+          if (files.length) void placeImages(api, files, viewCenterPoint());
+        }}
+      />
       <button className={`tool ${open === 'react' ? 'on' : ''}`} title="Reaction (R หรือ 1–6)" onClick={() => toggle('react')}>
         🎉
       </button>
@@ -84,7 +101,9 @@ export function Toolbar() {
           {[
             ['N', 'โน๊ตใหม่ที่ cursor'],
             ['ดับเบิลคลิก', 'โน๊ตใหม่ / แก้โน๊ต'],
-            ['S', 'ถาดสติ๊กเกอร์'],
+            ['S', 'ถาดสติ๊กเกอร์ / ป้าย / รูปทรง'],
+            ['Ctrl + V', 'วางรูปจาก clipboard (หรือลากไฟล์มาวาง)'],
+            ['ดับเบิลคลิกป้าย', 'แก้ข้อความป้าย / บับเบิล'],
             ['R, 1–6', 'ส่ง reaction'],
             ['/', 'Cursor chat'],
             ['Space + ลาก', 'เลื่อนบอร์ด (หรือลากพื้นที่ว่าง)'],

@@ -12,12 +12,12 @@
     "deploy": "npm run build && npm run deploy -w @retro/server",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
-    "bots": "node tools/bots/bots.ts",
-    "smoke": "node tools/bots/smoke-m1.ts && node tools/bots/smoke-board.ts",
-    "load": "node tools/bots/load.ts",
-    "fill": "node tools/bots/fill.ts",
+    "bots": "node --experimental-strip-types --no-warnings tools/bots/bots.ts",
+    "smoke": "node --experimental-strip-types --no-warnings tools/bots/smoke-m1.ts && node --experimental-strip-types --no-warnings tools/bots/smoke-board.ts && node --experimental-strip-types --no-warnings tools/bots/smoke-elements.ts && node --experimental-strip-types --no-warnings tools/bots/smoke-game.ts",
+    "load": "node --experimental-strip-types --no-warnings tools/bots/load.ts",
+    "fill": "node --experimental-strip-types --no-warnings tools/bots/fill.ts",
     "e2e": "playwright test",
-    "crowd": "node tools/bots/crowd.ts"
+    "crowd": "node --experimental-strip-types --no-warnings tools/bots/crowd.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

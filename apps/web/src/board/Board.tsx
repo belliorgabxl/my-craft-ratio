@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { NOTE_H, NOTE_PALETTES, NOTE_W, boardCenter, columnRects, getTemplate } from '@retro/shared';
 import { CursorLayer } from '../cursors/CursorLayer.tsx';
@@ -7,6 +7,7 @@ import { getRoom, selectIsHost, selectPhase, useRoomStore } from '../room/store.
 import { setUi, toast, ui, useUi } from '../room/ui.ts';
 import { camera, fitRect, onCameraChange, panBy, screenToBoard, zoomAt } from './camera.ts';
 import { NoteCard } from './NoteCard.tsx';
+import { placeImages, viewCenterPoint } from './placeImages.ts';
 import { pointer } from './pointer.ts';
 import { ReactionLayer } from './ReactionLayer.tsx';
 import { StickerItem } from './StickerItem.tsx';
@@ -70,7 +71,7 @@ export function Board() {
       if (e.type !== 'keydown' || isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
       const k = e.key.toLowerCase();
       if (k === 'escape') {
-        setUi({ stampKey: null, selected: null, trayOpen: false, chatOpen: false });
+        setUi({ stampKey: null, stampExtra: null, selected: null, trayOpen: false, chatOpen: false });
       } else if (k === 'n' || k === 'น') {
         e.preventDefault();
         createNoteAt(pointer.inside ? pointer.x - NOTE_W / 2 : screenToBoard(innerWidth / 2, innerHeight / 2).x - NOTE_W / 2, pointer.inside ? pointer.y - 30 : screenToBoard(innerWidth / 2, innerHeight / 2).y - NOTE_H / 2);
@@ -94,6 +95,35 @@ export function Board() {
       window.removeEventListener('keyup', onKey);
     };
   });
+
+  // วางรูปจาก clipboard (Ctrl+V) — ที่ตำแหน่ง cursor ถ้าอยู่บนบอร์ด ไม่งั้นกลางจอ
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (isTyping(e.target)) return;
+      const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'));
+      if (!files.length) return;
+      e.preventDefault();
+      void placeImages(api, files, pointer.inside ? { x: pointer.x, y: pointer.y } : viewCenterPoint());
+    };
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  }, [api]);
+
+  // ลากไฟล์รูปจากเครื่องมาวางบนบอร์ด
+  const [dropping, setDropping] = useState(false);
+  const hasFiles = (e: React.DragEvent) => e.dataTransfer.types.includes('Files');
+  const onDragOver = (e: React.DragEvent) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    if (!dropping) setDropping(true);
+  };
+  const onDrop = (e: React.DragEvent) => {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    setDropping(false);
+    void placeImages(api, [...e.dataTransfer.files], screenToBoard(e.clientX, e.clientY));
+  };
 
   const createNoteAt = (x: number, y: number) => {
     const s = getRoom();
@@ -122,8 +152,10 @@ export function Board() {
     }
     if (ui().stampKey && e.button === 0 && !(e.target as HTMLElement).closest('.tray')) {
       const p = screenToBoard(e.clientX, e.clientY);
-      api.addSticker(ui().stampKey!, p.x, p.y);
-      addRecentSticker(ui().stampKey!);
+      const key = ui().stampKey!;
+      api.addSticker(key, p.x, p.y, ui().stampExtra ?? undefined);
+      // ของที่สร้างเอง (ป้าย/รูปทรง) ไม่เก็บใน "ล่าสุด" เพราะข้อความ/สีต่างกันทุกครั้ง
+      if (!key.startsWith('custom/') && !key.startsWith('shape/')) addRecentSticker(key);
     }
   };
 
@@ -178,8 +210,12 @@ export function Board() {
       onPointerCancel={onPointerUp}
       onPointerLeave={() => (pointer.inside = false)}
       onDoubleClick={onDoubleClick}
+      onDragOver={onDragOver}
+      onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setDropping(false)}
+      onDrop={onDrop}
       data-testid="board"
     >
+      {dropping && <div className="drop-hint">🖼️ วางรูปตรงนี้เพื่อแปะบนบอร์ด</div>}
       <div ref={worldRef} className="world">
         <Columns template={template} />
         <StickersLayer />
