@@ -18,16 +18,11 @@ export type Reason =
   | 'no-votes-left'
   | 'stickers-disabled'
   | 'already-public'
-  /** ข้อมูลชิ้นงานไม่ครบ/ไม่ถูก (เช่น ป้ายไม่มีข้อความ, รูปที่ไม่ได้อัปโหลดไว้) */
   | 'invalid';
 
 const writing = (c: ActorCtx) => c.phase === 'writing';
 const hostArranging = (c: ActorCtx) => c.isHost && (writing(c) || c.settings.hostCanArrangeWhenLocked);
 
-/**
- * กติกาสิทธิ์ทั้งหมด (BRIEF §2, §3)  ใช้ทั้ง server (ตัวจริง) และ client (ซ่อนปุ่ม)
- * คืน null = ทำได้
- */
 export function checkNote(intent: BoardIntent['t'], c: ActorCtx, note: Pick<Note, 'authorId'> | null): Reason | null {
   const own = !!note && note.authorId === c.userId;
   switch (intent) {

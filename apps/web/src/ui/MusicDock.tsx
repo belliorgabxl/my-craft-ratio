@@ -157,7 +157,7 @@ function MusicPanel({ canControl }: { canControl: boolean }) {
           data-testid="music-url"
         />
         <button className="btn primary small" onClick={add} disabled={!url.trim()}>
-          ➕
+          +
         </button>
       </div>
       {queue.length === 0 ? (

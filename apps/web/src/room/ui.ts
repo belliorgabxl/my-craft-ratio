@@ -18,6 +18,8 @@ interface UiState {
   /** ชิ้นงาน (ป้าย/บับเบิล) ที่กำลังแก้ข้อความบนบอร์ด */
   editingStickerId: string | null;
   musicOpen: boolean;
+  /** แถบรายชื่อคนในห้อง (ขวามือ) */
+  membersOpen: boolean;
   /** เปิดฟังเพลงในเครื่องนี้ (ต้องกดเองทุกครั้งที่เข้าห้อง  นโยบาย autoplay ของเบราว์เซอร์) */
   musicListening: boolean;
   musicVolume: number;
@@ -54,6 +56,8 @@ export const useUi = create<UiState>(() => ({
   stampExtra: null,
   editingStickerId: null,
   musicOpen: false,
+  // เปิดไว้ก่อน  ยกเว้นจอแคบ (มือถือ) ที่แถบจะบังบอร์ด
+  membersOpen: stored('retro:membersOpen', typeof innerWidth === 'undefined' || innerWidth > 720),
   musicListening: false,
   musicVolume: stored('retro:musicVolume', 60),
   trayOpen: false,
@@ -70,9 +74,9 @@ export const useUi = create<UiState>(() => ({
 export const ui = useUi.getState;
 export const setUi = useUi.setState;
 
-export function persistPref(key: 'litePref' | 'ambientOn' | 'soundOn' | 'musicVolume', value: UiState[typeof key]): void {
+export function persistPref(key: 'litePref' | 'ambientOn' | 'soundOn' | 'musicVolume' | 'membersOpen', value: UiState[typeof key]): void {
   setUi({ [key]: value } as Partial<UiState>);
-  const storageKey = { litePref: 'retro:lite', ambientOn: 'retro:ambient', soundOn: 'retro:sound', musicVolume: 'retro:musicVolume' }[key];
+  const storageKey = { litePref: 'retro:lite', ambientOn: 'retro:ambient', soundOn: 'retro:sound', musicVolume: 'retro:musicVolume', membersOpen: 'retro:membersOpen' }[key];
   localStorage.setItem(storageKey, JSON.stringify(value));
 }
 

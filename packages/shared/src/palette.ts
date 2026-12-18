@@ -18,6 +18,13 @@ export const NOTE_PALETTES: Record<ThemeId, readonly string[]> = {
   christmas: ['#FFE3E0', '#DDF2DA', '#FFF4D6', '#F3E6D6', '#E1ECF7', '#F7DCE9', '#E9F7EF', '#FFFFFF'],
   songkran: ['#D8F1FF', '#E9F7FF', '#FFE7F0', '#FFF6CF', '#DDF7EA', '#EAE4FF', '#FFE9D6', '#FFFFFF'],
 };
+/** สีโน๊ตเริ่มต้นของแต่ละธีม (ตอนผู้ใช้ยังไม่เคยเลือกสี) — ฟ้าอ่อนของธีมนั้น */
+export const DEFAULT_NOTE_COLOR: Record<ThemeId, string> = {
+  everyday: '#CDEBFF',
+  'year-end': '#D9ECFF',
+  christmas: '#E1ECF7',
+  songkran: '#D8F1FF',
+};
 export const ALL_NOTE_COLORS = [...new Set(Object.values(NOTE_PALETTES).flat())] as [string, ...string[]];
 
 /** reaction ปุ่มลัด 1–6 (+ ชุดเต็ม) */

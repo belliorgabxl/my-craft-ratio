@@ -46,8 +46,8 @@ export function StickerTray() {
   return (
     <div className="tray" onPointerDown={(e) => e.stopPropagation()}>
       <div className="tray-head">
-        <strong className="tray-title">😀 สติ๊กเกอร์</strong>
-        <input className="tray-search" placeholder="🔍 ค้นหา เช่น แมว, fire, ขอบคุณ" value={q} onChange={(e) => setQ(e.target.value)} />
+        <strong className="tray-title">😀 Sticker</strong>
+        <input className="tray-search" placeholder="search..." value={q} onChange={(e) => setQ(e.target.value)} />
         <button className="icon-btn" onClick={() => setUi({ trayOpen: false, stampKey: null, stampExtra: null })} aria-label="ปิด" title="ปิด (Esc)">
           ✕
         </button>
@@ -89,7 +89,7 @@ export function StickerTray() {
         </div>
       )}
       <div className="tray-foot muted small">
-        {stampKey ? 'โหมดแปะ: คลิกบนบอร์ดได้เรื่อยๆ  Esc เพื่อเลิก' : creating ? 'ลากไฟล์รูปมาวางบนบอร์ด หรือกด Ctrl+V เพื่อวางรูปได้เลย' : 'เลือกสติ๊กเกอร์ แล้วคลิกบนบอร์ดเพื่อแปะ'}  Stickers: Microsoft Fluent Emoji (MIT)
+        {stampKey ? 'โหมดแปะ: คลิกบนบอร์ดได้เรื่อยๆ  Esc เพื่อเลิก' : creating ? 'ลากไฟล์รูปมาวางบนบอร์ด หรือกด Ctrl+V เพื่อวางรูปได้เลย' : 'เลือกสติ๊กเกอร์ แล้วคลิกบนบอร์ดเพื่อแปะ'}  
       </div>
     </div>
   );

@@ -15,6 +15,7 @@ import { selectLite, startFpsMonitor, toast, useUi } from '../room/ui.ts';
 import { ChatInput } from '../ui/ChatInput.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import { HostPanel } from '../ui/HostPanel.tsx';
+import { MembersPanel } from '../ui/MembersPanel.tsx';
 import { MoodWidget } from '../ui/MoodWidget.tsx';
 import { MusicDock } from '../ui/MusicDock.tsx';
 import { RevealOverlay } from '../ui/RevealOverlay.tsx';
@@ -85,7 +86,7 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
       {ready && <Board />}
       {fx.ambient && ambientOn && !lite && <AmbientLayer kind={fx.ambient} />}
       {fx.lights && <div className="string-lights" aria-hidden />}
-      <TopBar onEditProfile={() => setEditingProfile(true)} />
+      <TopBar />
       <StatusBar />
       {ready && (
         <>
@@ -95,7 +96,11 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
           <ErrorBoundary label="music">
             <MusicDock />
           </ErrorBoundary>
-          {isHost && <HostPanel />}
+          {/* คอลัมน์ขวา: แผง host (ถ้าเป็น host) + รายชื่อคนในห้อง  เรียงลงมาไม่ทับกัน */}
+          <div className="side-col">
+            {isHost && <HostPanel />}
+            <MembersPanel onEditProfile={() => setEditingProfile(true)} />
+          </div>
           <ErrorBoundary label="spotlight">
             <Spotlight />
           </ErrorBoundary>

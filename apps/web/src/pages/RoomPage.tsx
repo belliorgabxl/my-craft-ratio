@@ -4,6 +4,7 @@ import { getRoomInfo } from '../lib/api.ts';
 import { hostKeys, loadIdentity, saveIdentity, type Identity } from '../lib/identity.ts';
 import { RoomProvider } from '../room/RoomProvider.tsx';
 import { ProfileForm } from './ProfileForm.tsx';
+import { SciFiShell } from './SciFiShell.tsx';
 import { RoomView } from './RoomView.tsx';
 import { navigate } from '../lib/router.ts';
 
@@ -33,23 +34,27 @@ export function RoomPage({ roomId }: { roomId: string }) {
 
   if (!joined) {
     return (
-      <div className="page">
-        <div className="card join">
+      <SciFiShell>
+        <div className="hx-panel">
           {info === 'loading' ? (
-            <p className="muted">กำลังโหลดห้อง…</p>
+            <p className="hx-sub">กำลังโหลดห้อง…</p>
           ) : info === 'error' ? (
-            <p className="error">เชื่อมต่อ server ไม่ได้ ลองรีเฟรชอีกครั้ง</p>
+            <div className="hx-error">เชื่อมต่อ server ไม่ได้ ลองรีเฟรชอีกครั้ง</div>
           ) : (
-            <div>
-              <h1>{info.title}</h1>
-              <p className="muted join-sub">
-                {getTemplate(info.template).name}  ออนไลน์อยู่ {info.onlineCount} คน
+            <div className="hx-panel-head">
+              <span className="hx-label">คุณได้รับเชิญเข้าห้อง</span>
+              <h2>{info.title}</h2>
+              <p className="hx-sub">
+                <span className="hx-pill">{getTemplate(info.template).name}</span>
+                <span className="hx-online">
+                  <span className="hx-live" /> ออนไลน์อยู่ {info.onlineCount} คน
+                </span>
               </p>
             </div>
           )}
           <ProfileForm
             initial={identity}
-            submitLabel="เข้าห้อง "
+            submitLabel="เข้าห้อง"
             onSubmit={(p) => {
               const next = { ...identity, ...p };
               saveIdentity(next);
@@ -59,7 +64,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
             }}
           />
         </div>
-      </div>
+      </SciFiShell>
     );
   }
 
@@ -78,15 +83,17 @@ export function RoomPage({ roomId }: { roomId: string }) {
 
 function NotFound() {
   return (
-    <div className="page">
-      <div className="card center">
-        <div className="big-emoji">🫥</div>
-        <h1>ไม่พบห้องนี้</h1>
-        <p className="muted">ลิงก์อาจผิด หรือห้องหมดอายุไปแล้ว</p>
-        <button className="btn primary" onClick={() => navigate('/')}>
+    <SciFiShell>
+      <div className="hx-panel">
+        <div className="hx-panel-head">
+          <span className="hx-label">404 · ROOM NOT FOUND</span>
+          <h2>ไม่พบห้องนี้</h2>
+          <p className="hx-sub">ลิงก์อาจผิด หรือห้องหมดอายุไปแล้ว</p>
+        </div>
+        <button className="hx-submit" onClick={() => navigate('/')}>
           สร้างห้องใหม่
         </button>
       </div>
-    </div>
+    </SciFiShell>
   );
 }

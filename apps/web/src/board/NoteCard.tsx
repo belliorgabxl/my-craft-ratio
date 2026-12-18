@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from 'react';
+import { Lock, LockOpen } from 'lucide-react';
 import { NOTE_PALETTES, NOTE_TEXT_DEBOUNCE_MS, NOTE_TEXT_MAX, checkNote, type ActorCtx } from '@retro/shared';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectIsHost, selectPhase, useRoomStore } from '../room/store.ts';
@@ -13,6 +14,10 @@ function actor(): ActorCtx | null {
   if (!s.room || !s.you) return null;
   return { userId: s.you.id, isHost: selectIsHost(s), phase: s.room.phase, everRevealed: s.room.everRevealed, settings: s.room.settings };
 }
+
+/** ความกว้าง (%) ของแถบเซ็นเซอร์แต่ละบรรทัด — เลือกตาม id ให้โน๊ตแต่ละใบไม่เหมือนกันหมด */
+const REDACT_PATTERNS = [[92, 78, 85, 40], [88, 95, 60], [70, 90, 82, 55], [95, 66], [84, 72, 90, 48]] as const;
+const hashId = (s: string) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 
 export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
   const api = useRoom();
@@ -120,13 +125,30 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
     if (canEdit) setUi({ editingNoteId: id });
   };
 
-  const backColor = anonymous || !author ? note.color : author.color;
   const wiggle = typingAt && Date.now() - typingAt < 1500;
   const len = draft.length;
 
+  // โน๊ตที่ยังซ่อน: หน้าตาโน๊ตปกติ สีเดิม แต่ตัวหนังสือถูกเซ็นเซอร์
+  // (แถบเป็นลายปลอมจาก id — server ไม่ส่งความยาวข้อความมา และเราก็ไม่ควรเดา)
   const back = (
-    <div className="note-back" style={{ ['--back' as string]: backColor }}>
-      <span className="note-back-mark">🤫</span>
+    <div className="note-back" style={{ background: note.color }}>
+      <div className="note-redacted" aria-label="ข้อความถูกซ่อนไว้จนกว่า host จะ reveal">
+        {REDACT_PATTERNS[hashId(id) % REDACT_PATTERNS.length]!.map((w, i) => (
+          <i key={i} style={{ width: `${w}%` }} />
+        ))}
+      </div>
+      <div className="note-foot">
+        {author && !anonymous ? (
+          <span className="note-author">
+            {author.avatar} {author.name}
+          </span>
+        ) : (
+          <span />
+        )}
+        <span className="note-lock" title="private  คนอื่นยังไม่เห็น">
+          <Lock size={14} strokeWidth={2.25} aria-hidden />
+        </span>
+      </div>
     </div>
   );
 
@@ -194,7 +216,11 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
                 <span />
               )}
               <span className="note-badges">
-                {note.visibility === 'private' && <span title="private  คนอื่นยังไม่เห็น">🔒</span>}
+                {note.visibility === 'private' && (
+                  <span className="note-lock" title="private  คนอื่นยังไม่เห็น">
+                    <Lock size={14} strokeWidth={2.25} aria-hidden />
+                  </span>
+                )}
                 {(phase === 'voting' || phase === 'done') && note.votes > 0 && (
                   <span className={`vote-badge ${note.myVotes ? 'mine' : ''}`}>● {note.votes}</span>
                 )}
@@ -228,7 +254,7 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
                 disabled={everRevealed}
                 onClick={() => api.setNoteVisibility(id, note.visibility === 'private' ? 'public' : 'private')}
               >
-                {note.visibility === 'private' ? '🔒' : '🌐'}
+                {note.visibility === 'private' ? <Lock size={16} strokeWidth={2} aria-hidden /> : <LockOpen size={16} strokeWidth={2} aria-hidden />}
               </button>
               <button className="tool-btn" title="แก้ไข" onClick={() => setUi({ editingNoteId: id })}>
                 ✏️

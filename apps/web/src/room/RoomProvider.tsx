@@ -37,7 +37,8 @@ export interface RoomApi {
   deleteNote(id: string): void;
   vote(noteId: string): void;
   typing(noteId: string): void;
-  addSticker(key: string, x: number, y: number, extra?: ElementExtra): void;
+  /** คืน id ของชิ้นใหม่ (null ถ้าข้อมูลไม่ถูก)  xform: กำหนดขนาด/องศาเอง (ใช้ตอน paste) */
+  addSticker(key: string, x: number, y: number, extra?: ElementExtra, xform?: { scale: number; rotation: number }): string | null;
   transformSticker(id: string, t: StickerXform): void;
   editSticker(id: string, patch: { text?: string; color?: string }): void;
   /** ย่อ + อัปโหลดรูปไปที่ห้อง  ได้ข้อมูลรูปไว้แปะด้วย addSticker(IMAGE_KEY, …) */
@@ -158,16 +159,17 @@ export function RoomProvider(props: { roomId: string; identity: Identity; hostKe
           return patchNote(noteId, { myVotes: n.myVotes + delta, votes: n.votes + delta });
         }),
       typing: (noteId) => c.typing(noteId),
-      addSticker: (key, x, y, extra = {}) => {
+      addSticker: (key, x, y, extra = {}, xform) => {
         const el = normalizeElement(key, extra);
-        if (!el) return;
+        if (!el) return null;
         const id = randomId(12);
         // ลูกศร/ขีดเส้น/รูปภาพ วางตรงๆ ส่วนสติ๊กเกอร์เอียงนิดๆ ให้ดูแปะมือ
         const tilt = key.startsWith('shape/') || key === 'custom/image' ? 0 : Math.round((Math.random() - 0.5) * 24);
-        const t = { x: Math.round(x), y: Math.round(y), scale: 1, rotation: tilt };
+        const t = { x: Math.round(x), y: Math.round(y), scale: xform?.scale ?? 1, rotation: xform?.rotation ?? tilt };
         c.intent({ t: 'sticker.add', id, key, ...t, ...el }, () =>
           patchSticker(id, {}, { id, key, ...t, ...el, z: Number.MAX_SAFE_INTEGER, mine: true }),
         );
+        return id;
       },
       editSticker: (id, patch) => {
         const st = getRoom().stickers[id];

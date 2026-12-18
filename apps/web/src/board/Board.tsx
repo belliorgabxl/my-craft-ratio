@@ -1,11 +1,13 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { NOTE_H, NOTE_PALETTES, NOTE_W, boardCenter, columnRects, getTemplate } from '@retro/shared';
+import { NOTE_H, NOTE_W, boardCenter, columnRects, getTemplate } from '@retro/shared';
 import { CursorLayer } from '../cursors/CursorLayer.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectIsHost, selectPhase, useRoomStore } from '../room/store.ts';
 import { setUi, toast, ui, useUi } from '../room/ui.ts';
 import { camera, fitRect, onCameraChange, panBy, screenToBoard, zoomAt } from './camera.ts';
+import { CLIP_MIME, copySelection, pasteClip } from './clipboard.ts';
+import { newNoteColor } from './noteColor.ts';
 import { NoteCard } from './NoteCard.tsx';
 import { placeImages, viewCenterPoint } from './placeImages.ts';
 import { pointer } from './pointer.ts';
@@ -24,14 +26,15 @@ export function Board() {
   const locked = useRoomStore((s) => selectPhase(s) !== 'writing');
   const isHost = useRoomStore(selectIsHost);
 
-  // กล้อง  transform ของ world + พื้นหลังจุด (imperative ไม่ผ่าน React)
+  // กล้อง  transform ของ world + ลายพื้นหลัง (imperative ไม่ผ่าน React)
+  // ขนาดลายมาจาก CSS (--board-tile × --zoom) เพราะแต่ละธีมใช้ลายขนาดต่างกัน
   useEffect(() => {
     const board = boardRef.current!;
     const world = worldRef.current!;
+    let lastZoom = NaN;
     const apply = () => {
       world.style.transform = `translate3d(${-camera.x * camera.zoom}px, ${-camera.y * camera.zoom}px, 0) scale(${camera.zoom})`;
-      const size = 24 * camera.zoom;
-      board.style.backgroundSize = `${size}px ${size}px`;
+      if (camera.zoom !== lastZoom) board.style.setProperty('--zoom', String((lastZoom = camera.zoom)));
       board.style.backgroundPosition = `${-camera.x * camera.zoom}px ${-camera.y * camera.zoom}px`;
     };
     // เปิดห้องครั้งแรก: ให้คอลัมน์ทั้งหมดพอดีจอ
@@ -96,14 +99,34 @@ export function Board() {
     };
   });
 
-  // วางรูปจาก clipboard (Ctrl+V)  ที่ตำแหน่ง cursor ถ้าอยู่บนบอร์ด ไม่งั้นกลางจอ
+  // Ctrl+C: คัดลอกโน๊ต/สติ๊กเกอร์/ป้าย/รูปทรง/รูป ที่เลือกอยู่
+  useEffect(() => {
+    const onCopy = (e: ClipboardEvent) => {
+      if (isTyping(e.target) || !window.getSelection()?.isCollapsed) return;
+      const token = copySelection();
+      if (!token || !e.clipboardData) return;
+      e.preventDefault();
+      e.clipboardData.setData(CLIP_MIME, token);
+    };
+    window.addEventListener('copy', onCopy);
+    return () => window.removeEventListener('copy', onCopy);
+  }, []);
+
+  // Ctrl+V: รูปจาก clipboard ของระบบมาก่อน  ไม่งั้นวางของที่ก๊อปจากบอร์ด
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       if (isTyping(e.target)) return;
       const files = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith('image/'));
-      if (!files.length) return;
-      e.preventDefault();
-      void placeImages(api, files, pointer.inside ? { x: pointer.x, y: pointer.y } : viewCenterPoint());
+      if (files.length) {
+        e.preventDefault();
+        void placeImages(api, files, pointer.inside ? { x: pointer.x, y: pointer.y } : viewCenterPoint());
+        return;
+      }
+      // บางเบราว์เซอร์ไม่ส่ง MIME เฉพาะกลับมา  ถ้า clipboard ว่าง (ไม่มีข้อความอื่นทับ) ก็ใช้ของที่ก๊อปไว้
+      const data = e.clipboardData;
+      const token = data?.getData(CLIP_MIME) || (data && !data.getData('text/plain') ? null : undefined);
+      if (token === undefined) return;
+      if (pasteClip(api, token)) e.preventDefault();
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
@@ -128,9 +151,7 @@ export function Board() {
   const createNoteAt = (x: number, y: number) => {
     const s = getRoom();
     if (selectPhase(s) !== 'writing') return toast('🔒 บอร์ดถูกล็อกอยู่  เพิ่มโน๊ตไม่ได้');
-    const palette = NOTE_PALETTES[s.room?.theme ?? 'everyday'];
-    const color = localStorage.getItem('retro:noteColor') ?? palette[0]!;
-    const id = api.createNote(x, y, palette.includes(color) ? color : palette[0]!);
+    const id = api.createNote(x, y, newNoteColor(s.room?.theme));
     setUi({ editingNoteId: id, selected: { kind: 'note', id } });
   };
 

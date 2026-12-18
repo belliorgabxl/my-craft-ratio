@@ -116,12 +116,12 @@ export async function toPng(room: RoomView, notes: NoteView[], stickers: Sticker
 
   cols.forEach((c, i) => {
     const colH = Math.max(...ys) - c.y;
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = Math.min(0.55, Number(css.getPropertyValue('--column-alpha')) + 0.1 || 0.55);
     ctx.fillStyle = tmpl.columns[i]!.tint;
     roundRect(ctx, c.x, c.y, c.w, colH, 24);
     ctx.fill();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#3b3226';
+    ctx.fillStyle = css.getPropertyValue('--column-head').trim() || '#3b3226';
     ctx.font = '600 30px "IBM Plex Sans Thai", sans-serif';
     ctx.fillText(`${tmpl.columns[i]!.emoji} ${tmpl.columns[i]!.title}`, c.x + 24, c.y + COLUMN_HEADER_H / 2 + 12);
   });
@@ -141,7 +141,7 @@ function drawNote(ctx: CanvasRenderingContext2D, n: NoteView, users: Record<stri
   ctx.shadowColor = 'rgba(80,60,30,0.18)';
   ctx.shadowBlur = 12;
   ctx.shadowOffsetY = 4;
-  ctx.fillStyle = n.hidden ? '#bbb' : n.color;
+  ctx.fillStyle = n.color;
   roundRect(ctx, n.x, n.y, NOTE_W, NOTE_H, 2);
   ctx.fill();
   ctx.restore();

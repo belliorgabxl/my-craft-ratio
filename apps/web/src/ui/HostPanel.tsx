@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Puzzle } from 'lucide-react';
+import { LockOpen, Puzzle } from 'lucide-react';
 import { THEMES, type PickerStyle } from '@retro/shared';
 import { viewCenter } from '../board/camera.ts';
 import { prefetchPicker } from '../picker/prefetch.ts';
@@ -77,7 +77,7 @@ export function HostPanel() {
       {room.phase === 'revealed' && (
         <div className="hp-row">
           <button className="btn" onClick={() => host({ t: 'host.phase', phase: 'writing' })} title="ให้ทุกคนเพิ่มโน๊ตได้อีก (โน๊ตใหม่จะเป็น public)">
-            🔓 Unlock
+            <LockOpen size={16} strokeWidth={2.25} aria-hidden /> Unlock
           </button>
           <button className="btn primary" onClick={() => host({ t: 'host.phase', phase: 'voting' })} data-testid="start-voting">
             🗳️ เริ่มโหวต

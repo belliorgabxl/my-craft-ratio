@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { ImagePlus, Keyboard, MessageCircle, PartyPopper, Settings, Smile, StickyNote } from 'lucide-react';
-import { NOTE_H, NOTE_PALETTES, NOTE_W, REACTIONS } from '@retro/shared';
+import { NOTE_H, NOTE_W, REACTIONS } from '@retro/shared';
 import { screenToBoard } from '../board/camera.ts';
+import { newNoteColor } from '../board/noteColor.ts';
 import { placeImages, viewCenterPoint } from '../board/placeImages.ts';
 import { reactionBus } from '../board/ReactionLayer.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
@@ -28,7 +29,7 @@ export function Toolbar() {
     const c = screenToBoard(window.innerWidth / 2, window.innerHeight / 2);
     const theme = getRoom().room?.theme ?? 'everyday';
     const jitter = () => (Math.random() - 0.5) * 120;
-    const id = api.createNote(c.x - NOTE_W / 2 + jitter(), c.y - NOTE_H / 2 + jitter(), localStorage.getItem('retro:noteColor') ?? NOTE_PALETTES[theme][0]!);
+    const id = api.createNote(c.x - NOTE_W / 2 + jitter(), c.y - NOTE_H / 2 + jitter(), newNoteColor(theme));
     setUi({ editingNoteId: id, selected: { kind: 'note', id } });
   };
 
@@ -106,7 +107,7 @@ export function Toolbar() {
             ['N', 'โน๊ตใหม่ที่ cursor'],
             ['ดับเบิลคลิก', 'โน๊ตใหม่ / แก้โน๊ต'],
             ['S', 'ถาดสติ๊กเกอร์ / ป้าย / รูปทรง'],
-            ['Ctrl + V', 'วางรูปจาก clipboard (หรือลากไฟล์มาวาง)'],
+            ['Ctrl + C / V', 'คัดลอก / วางของที่เลือก (วางรูปจาก clipboard ได้ด้วย)'],
             ['ดับเบิลคลิกป้าย', 'แก้ข้อความป้าย / บับเบิล'],
             ['R, 1–6', 'ส่ง reaction'],
             ['/', 'Cursor chat'],
