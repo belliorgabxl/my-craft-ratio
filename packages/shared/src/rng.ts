@@ -1,4 +1,4 @@
-/** seeded RNG (mulberry32) — ทุกเครื่องได้ลำดับเดียวกันจาก seed เดียวกัน */
+/** seeded RNG (mulberry32)  ทุกเครื่องได้ลำดับเดียวกันจาก seed เดียวกัน */
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {

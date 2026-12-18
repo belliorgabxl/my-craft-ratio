@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useRoom } from '../room/RoomProvider.tsx';
 
-/** เวลาของ server ที่อัปเดตทุก intervalMs (ใช้กับ timer / countdown) — active=false หยุดนับ */
+/** เวลาของ server ที่อัปเดตทุก intervalMs (ใช้กับ timer / countdown)  active=false หยุดนับ */
 export function useServerNow(active: boolean, intervalMs = 250): number {
   const { connection } = useRoom();
   const [now, setNow] = useState(() => connection.serverNow());

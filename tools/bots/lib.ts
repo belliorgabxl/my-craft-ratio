@@ -1,4 +1,4 @@
-// ใช้ WebSocket/fetch ในตัวของ Node ≥ 22 — ไม่มี dependency
+// ใช้ WebSocket/fetch ในตัวของ Node ≥ 22  ไม่มี dependency
 import type { ClientMessage, CreateRoomResponse, ServerMessage } from '../../packages/shared/src/types.ts';
 import { AVATARS, USER_COLORS } from '../../packages/shared/src/palette.ts';
 import { randomId } from '../../packages/shared/src/ids.ts';

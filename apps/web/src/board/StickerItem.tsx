@@ -146,7 +146,7 @@ export const StickerItem = memo(function StickerItem({ id }: { id: string }) {
         {url && <img src={url} width={box!.w} height={box!.h} alt="" draggable={false} />}
         {sd?.textBox && (textInput || st.text) && (
           <div
-            className="el-shape-text"
+            className={`el-shape-text${sd.textInk?.(color) === '#FFFFFF' ? ' ink-light' : ''}`}
             style={{
               left: `${sd.textBox.x * 100}%`, top: `${sd.textBox.y * 100}%`, width: `${sd.textBox.w * 100}%`, height: `${sd.textBox.h * 100}%`,
               color: sd.textInk?.(color), fontSize: bubbleFont(st.text ?? ''),
@@ -159,7 +159,7 @@ export const StickerItem = memo(function StickerItem({ id }: { id: string }) {
     );
   } else if (kind === 'text') {
     content = (
-      <span className="label-sticker custom" style={{ background: color, color: elementInk(color) }}>
+      <span className={`label-sticker custom${elementInk(color) === '#FFFFFF' ? ' ink-light' : ''}`} style={{ background: color, color: elementInk(color) }}>
         {textInput ?? st.text}
       </span>
     );

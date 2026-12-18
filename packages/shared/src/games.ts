@@ -1,5 +1,5 @@
 /**
- * เกมปริศนาหลัง retro (escape-room เล็กๆ) — logic ล้วน ใช้ร่วมกันทั้ง server และ client
+ * เกมปริศนาหลัง retro (escape-room เล็กๆ)  logic ล้วน ใช้ร่วมกันทั้ง server และ client
  * server สร้างโจทย์ + ตัดสินว่าปลดล็อกแล้วหรือยัง (เฉลยไม่เคยออกจาก server)
  * client ใช้ applyMove ทำ optimistic update และ pipeFlow วาดน้ำไหล
  */
@@ -87,7 +87,7 @@ function makeSafe(rand: () => number): SafeFull {
     rand,
   ).slice(0, SAFE_DIGITS);
   const code = lockIdx.map((i) => val[i]!);
-  // หน้าปัดเริ่มที่ 0000 — ห้ามเป็นเฉลยตั้งแต่แรก
+  // หน้าปัดเริ่มที่ 0000  ห้ามเป็นเฉลยตั้งแต่แรก
   if (!code.some((d) => d !== 0)) code[0] = val[lockIdx[0]!] = 1 + Math.floor(rand() * 9);
   return {
     kind: 'safe',
@@ -100,7 +100,7 @@ function makeSafe(rand: () => number): SafeFull {
   };
 }
 
-/** แก้กรณีเปลี่ยนค่าเฉลยหลังสร้างการ์ด (code 0000) — สร้างการ์ดจากค่าจริงอีกรอบ */
+/** แก้กรณีเปลี่ยนค่าเฉลยหลังสร้างการ์ด (code 0000)  สร้างการ์ดจากค่าจริงอีกรอบ */
 function fixCards(cards: SafeCard[], syms: string[], val: number[]): SafeCard[] {
   const v = (s: string) => val[syms.indexOf(s)]!;
   return cards.map((c) => {
@@ -112,7 +112,7 @@ function fixCards(cards: SafeCard[], syms: string[], val: number[]): SafeCard[] 
 
 /**
  * แจกการ์ดให้คนที่ออนไลน์ (เรียงตามลำดับเข้าห้อง):
- * คนน้อยกว่าการ์ด → ถือหลายใบ, คนมากกว่าการ์ด → บางคนถือใบซ้ำกัน
+ * คนน้อยกว่าการ์ด  ถือหลายใบ, คนมากกว่าการ์ด  บางคนถือใบซ้ำกัน
  */
 export function safeCardsFor(total: number, holders: readonly string[], userId: string): number[] {
   const idx = holders.indexOf(userId);
@@ -126,7 +126,7 @@ export function safeCardsFor(total: number, holders: readonly string[], userId: 
 
 // ================================================================ แผงไฟ
 
-/** กดสวิตช์ i → สลับตัวเองและช่องติดกัน 4 ทิศ */
+/** กดสวิตช์ i  สลับตัวเองและช่องติดกัน 4 ทิศ */
 export function lightsPress(on: readonly boolean[], size: number, i: number): boolean[] {
   const next = [...on];
   const r = Math.floor(i / size);
@@ -141,7 +141,7 @@ export function lightsPress(on: readonly boolean[], size: number, i: number): bo
 
 function makeLights(rand: () => number): LightsFull {
   const n = LIGHTS_SIZE * LIGHTS_SIZE;
-  // เริ่มจากไฟติดครบ แล้วกดสุ่ม → กดชุดเดิมซ้ำก็กลับมาติดครบ (แก้ได้เสมอ)
+  // เริ่มจากไฟติดครบ แล้วกดสุ่ม  กดชุดเดิมซ้ำก็กลับมาติดครบ (แก้ได้เสมอ)
   const presses = shuffled(
     Array.from({ length: n }, (_, i) => i),
     rand,
@@ -159,7 +159,7 @@ function makeLights(rand: () => number): LightsFull {
 
 export const DIR = { N: 1, E: 2, S: 4, W: 8 } as const;
 
-/** หมุนตามเข็มนาฬิกา r ครั้ง: N→E→S→W */
+/** หมุนตามเข็มนาฬิกา r ครั้ง: NESW */
 export function rotateMask(m: number, r: number): number {
   let x = m;
   for (let k = 0; k < ((r % 4) + 4) % 4; k++) x = ((x << 1) | (x >> 3)) & 15;
@@ -204,7 +204,7 @@ export function pipeFlow(p: PipesPublic): { wet: boolean[]; done: boolean } {
   return { wet, done: wet[end]! && !!(pipeMask(p, end) & DIR.E) };
 }
 
-/** ท่อตรง (N|S) และท่องอ (N|E) — มุมหมุนที่ทำให้ได้ช่องเปิดตามต้องการ */
+/** ท่อตรง (N|S) และท่องอ (N|E)  มุมหมุนที่ทำให้ได้ช่องเปิดตามต้องการ */
 function shapeFor(mask: number): { base: number; rot: number } {
   for (const base of [DIR.N | DIR.S, DIR.N | DIR.E]) {
     for (let r = 0; r < 4; r++) if (rotateMask(base, r) === mask) return { base, rot: r };
@@ -217,7 +217,7 @@ function makePipes(rand: () => number): PipesFull {
   const h = PIPES_H;
   const src = Math.floor(rand() * h);
   const dst = Math.floor(rand() * h);
-  // เส้นทางเฉลย: DFS แบบสุ่มจากก๊อกไปแม่กุญแจ (visited ถาวร → เส้นทางไม่ทับตัวเอง)
+  // เส้นทางเฉลย: DFS แบบสุ่มจากก๊อกไปแม่กุญแจ (visited ถาวร  เส้นทางไม่ทับตัวเอง)
   const target = dst * w + w - 1;
   const parent = new Map<number, number>([[src * w, -1]]);
   const stack = [src * w];
@@ -292,7 +292,7 @@ export function isSolved(p: PuzzleFull): boolean {
 type MoveIntent = Extract<GameIntent, { t: 'game.dial' | 'game.light' | 'game.pipe' }>;
 
 /**
- * การกดบนโจทย์ (ใช้ได้ทั้งโจทย์เต็มบน server และโจทย์ที่ client เห็น) — คืน object ใหม่หรือเหตุผลที่กดไม่ได้
+ * การกดบนโจทย์ (ใช้ได้ทั้งโจทย์เต็มบน server และโจทย์ที่ client เห็น)  คืน object ใหม่หรือเหตุผลที่กดไม่ได้
  * field ลับ (need) ถูกอัปเดตด้วยถ้ามี
  */
 export function applyMove<P extends PuzzlePublic>(p: P, a: MoveIntent): P | GameReason {
@@ -326,7 +326,7 @@ export function applyMove<P extends PuzzlePublic>(p: P, a: MoveIntent): P | Game
   }
 }
 
-/** เปิดคำใบ้ 1 ข้อ (server เท่านั้น — ต้องรู้เฉลย) */
+/** เปิดคำใบ้ 1 ข้อ (server เท่านั้น  ต้องรู้เฉลย) */
 function giveHint(p: PuzzleFull, rand: () => number): PuzzleFull | null {
   const pick = <T>(xs: T[]) => (xs.length ? xs[Math.floor(rand() * xs.length)]! : undefined);
   switch (p.kind) {
@@ -346,7 +346,7 @@ function giveHint(p: PuzzleFull, rand: () => number): PuzzleFull | null {
       return { ...p, hint: i };
     }
     case 'pipes': {
-      // ท่อบนเส้นทางเฉลยที่ยังหันผิด → หมุนให้ถูกแล้วล็อกไว้
+      // ท่อบนเส้นทางเฉลยที่ยังหันผิด  หมุนให้ถูกแล้วล็อกไว้
       const wrong = p.sol
         .map((s, k) => (s >= 0 && !p.locked[k] && rotateMask(p.tiles[k]!, p.rot[k]!) !== rotateMask(p.tiles[k]!, s) ? k : -1))
         .filter((k) => k >= 0);
@@ -405,7 +405,7 @@ export function startGame(prev: GameState | null, id: PuzzleId, now: number, ran
 
 export type GameResult = { ok: true; game: GameState; changed: boolean } | { ok: false; reason: GameReason };
 
-/** intent ของผู้เล่น (ทุกคนในห้อง) — server ใช้ตัดสิน */
+/** intent ของผู้เล่น (ทุกคนในห้อง)  server ใช้ตัดสิน */
 export function applyGame(g: GameState | null, a: GameIntent, userId: string, now: number, rand: () => number): GameResult {
   if (!g) return { ok: false, reason: 'no-game' };
   if (a.t === 'game.vote') {
@@ -479,7 +479,7 @@ function projectPuzzle(p: PuzzleFull, solved: boolean, v: GameViewer, holders: r
 }
 
 /**
- * ตัวกรองเกมต่อคน — ทางเดียวที่ state เกมออกจาก server
+ * ตัวกรองเกมต่อคน  ทางเดียวที่ state เกมออกจาก server
  * @param holders userId ที่ออนไลน์เรียงตามลำดับเข้าห้อง (ใช้แจกการ์ดตู้เซฟ)
  */
 export function projectGame(g: GameState, v: GameViewer, holders: readonly string[]): GameView {

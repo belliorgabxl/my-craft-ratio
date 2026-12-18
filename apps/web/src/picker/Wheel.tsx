@@ -7,7 +7,7 @@ const easeOutQuart = (x: number) => 1 - Math.pow(1 - x, 4);
 
 /**
  * วงล้อ 2D (สไตล์ "วงล้อ" และ fallback เมื่อไม่มี WebGL / Lite mode)
- * มุมคำนวณจาก t อย่างเดียว → ทุกเครื่องหมุนตรงกัน และหยุดที่ผู้ถูกเลือกเสมอ
+ * มุมคำนวณจาก t อย่างเดียว  ทุกเครื่องหมุนตรงกัน และหยุดที่ผู้ถูกเลือกเสมอ
  */
 export function Wheel(props: { people: PickPerson[]; pick: PickState; getT: () => number; onEvent: (e: StageEvent) => void }) {
   const ref = useRef<SVGGElement>(null);
@@ -62,6 +62,9 @@ export function Wheel(props: { people: PickPerson[]; pick: PickState; getT: () =
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fill="#fff"
+                  stroke="rgba(0, 0, 0, 0.35)"
+                  strokeWidth={3}
+                  paintOrder="stroke"
                   fontSize={n > 20 ? 10 : n > 10 ? 13 : 16}
                   fontWeight={600}
                 >

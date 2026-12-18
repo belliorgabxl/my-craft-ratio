@@ -1,7 +1,7 @@
 import { ui } from '../room/ui.ts';
 
 /**
- * เสียงเอฟเฟกต์แบบสังเคราะห์ด้วย WebAudio — ไม่มีไฟล์เสียงเลย (0 KB)
+ * เสียงเอฟเฟกต์แบบสังเคราะห์ด้วย WebAudio  ไม่มีไฟล์เสียงเลย (0 KB)
  * ปิดเป็นค่าเริ่มต้น เปิดได้ที่ toolbar
  */
 let ctx: AudioContext | null = null;

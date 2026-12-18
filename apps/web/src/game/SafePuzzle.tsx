@@ -23,7 +23,7 @@ function CardExpr({ c }: { c: SafeCard }) {
   );
 }
 
-/** ตู้เซฟ: หมุนหน้าปัดให้ตรงรหัส — เบาะแสกระจายอยู่ในมือทุกคน */
+/** ตู้เซฟ: หมุนหน้าปัดให้ตรงรหัส  เบาะแสกระจายอยู่ในมือทุกคน */
 export function SafePuzzle({ p, playing }: { p: SafeView; playing: boolean }) {
   const api = useRoom();
   const solved = !playing;
@@ -38,7 +38,7 @@ export function SafePuzzle({ p, playing }: { p: SafeView; playing: boolean }) {
     <div className={`safe ${solved ? 'open' : ''}`}>
       <div className="safe-unit">
         <div className="safe-plate">
-          <span className="g-eyebrow">VAULT · 4-DIGIT</span>
+          <span className="g-eyebrow">VAULT  4-DIGIT</span>
           <span className={`safe-led ${solved ? 'open' : ''}`}>
             <i />
             {solved ? 'OPEN' : 'LOCKED'}

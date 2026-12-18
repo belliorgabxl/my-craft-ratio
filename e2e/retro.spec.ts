@@ -14,7 +14,7 @@ async function join(ctx: BrowserContext, url: string, name: string): Promise<{ p
   return { page, frames };
 }
 
-test('host + 2 participants: private → reveal → lock → vote → picker', async ({ browser, request }) => {
+test('host + 2 participants: private  reveal  lock  vote  picker', async ({ browser, request }) => {
   const res = await request.post('/api/rooms', { data: { title: 'E2E', template: 'went-well', theme: 'everyday' } });
   const { roomId, hostKey } = await res.json();
   const contexts = await Promise.all([0, 1, 2].map(() => browser.newContext()));
@@ -70,7 +70,7 @@ test('host + 2 participants: private → reveal → lock → vote → picker', a
   await b.page.locator('.note', { hasText: SECRET }).click();
   await expect(host.page.locator('.note', { hasText: SECRET }).locator('.vote-badge')).toContainText('1');
 
-  // Speaker picker (lite mode → วงล้อ 2D) ทุกคนได้ผลเดียวกัน
+  // Speaker picker (lite mode  วงล้อ 2D) ทุกคนได้ผลเดียวกัน
   await host.page.click('[data-testid=spin]');
   const winners = await Promise.all(
     [host, a, b].map(async (p) => {

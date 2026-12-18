@@ -40,10 +40,10 @@ export interface RoomApi {
   addSticker(key: string, x: number, y: number, extra?: ElementExtra): void;
   transformSticker(id: string, t: StickerXform): void;
   editSticker(id: string, patch: { text?: string; color?: string }): void;
-  /** ย่อ + อัปโหลดรูปไปที่ห้อง → ได้ข้อมูลรูปไว้แปะด้วย addSticker(IMAGE_KEY, …) */
+  /** ย่อ + อัปโหลดรูปไปที่ห้อง  ได้ข้อมูลรูปไว้แปะด้วย addSticker(IMAGE_KEY, …) */
   uploadImage(file: Blob): Promise<StickerImage>;
   music(intent: MusicIntent): void;
-  /** เกมปริศนา — การกดบนโจทย์แสดงผลทันทีในเครื่อง */
+  /** เกมปริศนา  การกดบนโจทย์แสดงผลทันทีในเครื่อง */
   game(intent: GameIntent): void;
   removeSticker(id: string): void;
   react(emoji: string, x: number, y: number): void;

@@ -1,5 +1,5 @@
 /**
- * zod schema ของทุก message ที่ server รับ — import เฉพาะฝั่ง server
+ * zod schema ของทุก message ที่ server รับ  import เฉพาะฝั่ง server
  * (client ใช้แค่ types จึงไม่ลาก zod เข้า bundle)
  */
 import { z } from 'zod';
@@ -52,7 +52,7 @@ const stickerXform = {
   scale: z.number().min(STICKER_SCALE_MIN).max(STICKER_SCALE_MAX),
   rotation: z.number().min(-720).max(720),
 };
-// ข้อความยาวเกินถูกปฏิเสธ (ไม่ตัดเงียบๆ) — normalizeElement ตัดช่องว่างซ้ำอีกชั้น
+// ข้อความยาวเกินถูกปฏิเสธ (ไม่ตัดเงียบๆ)  normalizeElement ตัดช่องว่างซ้ำอีกชั้น
 const elementText = z.string().max(ELEMENT_TEXT_MAX * 2);
 const elementColor = z.enum(ELEMENT_COLORS);
 const imageDim = z.number().int().min(1).max(IMAGE_MAX_DIM * 2);
@@ -87,7 +87,7 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('sticker.transform'), cid, id: entityId, ...stickerXform }),
   z.object({ t: z.literal('sticker.edit'), cid, id: entityId, text: elementText.optional(), color: elementColor.optional() }),
 
-  // เพลง (YouTube) — ลิงก์ถูก parse ที่ server อีกครั้ง
+  // เพลง (YouTube)  ลิงก์ถูก parse ที่ server อีกครั้ง
   z.object({ t: z.literal('music.add'), cid, url: z.string().trim().min(1).max(300) }),
   z.object({ t: z.literal('music.remove'), cid, trackId }),
   z.object({ t: z.literal('music.play'), cid }),
@@ -134,7 +134,7 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('host.game'), op: z.enum(['open', 'close']) }),
   z.object({ t: z.literal('host.gameStart'), puzzle }),
 
-  // เกมปริศนา (ทุกคน) — ช่วงค่า index ตรวจซ้ำใน applyMove อีกชั้น
+  // เกมปริศนา (ทุกคน)  ช่วงค่า index ตรวจซ้ำใน applyMove อีกชั้น
   z.object({ t: z.literal('game.vote'), cid, puzzle }),
   z.object({ t: z.literal('game.dial'), cid, i: z.number().int().min(0).max(SAFE_DIGITS - 1), d: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ t: z.literal('game.light'), cid, i: z.number().int().min(0).max(LIGHTS_SIZE * LIGHTS_SIZE - 1) }),

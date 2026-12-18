@@ -1,4 +1,4 @@
-// shared ไม่มี lib DOM/Workers — ประกาศเฉพาะส่วนที่ใช้ (มีจริงทั้ง browser และ Worker)
+// shared ไม่มี lib DOM/Workers  ประกาศเฉพาะส่วนที่ใช้ (มีจริงทั้ง browser และ Worker)
 declare const crypto: { getRandomValues<T extends Uint8Array>(array: T): T };
 
 const ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_-';

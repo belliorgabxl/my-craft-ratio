@@ -23,13 +23,13 @@ export interface RoomState {
   game: GameView | null;
   /** คนอื่นกำลังลากการ์ด (ephemeral) */
   remoteDrag: Record<string, RemoteDrag>;
-  /** noteId → เวลาที่ได้ typing ล่าสุด */
+  /** noteId  เวลาที่ได้ typing ล่าสุด */
   typing: Record<string, number>;
-  /** แอนิเมชันพลิกการ์ดตอน reveal: noteId → delay (ms) */
+  /** แอนิเมชันพลิกการ์ดตอน reveal: noteId  delay (ms) */
   flip: Record<string, number> | null;
   /** การ์ดเลื่อนแบบนุ่มนวล (sort by votes) จนถึงเวลานี้ */
   sortAnimUntil: number;
-  /** สติ๊กเกอร์ที่เพิ่งแปะ → เล่น squish */
+  /** สติ๊กเกอร์ที่เพิ่งแปะ  เล่น squish */
   freshStickers: Record<string, number>;
 }
 
@@ -80,7 +80,7 @@ function upsertNotes(s: RoomState, list: NoteView[]): Partial<RoomState> {
 
 const FLIP_WAVE_MS = 1200;
 
-/** ข้อความ persistent/presence → state (cursor/react/chat ไม่ผ่านที่นี่) */
+/** ข้อความ persistent/presence  state (cursor/react/chat ไม่ผ่านที่นี่) */
 export function applyServerMessage(msg: ServerMessage): void {
   switch (msg.t) {
     case 'init':
@@ -134,7 +134,7 @@ export function applyServerMessage(msg: ServerMessage): void {
       return;
     case 'reveal.payload': {
       const s = getRoom();
-      // การ์ดที่เคยคว่ำ/เป็น private → พลิกไล่เป็นคลื่นจากซ้ายไปขวา
+      // การ์ดที่เคยคว่ำ/เป็น private  พลิกไล่เป็นคลื่นจากซ้ายไปขวา
       const flipping = Object.values(s.notes).filter((n) => n.hidden || n.visibility === 'private');
       const xs = flipping.map((n) => n.x);
       const minX = Math.min(...xs);

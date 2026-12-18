@@ -52,7 +52,7 @@ class Throttle<T> {
 }
 
 /**
- * ตัวเดียวที่แตะ WebSocket — component ใช้ผ่าน useRoom()
+ * ตัวเดียวที่แตะ WebSocket  component ใช้ผ่าน useRoom()
  */
 export class RoomConnection {
   private socket: PartySocket;
@@ -63,7 +63,7 @@ export class RoomConnection {
     fx: new Set<Listener<FxMsg>>(),
     reveal: new Set<Listener<void>>(),
   };
-  /** optimistic update ที่รอ ack: cid → ฟังก์ชันย้อนกลับ */
+  /** optimistic update ที่รอ ack: cid  ฟังก์ชันย้อนกลับ */
   private pending = new Map<string, () => void>();
   /**
    * เกม: ระหว่างรอ ack ของการกดตัวเอง เก็บ state จาก server ไว้ก่อน (ไม่ให้ภาพเด้งกลับไปมาตอนกดรัวๆ)
@@ -175,7 +175,7 @@ export class RoomConnection {
     if (this.everOpened) setStatus('reconnecting');
     this.everOpened = true;
     this.lastCursor = '';
-    // reconnect: optimistic ที่ค้างไม่ต้องย้อน — init ใหม่จะทับ state ทั้งก้อน
+    // reconnect: optimistic ที่ค้างไม่ต้องย้อน  init ใหม่จะทับ state ทั้งก้อน
     this.pending.clear();
     this.gameCids.clear();
     this.heldGame = null;

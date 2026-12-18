@@ -5,7 +5,7 @@
 import { ELEMENT_TEXT_MAX } from './config.ts';
 import type { ElementExtra } from './types.ts';
 
-/** สีของป้ายข้อความ / รูปทรง — ข้อความบนป้ายเป็นสีขาว ยกเว้นสีอ่อน (ดู elementInk) */
+/** สีของป้ายข้อความ / รูปทรง  ข้อความบนป้ายเป็นสีขาว ยกเว้นสีอ่อน (ดู elementInk) */
 export const ELEMENT_COLORS = [
   '#E03131', '#E8590C', '#F2B705', '#2F9E44', '#0C8599', '#1C7ED6',
   '#7048E8', '#D6336C', '#3B3226', '#FFFFFF',
@@ -54,7 +54,7 @@ export const cleanElementText = (text: string) => text.replace(/\s+/g, ' ').trim
 const isColor = (c: string | undefined): c is string => !!c && (ELEMENT_COLORS as readonly string[]).includes(c);
 
 /**
- * เก็บเฉพาะ field ที่ชนิดนั้นใช้ — คืน null เมื่อข้อมูลไม่ครบ/ไม่ถูก
+ * เก็บเฉพาะ field ที่ชนิดนั้นใช้  คืน null เมื่อข้อมูลไม่ครบ/ไม่ถูก
  * (ใช้ทั้ง reducer ฝั่ง server และฝั่ง client ก่อนส่ง)
  */
 export function normalizeElement(key: string, e: ElementExtra): ElementExtra | null {
@@ -80,7 +80,7 @@ export function normalizeElement(key: string, e: ElementExtra): ElementExtra | n
   }
 }
 
-/** แก้ข้อความ/สีของชิ้นงานที่แปะแล้ว — คืน null ถ้าชนิดนั้นแก้ไม่ได้ */
+/** แก้ข้อความ/สีของชิ้นงานที่แปะแล้ว  คืน null ถ้าชนิดนั้นแก้ไม่ได้ */
 export function editElement(key: string, current: ElementExtra, patch: { text?: string; color?: string }): ElementExtra | null {
   const kind = elementKind(key);
   if (kind !== 'text' && kind !== 'shape') return null;

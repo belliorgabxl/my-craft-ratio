@@ -27,7 +27,7 @@ function solveCode(cards: string[], lock: string[]): number[] {
   return lock.map((s) => val.get(s)!);
 }
 
-test('เกมปริศนา: host เปิดเกม → โหวต → เล่นตู้เซฟด้วยกัน → ปลดล็อก', async ({ browser, request }) => {
+test('เกมปริศนา: host เปิดเกม  โหวต  เล่นตู้เซฟด้วยกัน  ปลดล็อก', async ({ browser, request }) => {
   const res = await request.post('/api/rooms', { data: { title: 'E2E game', template: 'went-well', theme: 'year-end' } });
   const { roomId, hostKey } = await res.json();
   const contexts = await Promise.all([0, 1].map(() => browser.newContext()));

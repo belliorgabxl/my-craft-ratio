@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { ImagePlus, Keyboard, MessageCircle, PartyPopper, Settings, Smile, StickyNote } from 'lucide-react';
 import { NOTE_H, NOTE_PALETTES, NOTE_W, REACTIONS } from '@retro/shared';
 import { screenToBoard } from '../board/camera.ts';
 import { placeImages, viewCenterPoint } from '../board/placeImages.ts';
@@ -6,6 +7,9 @@ import { reactionBus } from '../board/ReactionLayer.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, selectPhase, useRoomStore } from '../room/store.ts';
 import { persistPref, selectLite, setUi, toast, useUi } from '../room/ui.ts';
+
+/** ไอคอนเส้นชุดเดียวกับหน้าเกม (lucide) — สีตาม currentColor */
+const ICON = { size: 22, strokeWidth: 1.75, 'aria-hidden': true } as const;
 
 /** แถบเครื่องมือซ้าย (BRIEF §9) */
 export function Toolbar() {
@@ -20,7 +24,7 @@ export function Toolbar() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const newNote = () => {
-    if (!writing) return toast('🔒 บอร์ดถูกล็อกอยู่ — เพิ่มโน๊ตไม่ได้');
+    if (!writing) return toast('🔒 บอร์ดถูกล็อกอยู่  เพิ่มโน๊ตไม่ได้');
     const c = screenToBoard(window.innerWidth / 2, window.innerHeight / 2);
     const theme = getRoom().room?.theme ?? 'everyday';
     const jitter = () => (Math.random() - 0.5) * 120;
@@ -33,13 +37,13 @@ export function Toolbar() {
   return (
     <div className="toolbar" onPointerDown={(e) => e.stopPropagation()}>
       <button className="tool" title="โน๊ตใหม่ (N หรือดับเบิลคลิกบนบอร์ด)" onClick={newNote} disabled={!writing} data-testid="new-note">
-        📝
+        <StickyNote {...ICON} />
       </button>
       <button className={`tool ${trayOpen ? 'on' : ''}`} title="สติ๊กเกอร์ / ป้าย / รูปทรง (S)" onClick={() => setUi({ trayOpen: !trayOpen, stampKey: null, stampExtra: null })}>
-        😀
+        <Smile {...ICON} />
       </button>
       <button className="tool" title="แปะรูปจากเครื่อง (หรือลากไฟล์มาวาง / Ctrl+V)" onClick={() => fileRef.current?.click()} disabled={!writing} data-testid="add-image">
-        🖼️
+        <ImagePlus {...ICON} />
       </button>
       <input
         ref={fileRef}
@@ -54,17 +58,17 @@ export function Toolbar() {
         }}
       />
       <button className={`tool ${open === 'react' ? 'on' : ''}`} title="Reaction (R หรือ 1–6)" onClick={() => toggle('react')}>
-        🎉
+        <PartyPopper {...ICON} />
       </button>
       <button className="tool" title="Cursor chat (/)" onClick={() => setUi({ chatOpen: true })}>
-        💬
+        <MessageCircle {...ICON} />
       </button>
       <div className="tool-sep" />
       <button className={`tool ${open === 'prefs' ? 'on' : ''}`} title="ตั้งค่าเครื่องนี้" onClick={() => toggle('prefs')}>
-        ⚙️
+        <Settings {...ICON} />
       </button>
       <button className={`tool ${open === 'help' ? 'on' : ''}`} title="ปุ่มลัด" onClick={() => toggle('help')}>
-        ⌨️
+        <Keyboard {...ICON} />
       </button>
 
       {open === 'react' && (

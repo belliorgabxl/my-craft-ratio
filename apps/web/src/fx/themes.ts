@@ -3,7 +3,7 @@ import type { ThemeId } from '@retro/shared';
 export type Ambient = 'snow' | 'sparkles' | 'petals' | 'bubbles' | null;
 export type RevealEffect = 'confetti' | 'fireworks' | 'snowburst' | 'splash';
 
-/** ส่วนที่ไม่ใช่ CSS ของธีม (CSS vars อยู่ใน styles.css → [data-theme]) */
+/** ส่วนที่ไม่ใช่ CSS ของธีม (CSS vars อยู่ใน styles.css  [data-theme]) */
 export interface ThemeFx {
   ambient: Ambient;
   revealEffect: RevealEffect;

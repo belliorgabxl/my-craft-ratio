@@ -25,7 +25,7 @@ interface Rect {
 
 /**
  * ลำดับ (ทุกเครื่องตรงกันเพราะคิดจากนาฬิกา server):
- *  spin (หมุน) → announce (ชื่อค้างบนฉาก 3D) → focus (overlay จางหาย บอร์ดหรี่ สว่างเฉพาะของคนนั้น)
+ *  spin (หมุน)  announce (ชื่อค้างบนฉาก 3D)  focus (overlay จางหาย บอร์ดหรี่ สว่างเฉพาะของคนนั้น)
  */
 export default function PickerOverlay({ pick }: { pick: PickState }) {
   const api = useRoom();
@@ -124,7 +124,7 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
   const [dimOff, setDimOff] = useState(false);
   const [idx, setIdx] = useState(-1);
 
-  // ในโหมด anonymous client ไม่รู้ว่าใครเขียนอะไร → ไม่ spotlight (และไม่ควรเปิดเผยด้วย)
+  // ในโหมด anonymous client ไม่รู้ว่าใครเขียนอะไร  ไม่ spotlight (และไม่ควรเปิดเผยด้วย)
   const notes = useMemo(
     () =>
       anonymous
@@ -182,7 +182,7 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasItems]);
 
-  // ← → เลื่อนดูทีละใบ, Esc = ดูทั้งบอร์ด (เฉพาะเครื่องตัวเอง)
+  // ←  เลื่อนดูทีละใบ, Esc = ดูทั้งบอร์ด (เฉพาะเครื่องตัวเอง)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement).closest('input, textarea, [contenteditable=true]')) return;
@@ -204,10 +204,10 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
           <div className="speaker-name">🎤 {winner.name}</div>
           <div className="speaker-sub">
             {anonymous
-              ? 'โหมดไม่ระบุชื่อ — ไม่ไฮไลต์โน๊ต'
+              ? 'โหมดไม่ระบุชื่อ  ไม่ไฮไลต์โน๊ต'
               : hasItems
-                ? `โน๊ต ${notes.length} ใบ${stickers.length ? ` · สติ๊กเกอร์ ${stickers.length}` : ''}`
-                : 'ยังไม่มีโน๊ตบนบอร์ด — เล่าสดได้เลย'}
+                ? `โน๊ต ${notes.length} ใบ${stickers.length ? `  สติ๊กเกอร์ ${stickers.length}` : ''}`
+                : 'ยังไม่มีโน๊ตบนบอร์ด  เล่าสดได้เลย'}
           </div>
         </div>
       </div>
@@ -220,7 +220,7 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
           <button className="btn small" onClick={showAll} title="ดูทั้งหมดของคนนี้">
             {idx < 0 ? 'ทั้งหมด' : `${idx + 1} / ${notes.length}`}
           </button>
-          <button className="icon-btn" title="ใบถัดไป (→)" onClick={() => go(1)}>
+          <button className="icon-btn" title="ใบถัดไป ()" onClick={() => go(1)}>
             ▶
           </button>
           {hasItems && (
@@ -249,7 +249,7 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
           </button>
         </div>
       ) : (
-        <div className="muted small">ส่ง reaction ได้ตลอด — กด 1–6</div>
+        <div className="muted small">ส่ง reaction ได้ตลอด  กด 1–6</div>
       )}
     </div>
   );

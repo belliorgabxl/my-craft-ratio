@@ -75,7 +75,7 @@ export const MAX_IMAGES_TOTAL = 200;
 export const IMAGE_MAX_DIM = 1_600;
 /** ด้านยาวของรูปบนบอร์ดที่ scale = 1 */
 export const IMAGE_BOARD_SIZE = 240;
-/** DO storage เก็บค่าละไม่เกิน 128 KiB → แบ่งรูปเป็นชิ้น */
+/** DO storage เก็บค่าละไม่เกิน 128 KiB  แบ่งรูปเป็นชิ้น */
 export const IMAGE_CHUNK_BYTES = 120_000;
 export const IMAGE_ID_LENGTH = 16;
 /** รูปที่อัปโหลดแล้วไม่ได้แปะเกินเวลานี้ถูกลบตอนอัปโหลดรูปถัดไป */
@@ -87,7 +87,7 @@ export const MUSIC_PER_USER = 10;
 export const MUSIC_TITLE_MAX = 100;
 /** เริ่มเล่นล่วงหน้าเท่านี้ ให้ทุกเครื่องเริ่มพร้อมกัน */
 export const MUSIC_LEAD_MS = 800;
-/** เพลงในเครื่องคลาดจากเวลา server เกินนี้ (วินาที) → seek ให้ตรง */
+/** เพลงในเครื่องคลาดจากเวลา server เกินนี้ (วินาที)  seek ให้ตรง */
 export const MUSIC_DRIFT_S = 2;
 
 // --- เกมปริศนา (หลัง retro) ---

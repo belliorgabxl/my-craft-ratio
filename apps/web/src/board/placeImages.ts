@@ -10,13 +10,13 @@ const MAX_PER_DROP = 10;
 /** จุดกลางจอ (board coords) */
 export const viewCenterPoint = () => screenToBoard(window.innerWidth / 2, window.innerHeight / 2);
 
-/** อัปโหลดรูปแล้วแปะลงบอร์ดที่ (x, y) — ใช้กับปุ่มอัปโหลด, ลากไฟล์มาวาง, Ctrl+V */
+/** อัปโหลดรูปแล้วแปะลงบอร์ดที่ (x, y)  ใช้กับปุ่มอัปโหลด, ลากไฟล์มาวาง, Ctrl+V */
 export async function placeImages(api: RoomApi, files: Blob[], at: { x: number; y: number }): Promise<void> {
   const s = getRoom();
   if (!s.room || !s.you) return;
   const actor = { userId: s.you.id, isHost: selectIsHost(s), phase: s.room.phase, everRevealed: s.room.everRevealed, settings: s.room.settings };
   const reason = checkSticker('sticker.add', actor, null);
-  if (reason) return toast(reason === 'locked' ? '🔒 บอร์ดถูกล็อกอยู่ — แปะรูปไม่ได้' : reasonText(reason));
+  if (reason) return toast(reason === 'locked' ? '🔒 บอร์ดถูกล็อกอยู่  แปะรูปไม่ได้' : reasonText(reason));
 
   const images = files.filter(isAcceptedImage).slice(0, MAX_PER_DROP);
   if (!images.length) return toast('รองรับเฉพาะไฟล์รูป PNG, JPG, GIF, WebP');

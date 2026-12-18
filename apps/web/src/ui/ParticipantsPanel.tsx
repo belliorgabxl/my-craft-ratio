@@ -29,7 +29,7 @@ export function ParticipantsPanel(props: { onClose: () => void; onEditProfile: (
             {writers.includes(u.id) && <span title="เขียนโน๊ตแล้ว">📝</span>}
             {u.id === youId && (
               <button className="link-btn" onClick={props.onEditProfile}>
-                (คุณ · แก้ไข)
+                (คุณ  แก้ไข)
               </button>
             )}
             {isHost && u.id !== youId && (

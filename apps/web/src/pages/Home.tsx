@@ -33,7 +33,7 @@ export function Home() {
           <span className="brand-emoji">🎴</span>
           <div>
             <h1>Retro Room</h1>
-            <p className="muted">รีโทรแบบ real-time · เขียนลับ แล้วเปิดพร้อมกัน</p>
+            <p className="muted">รีโทรแบบ real-time  เขียนลับ แล้วเปิดพร้อมกัน</p>
           </div>
         </div>
 

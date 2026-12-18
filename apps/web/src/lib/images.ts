@@ -18,7 +18,7 @@ const toBlob = (c: HTMLCanvasElement, type: string, q: number) =>
   new Promise<Blob | null>((resolve) => c.toBlob(resolve, type, q));
 
 /**
- * ย่อรูปในเครื่องก่อนอัปโหลด (ด้านยาว ≤ IMAGE_MAX_DIM, WebP) — ไฟล์เล็ก บอร์ดโหลดเร็ว
+ * ย่อรูปในเครื่องก่อนอัปโหลด (ด้านยาว ≤ IMAGE_MAX_DIM, WebP)  ไฟล์เล็ก บอร์ดโหลดเร็ว
  * GIF ที่ไม่ใหญ่เกินส่งไฟล์เดิมเพื่อให้ยังขยับได้
  */
 export async function prepareImage(file: Blob): Promise<{ blob: Blob; w: number; h: number }> {
@@ -41,7 +41,7 @@ export async function prepareImage(file: Blob): Promise<{ blob: Blob; w: number;
     const ctx = canvas.getContext('2d')!;
     ctx.drawImage(bmp, 0, 0, w, h);
     let blob = await toBlob(canvas, 'image/webp', 0.86);
-    // เบราว์เซอร์ที่เข้ารหัส WebP ไม่ได้จะคืน PNG มาแทน → ใช้ JPEG (ต้องมีพื้นขาวเพราะ JPEG ไม่มีความโปร่งใส)
+    // เบราว์เซอร์ที่เข้ารหัส WebP ไม่ได้จะคืน PNG มาแทน  ใช้ JPEG (ต้องมีพื้นขาวเพราะ JPEG ไม่มีความโปร่งใส)
     if (blob?.type !== 'image/webp') {
       ctx.globalCompositeOperation = 'destination-over';
       ctx.fillStyle = '#fff';
@@ -60,8 +60,8 @@ export async function prepareImage(file: Blob): Promise<{ blob: Blob; w: number;
 const UPLOAD_ERRORS: Record<string, string> = {
   'too-large': 'รูปใหญ่เกินไป (สูงสุด 1.5 MB หลังย่อ)',
   unsupported: 'รองรับเฉพาะไฟล์ PNG, JPG, GIF, WebP',
-  limit: 'อัปโหลดรูปครบจำนวนสูงสุดของห้องแล้ว — ลบรูปเก่าบนบอร์ดก่อน',
-  locked: '🔒 บอร์ดถูกล็อกอยู่ — แปะรูปไม่ได้',
+  limit: 'อัปโหลดรูปครบจำนวนสูงสุดของห้องแล้ว  ลบรูปเก่าบนบอร์ดก่อน',
+  locked: '🔒 บอร์ดถูกล็อกอยู่  แปะรูปไม่ได้',
   'stickers-disabled': 'host ปิดการแปะสติ๊กเกอร์/รูปไว้',
   forbidden: 'ยังไม่ได้เข้าห้อง ลองรีเฟรชหน้า',
 };
@@ -73,7 +73,7 @@ export async function uploadImage(roomId: string, identity: Pick<Identity, 'user
     headers: { 'content-type': blob.type, 'x-user-id': identity.userId, 'x-user-secret': identity.userSecret },
     body: blob,
   }).catch(() => null);
-  if (!res) throw new ImageError('อัปโหลดไม่สำเร็จ — เช็กอินเทอร์เน็ตแล้วลองใหม่');
+  if (!res) throw new ImageError('อัปโหลดไม่สำเร็จ  เช็กอินเทอร์เน็ตแล้วลองใหม่');
   const body = (await res.json().catch(() => ({}))) as { id?: string; error?: string };
   if (!res.ok || !body.id) throw new ImageError(UPLOAD_ERRORS[body.error ?? ''] ?? `อัปโหลดไม่สำเร็จ (${res.status})`);
   return { id: body.id, w, h };

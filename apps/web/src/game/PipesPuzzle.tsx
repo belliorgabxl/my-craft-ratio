@@ -44,7 +44,7 @@ export function PipesPuzzle({ p, playing }: { p: PipesPublic; playing: boolean }
   const api = useRoom();
   const { wet, done } = useMemo(() => pipeFlow(p), [p]);
 
-  // หมุนไปข้างหน้าเสมอ (3 → 0 ไม่หมุนย้อน 270°)
+  // หมุนไปข้างหน้าเสมอ (3  0 ไม่หมุนย้อน 270°)
   const deg = useRef<number[]>([]);
   const last = useRef<number[]>([]);
   p.rot.forEach((r, i) => {
@@ -102,7 +102,7 @@ export function PipesPuzzle({ p, playing }: { p: PipesPublic; playing: boolean }
         <span className="g-mono">
           {wetCount}/{p.tiles.length}
         </span>
-        <span className="g-help">คลิกท่อเพื่อหมุน 90° · ไม่จำเป็นต้องใช้ทุกท่อ · จุดสีเขียว = ยึดไว้ด้วยคำใบ้</span>
+        <span className="g-help">คลิกท่อเพื่อหมุน 90°  ไม่จำเป็นต้องใช้ทุกท่อ  จุดสีเขียว = ยึดไว้ด้วยคำใบ้</span>
       </div>
     </div>
   );

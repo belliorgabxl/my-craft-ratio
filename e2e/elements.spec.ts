@@ -86,7 +86,7 @@ test('ป้ายข้อความ + รูปทรง + อัปโห�
   await host.screenshot({ path: 'test-results/elements-host.png' });
   await a.screenshot({ path: 'test-results/elements-a.png' });
 
-  // ---- ลบรูป → หายจากอีกเครื่อง ----
+  // ---- ลบรูป  หายจากอีกเครื่อง ----
   await host.locator('[data-sticker-key="custom/image"] .sticker-body').click();
   await host.keyboard.press('Delete');
   await expect(a.locator('[data-sticker-key="custom/image"]')).toHaveCount(0);

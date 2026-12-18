@@ -37,7 +37,7 @@ export function InvitePopover({ onClose }: { onClose: () => void }) {
       <div className="qr">{qr ? <img src={qr} alt="QR code ลิงก์ห้อง" /> : <div className="qr-placeholder" />}</div>
       {isHost && hostLink && (
         <details className="host-link">
-          <summary>🔑 ลิงก์ host (เปิดบนเครื่องอื่นของคุณ — ห้ามแชร์)</summary>
+          <summary>🔑 ลิงก์ host (เปิดบนเครื่องอื่นของคุณ  ห้ามแชร์)</summary>
           <CopyRow label="" value={hostLink} />
         </details>
       )}

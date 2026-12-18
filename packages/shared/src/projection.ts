@@ -7,8 +7,8 @@ export interface Viewer {
 }
 
 /**
- * ตัวกรองโน๊ตต่อคน — ทางเดียวที่โน๊ตออกจาก server (BRIEF §4.5)
- * โน๊ต private ของคนอื่น → ไม่มี text, ไม่มีความยาว, ไม่มี votes
+ * ตัวกรองโน๊ตต่อคน  ทางเดียวที่โน๊ตออกจาก server (BRIEF §4.5)
+ * โน๊ต private ของคนอื่น  ไม่มี text, ไม่มีความยาว, ไม่มี votes
  */
 export function projectNote(n: Note, v: Viewer): NoteView {
   const mine = n.authorId === v.userId;

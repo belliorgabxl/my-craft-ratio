@@ -8,9 +8,9 @@ export function StatusBar() {
   if (!phase || phase === 'writing') return null;
   const text =
     phase === 'voting'
-      ? `🗳️ ช่วงโหวต — กดการ์ดเพื่อให้แต้ม กดซ้ำเพื่อถอน · เหลือ ${votesLeft} แต้ม`
+      ? `🗳️ ช่วงโหวต  กดการ์ดเพื่อให้แต้ม กดซ้ำเพื่อถอน  เหลือ ${votesLeft} แต้ม`
       : phase === 'done'
-        ? '✅ จบรีโทรแล้ว — Export สรุปได้ที่ปุ่มด้านบน'
+        ? '✅ จบรีโทรแล้ว  Export สรุปได้ที่ปุ่มด้านบน'
         : `🔒 Host ล็อกบอร์ดแล้ว${isHost ? ' (คุณยังจัดเรียงการ์ดได้)' : ''}`;
   return <div className={`status-bar phase-${phase}`}>{text}</div>;
 }

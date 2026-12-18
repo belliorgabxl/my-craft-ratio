@@ -11,7 +11,7 @@ let roomId = process.argv[4];
 if (!roomId) {
   roomId = (await createRoom(`Load ${N}`)).roomId;
 }
-console.log(`ห้อง: ${BASE}/r/${roomId} — ${N} bots, ${SECONDS}s`);
+console.log(`ห้อง: ${BASE}/r/${roomId}  ${N} bots, ${SECONDS}s`);
 
 // ทยอยเข้าห้องครั้งละ 20 (เหมือนคนจริงที่ไม่ได้กดลิงก์พร้อมกันเป๊ะ)
 const bots: Bot[] = [];
@@ -65,7 +65,7 @@ for (const f of observer.raw.slice(rawStart)) bytes += f.length;
 
 lat.sort((a, b) => a - b);
 const pct = (p: number) => lat[Math.min(lat.length - 1, Math.floor(lat.length * p))]!.toFixed(1);
-console.log(`cursor latency (ส่ง → อีกคนได้รับ): p50 ${pct(0.5)}ms · p95 ${pct(0.95)}ms · max ${lat[lat.length - 1]!.toFixed(1)}ms (n=${lat.length})`);
-console.log(`ฝั่งผู้รับ: ${(batches / SECONDS).toFixed(1)} batch/วินาที · ${((bytes / SECONDS) / 1024).toFixed(1)} KB/วินาที`);
+console.log(`cursor latency (ส่ง  อีกคนได้รับ): p50 ${pct(0.5)}ms  p95 ${pct(0.95)}ms  max ${lat[lat.length - 1]!.toFixed(1)}ms (n=${lat.length})`);
+console.log(`ฝั่งผู้รับ: ${(batches / SECONDS).toFixed(1)} batch/วินาที  ${((bytes / SECONDS) / 1024).toFixed(1)} KB/วินาที`);
 for (const b of bots) b.close();
 process.exit(0);

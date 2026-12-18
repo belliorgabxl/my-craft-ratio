@@ -31,14 +31,14 @@ export function toMarkdown(room: RoomView, notes: NoteView[], users: Record<stri
   }
   const date = new Date().toLocaleDateString('th-TH', { dateStyle: 'long' });
   const people = Object.values(users).filter((u) => visible.some((n) => n.authorId === u.id)).length;
-  const lines = [`# ${room.title}`, '', `${date} · ${visible.length} โน๊ต${room.settings.anonymous ? '' : ` · ${people} คน`}`, ''];
+  const lines = [`# ${room.title}`, '', `${date}  ${visible.length} โน๊ต${room.settings.anonymous ? '' : `  ${people} คน`}`, ''];
   const section = (title: string, list: Visible[] | undefined) => {
     if (!list?.length) return;
     lines.push(`## ${title}`, '');
     for (const n of [...list].sort((a, b) => b.votes - a.votes || a.y - b.y)) {
       const who = !room.settings.anonymous && n.authorId ? users[n.authorId]?.name : undefined;
       const text = n.text.trim().replace(/\n+/g, ' / ');
-      lines.push(`- ${text}${n.votes ? ` **(${n.votes} แต้ม)**` : ''}${who ? ` — ${who}` : ''}`);
+      lines.push(`- ${text}${n.votes ? ` **(${n.votes} แต้ม)**` : ''}${who ? `  ${who}` : ''}`);
     }
     lines.push('');
   };
@@ -51,7 +51,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
   const out: string[] = [];
   for (const para of text.split('\n')) {
     let line = '';
-    // ภาษาไทยไม่มีช่องว่างระหว่างคำ → ตัดทีละตัวอักษร (ใช้ Intl.Segmenter ถ้ามี)
+    // ภาษาไทยไม่มีช่องว่างระหว่างคำ  ตัดทีละตัวอักษร (ใช้ Intl.Segmenter ถ้ามี)
     const seg = typeof Intl.Segmenter === 'function' ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(para)].map((s) => s.segment) : [...para];
     for (const w of seg) {
       if (ctx.measureText(line + w).width > maxW && line) {
@@ -77,7 +77,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r);
 }
 
-/** PNG ของบอร์ด — วาดเองด้วย canvas (ไม่ต้องใช้ไลบรารี) */
+/** PNG ของบอร์ด  วาดเองด้วย canvas (ไม่ต้องใช้ไลบรารี) */
 export async function toPng(room: RoomView, notes: NoteView[], stickers: StickerView[], users: Record<string, UserView>): Promise<Blob> {
   await document.fonts.ready;
   const cols = columnRects(room.template);
@@ -87,7 +87,7 @@ export async function toPng(room: RoomView, notes: NoteView[], stickers: Sticker
   for (const c of cols) xs.push(c.x, c.x + c.w), ys.push(c.y, c.y + Math.max(600, Math.min(c.h, maxNoteBottom(notes) + 40)));
   for (const n of notes) xs.push(n.x, n.x + NOTE_W), ys.push(n.y, n.y + NOTE_H);
   for (const s of stickers) {
-    // ป้ายข้อความไม่มีขนาดตายตัว — ประมาณจากความยาวข้อความ
+    // ป้ายข้อความไม่มีขนาดตายตัว  ประมาณจากความยาวข้อความ
     const b = elementBox(s) ?? { w: 40 + (s.text?.length ?? 4) * 14, h: 40 };
     const r = (Math.max(b.w, b.h) * s.scale) / 2;
     xs.push(s.x - r, s.x + r);
@@ -142,7 +142,7 @@ function drawNote(ctx: CanvasRenderingContext2D, n: NoteView, users: Record<stri
   ctx.shadowBlur = 12;
   ctx.shadowOffsetY = 4;
   ctx.fillStyle = n.hidden ? '#bbb' : n.color;
-  roundRect(ctx, n.x, n.y, NOTE_W, NOTE_H, 10);
+  roundRect(ctx, n.x, n.y, NOTE_W, NOTE_H, 2);
   ctx.fill();
   ctx.restore();
   if (n.hidden) return;

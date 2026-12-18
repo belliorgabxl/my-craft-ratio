@@ -5,7 +5,7 @@ import { isLite } from '../room/ui.ts';
 import { pointer } from './pointer.ts';
 import { playSound } from '../fx/sound.ts';
 
-/** emoji ลอยพุ่งจาก cursor (board coords) — DOM อายุสั้น จำกัดจำนวน */
+/** emoji ลอยพุ่งจาก cursor (board coords)  DOM อายุสั้น จำกัดจำนวน */
 export function ReactionLayer() {
   const ref = useRef<HTMLDivElement>(null);
   const api = useRoom();

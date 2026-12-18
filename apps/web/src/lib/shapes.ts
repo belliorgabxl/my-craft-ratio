@@ -1,5 +1,5 @@
 /**
- * รูปทรงที่ผู้ใช้สร้างเอง (shape/*) — SVG สร้างจากโค้ด ไม่ต้องโหลดไฟล์
+ * รูปทรงที่ผู้ใช้สร้างเอง (shape/*)  SVG สร้างจากโค้ด ไม่ต้องโหลดไฟล์
  * ใช้ทั้งบนบอร์ด (<img src=data:…>) และตอน export PNG (drawImage)
  */
 import { STICKER_SIZE, elementInk, elementKind, type ShapeKey, type StickerView } from '@retro/shared';
@@ -99,7 +99,7 @@ export const SHAPE_DEFS: Record<ShapeKey, ShapeDef> = {
   },
 };
 
-/** ขนาดกล่องบนบอร์ด (scale = 1) ของของที่แปะทุกชนิด — null = ตามเนื้อหา (ป้ายข้อความ) */
+/** ขนาดกล่องบนบอร์ด (scale = 1) ของของที่แปะทุกชนิด  null = ตามเนื้อหา (ป้ายข้อความ) */
 export function elementBox(st: Pick<StickerView, 'key' | 'img'>): { w: number; h: number } | null {
   switch (elementKind(st.key)) {
     case 'image':

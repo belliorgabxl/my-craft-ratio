@@ -13,7 +13,7 @@ for (let i = 0; i < Number(notes); i++) {
   const id = `fill${String(i).padStart(6, '0')}`;
   jobs.push(
     w.intent({ t: 'note.create', id, x: (i % 4) * 608 + 20 + ((i * 37) % 300), y: 110 + Math.floor(i / 16) * 90 + ((i * 13) % 60), color: NOTE_PALETTES['year-end'][i % 8] }).then(() =>
-      w.intent({ t: 'note.text', id, text: `โน๊ตทดสอบหมายเลข ${i} — ข้อความยาวพอประมาณเพื่อดูการ render ภาษาไทย` }),
+      w.intent({ t: 'note.text', id, text: `โน๊ตทดสอบหมายเลข ${i}  ข้อความยาวพอประมาณเพื่อดูการ render ภาษาไทย` }),
     ),
   );
   if (i % 40 === 39) await Promise.all(jobs.splice(0));

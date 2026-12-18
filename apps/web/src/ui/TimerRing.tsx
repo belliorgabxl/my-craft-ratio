@@ -10,7 +10,7 @@ const fmt = (ms: number) => {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 };
 
-/** วงแหวนนับถอยหลังจาก endsAt ของ server (ไม่นับในเครื่อง) — 10 วิสุดท้ายเต้นเป็นจังหวะ */
+/** วงแหวนนับถอยหลังจาก endsAt ของ server (ไม่นับในเครื่อง)  10 วิสุดท้ายเต้นเป็นจังหวะ */
 export function TimerRing({ big = false }: { big?: boolean }) {
   const timer = useRoomStore((s) => s.room?.timer);
   const active = !!timer?.endsAt;

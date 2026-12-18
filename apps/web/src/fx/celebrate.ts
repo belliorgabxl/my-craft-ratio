@@ -1,6 +1,6 @@
 import type { RevealEffect } from './themes.ts';
 
-/** ยิง effect ครั้งเดียวตอน reveal — โหลด canvas-confetti เฉพาะตอนใช้ */
+/** ยิง effect ครั้งเดียวตอน reveal  โหลด canvas-confetti เฉพาะตอนใช้ */
 export async function celebrate(kind: RevealEffect, colors: string[]): Promise<void> {
   const { default: confetti } = await import('canvas-confetti');
   const base = { colors, disableForReducedMotion: true, zIndex: 60 };

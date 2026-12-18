@@ -76,7 +76,7 @@ interface StoredRoom extends RoomView {
   nextN: number;
   nextZ: number;
   kicked: string[];
-  /** เกมปริศนา (มีเฉลย — ส่งออกผ่าน projectGame เท่านั้น) */
+  /** เกมปริศนา (มีเฉลย  ส่งออกผ่าน projectGame เท่านั้น) */
   game: GameState | null;
 }
 
@@ -94,7 +94,7 @@ interface ConnState {
 
 const encoder = new TextEncoder();
 
-/** การเปลี่ยน phase ที่ host ทำได้ (BRIEF §3) — writing→revealed ผ่าน countdown */
+/** การเปลี่ยน phase ที่ host ทำได้ (BRIEF §3)  writingrevealed ผ่าน countdown */
 const PHASE_EDGES: Record<Phase, Phase[]> = {
   writing: ['revealed'],
   revealed: ['writing', 'voting'],
@@ -114,20 +114,20 @@ const GAME_INTENTS = new Set<GameIntent['t']>(['game.vote', 'game.dial', 'game.l
 /** RNG สำหรับสร้างโจทย์/คำใบ้ (seed จาก crypto ทุกครั้ง) */
 const gameRand = () => mulberry32(crypto.getRandomValues(new Uint32Array(1))[0]!);
 
-/** ชื่อเพลง + ช่อง จาก YouTube oEmbed (ไม่ต้องใช้ API key) — 401/403/404 = ฝังไม่ได้/ไม่มีคลิปนี้ */
+/** ชื่อเพลง + ช่อง จาก YouTube oEmbed (ไม่ต้องใช้ API key)  401/403/404 = ฝังไม่ได้/ไม่มีคลิปนี้ */
 async function fetchVideoInfo(videoId: string): Promise<{ title: string; author: string } | 'unavailable'> {
   const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}`;
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
     if (res.status === 401 || res.status === 403 || res.status === 404) return 'unavailable';
     if (!res.ok) throw new Error(String(res.status));
-    // ไลฟ์สดบางช่องไม่มี title ใน oEmbed → ใช้ชื่อสำรอง
+    // ไลฟ์สดบางช่องไม่มี title ใน oEmbed  ใช้ชื่อสำรอง
     const j = (await res.json()) as { title?: unknown; author_name?: unknown };
     const s = (v: unknown) => (typeof v === 'string' ? v.trim().slice(0, MUSIC_TITLE_MAX) : '');
     return { title: s(j.title) || `YouTube ${videoId}`, author: s(j.author_name) };
   } catch (e) {
     console.warn('oembed failed', videoId, String(e));
-    // ดึงชื่อไม่ได้ (เน็ตช้า/ล่ม) ยังเพิ่มคิวได้ — ถ้าเล่นไม่ได้จริง client จะแจ้ง error แล้วข้ามเอง
+    // ดึงชื่อไม่ได้ (เน็ตช้า/ล่ม) ยังเพิ่มคิวได้  ถ้าเล่นไม่ได้จริง client จะแจ้ง error แล้วข้ามเอง
     return { title: `YouTube ${videoId}`, author: '' };
   }
 }
@@ -208,7 +208,7 @@ export class Room extends Server {
       stickers: new Map([...stickers.values()].map((s) => [s.id, s])),
       nextZ: this.room.nextZ ?? 1,
     };
-    // DO ถูก restart ระหว่างนับถอยหลัง → reveal ต่อให้จบ
+    // DO ถูก restart ระหว่างนับถอยหลัง  reveal ต่อให้จบ
     if (this.room.revealAt) this.scheduleReveal(this.room.revealAt);
   }
 
@@ -228,7 +228,7 @@ export class Room extends Server {
     return { title, template, theme, onlineCount: this.onlineUserIds().size };
   }
 
-  /** ห้องหมดอายุ → ลบทุกอย่าง */
+  /** ห้องหมดอายุ  ลบทุกอย่าง */
   override async onAlarm(): Promise<void> {
     for (const conn of this.getConnections()) conn.close(CLOSE.expired, 'expired');
     if (this.flushTimer) clearTimeout(this.flushTimer);
@@ -243,7 +243,7 @@ export class Room extends Server {
 
   // ---------------------------------------------------------------- images (RPC จาก Worker)
 
-  /** POST /api/rooms/:id/images — ต้องเป็นสมาชิกห้อง (userId + secret) และแปะสติ๊กเกอร์ได้ตอนนี้ */
+  /** POST /api/rooms/:id/images  ต้องเป็นสมาชิกห้อง (userId + secret) และแปะสติ๊กเกอร์ได้ตอนนี้ */
   async uploadImage(p: { userId: string; userSecret: string; data: ArrayBuffer }): Promise<UploadResult> {
     const room = this.room;
     if (!room) return { ok: false, status: 404, error: 'room not found' };
@@ -321,7 +321,7 @@ export class Room extends Server {
   override async onMessage(conn: Connection, raw: WSMessage): Promise<void> {
     if (!this.room) return this.fatal(conn, 'roomNotFound');
     if (typeof raw !== 'string') return;
-    // ตัวอักษรไทยใช้ 3 byte ใน UTF-8 — นับ byte จริงเมื่อความยาวเข้าใกล้ขีดจำกัด
+    // ตัวอักษรไทยใช้ 3 byte ใน UTF-8  นับ byte จริงเมื่อความยาวเข้าใกล้ขีดจำกัด
     if (raw.length > MAX_MESSAGE_BYTES || (raw.length > MAX_MESSAGE_BYTES / 3 && encoder.encode(raw).length > MAX_MESSAGE_BYTES)) return;
     if (!this.limiter.take(conn.id)) return;
 
@@ -416,7 +416,7 @@ export class Room extends Server {
 
     this.sendInit(conn, user);
     this.broadcastMsg({ t: 'presence.join', user: this.userView(user, this.onlineUserIds()) }, [conn.id]);
-    // ตู้เซฟ: มีคนเข้ามา → แจกการ์ดเบาะแสใหม่ให้ครบทุกคน
+    // ตู้เซฟ: มีคนเข้ามา  แจกการ์ดเบาะแสใหม่ให้ครบทุกคน
     if (this.room?.game?.puzzle?.kind === 'safe') this.broadcastGame();
   }
 
@@ -457,7 +457,7 @@ export class Room extends Server {
     this.reactLimiter.forget(conn.id);
     const st = conn.state as ConnState | null;
     if (!st) return;
-    // ผู้ใช้คนเดียวอาจเปิดหลายแท็บ — ออกจริงเมื่อไม่เหลือ connection ไหนเลย
+    // ผู้ใช้คนเดียวอาจเปิดหลายแท็บ  ออกจริงเมื่อไม่เหลือ connection ไหนเลย
     if (this.onlineUserIds(conn.id).has(st.userId)) return;
     this.cursorBuf.delete(st.n);
     this.broadcastMsg({ t: 'presence.leave', userId: st.userId }, [conn.id]);
@@ -486,7 +486,7 @@ export class Room extends Server {
     if (res.changedNotes) {
       for (const id of res.changedNotes) this.markDirty(`note:${id}`);
       const note = this.board.notes.get(res.changedNotes[0]!)!;
-      // แก้ข้อความโน๊ต private ช่วง writing: คนอื่นเห็นแค่การ์ดคว่ำ (ไม่เปลี่ยน) → ส่งให้เจ้าของเท่านั้น
+      // แก้ข้อความโน๊ต private ช่วง writing: คนอื่นเห็นแค่การ์ดคว่ำ (ไม่เปลี่ยน)  ส่งให้เจ้าของเท่านั้น
       const onlyAuthor = intent.t === 'note.text' && note.visibility === 'private' && this.room!.phase === 'writing';
       this.broadcastNotes(res.changedNotes, onlyAuthor ? note.authorId : undefined);
       if (intent.t === 'note.create') this.broadcastProgress();
@@ -524,7 +524,7 @@ export class Room extends Server {
       if (info === 'unavailable') return reject('video-unavailable');
       if (!this.room) return;
       const track: MusicTrack = { id: randomId(12), videoId, title: info.title, author: info.author, addedBy: st.userId };
-      // ระหว่างรอ oEmbed state อาจเปลี่ยน → ใช้คิวล่าสุด
+      // ระหว่างรอ oEmbed state อาจเปลี่ยน  ใช้คิวล่าสุด
       res = addTrack(this.room.music, track);
     } else {
       const canControl = room.hostUserId === st.userId || room.settings.musicControl === 'everyone';
@@ -722,7 +722,7 @@ export class Room extends Server {
 
   // ---------------------------------------------------------------- cursors
 
-  /** ไม่ relay ทันที — รวบเป็น batch เดียวทุก TICK_MS (BRIEF §6.1) */
+  /** ไม่ relay ทันที  รวบเป็น batch เดียวทุก TICK_MS (BRIEF §6.1) */
   private queueCursor(n: number, x: number, y: number): void {
     this.cursorBuf.set(n, [x, y]);
     if (this.cursorTimer) return;

@@ -1,5 +1,5 @@
 /**
- * Smoke test: เกมปริศนาหลัง retro — ผ่าน server จริง (ต้อง npm run dev อยู่)
+ * Smoke test: เกมปริศนาหลัง retro  ผ่าน server จริง (ต้อง npm run dev อยู่)
  *   node --experimental-strip-types tools/bots/smoke-game.ts
  */
 import assert from 'node:assert/strict';
@@ -51,7 +51,7 @@ assert.deepEqual(await b.intent({ t: 'game.vote', puzzle: 'pipes' }), { ok: true
 await until(host, (g) => g?.votes.safe === 1 && g.votes.pipes === 1);
 await until(b, (g) => g?.myVote === 'pipes');
 assert.equal(gameOf(host)!.myVote, null);
-ok('host เปิดหน้าเลือกเกม → ทุกคนโหวตได้ และเห็นคะแนนรวม');
+ok('host เปิดหน้าเลือกเกม  ทุกคนโหวตได้ และเห็นคะแนนรวม');
 
 // ---------- ตู้เซฟ ----------
 host.send({ t: 'host.gameStart', puzzle: 'lights' });
@@ -97,7 +97,7 @@ assert.deepEqual((solved.puzzle as SafeView).code, code);
 assert.ok(solved.solvedAt! >= solved.startedAt!);
 assert.ok(Object.keys(solved.helpers ?? {}).length >= 2);
 assert.deepEqual(await a.intent({ t: 'game.dial', i: 0, d: 1 }), { ok: false, reason: 'not-playing' });
-ok(`4 คนรวมการ์ดแล้วหมุนรหัส ${code.join('')} → ปลดล็อกพร้อมกันทุกเครื่อง, หลังจบกดต่อไม่ได้`);
+ok(`4 คนรวมการ์ดแล้วหมุนรหัส ${code.join('')}  ปลดล็อกพร้อมกันทุกเครื่อง, หลังจบกดต่อไม่ได้`);
 
 // ---------- แผงไฟ ----------
 host.send({ t: 'host.game', op: 'open' });
@@ -133,7 +133,7 @@ for (let col = 0; col < n && pr < n; col++) {
 const presses = pivots.filter((col, k) => rows[k]![n] === 1);
 for (const [k, i] of presses.entries()) assert.deepEqual(await [a, b][k % 2]!.intent({ t: 'game.light', i }), { ok: true });
 await until(host, (g) => g?.stage === 'solved');
-ok(`แผงไฟ: กด ${presses.length} สวิตช์แล้วไฟติดครบ → ปลดล็อก`);
+ok(`แผงไฟ: กด ${presses.length} สวิตช์แล้วไฟติดครบ  ปลดล็อก`);
 
 // ---------- ท่อน้ำ + คำใบ้ + เริ่มใหม่ ----------
 host.send({ t: 'host.gameStart', puzzle: 'pipes' });
@@ -161,7 +161,7 @@ await Promise.all([host, a, b, c].map((x) => until(x, (g) => g === null)));
 const late = new Bot(roomId, makeIdentity('D', 4));
 const init = await late.waitFor('init');
 assert.equal(init.game, null);
-ok('host ปิดเกม → ทุกคนกลับไปที่บอร์ด');
+ok('host ปิดเกม  ทุกคนกลับไปที่บอร์ด');
 
 for (const x of [host, a, b, c, late]) x.close();
 console.log('smoke-game: ผ่านทั้งหมด');

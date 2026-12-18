@@ -1,6 +1,6 @@
 import { IMAGE_CHUNK_BYTES } from '@retro/shared';
 
-/** ชนิดรูปที่รับ — ไม่รับ SVG (มีสคริปต์ได้) */
+/** ชนิดรูปที่รับ  ไม่รับ SVG (มีสคริปต์ได้) */
 export type ImageType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp';
 
 /** ตรวจชนิดจาก magic bytes จริง ไม่เชื่อ content-type ที่ client ส่งมา */
@@ -13,7 +13,7 @@ export function sniffImageType(b: Uint8Array): ImageType | null {
   return null;
 }
 
-/** ข้อมูลรูปใน storage (`img:{id}`) — ตัวไฟล์แบ่งเป็นชิ้น `imgc:{id}:{i}` */
+/** ข้อมูลรูปใน storage (`img:{id}`)  ตัวไฟล์แบ่งเป็นชิ้น `imgc:{id}:{i}` */
 export interface StoredImage {
   id: string;
   ownerId: string;

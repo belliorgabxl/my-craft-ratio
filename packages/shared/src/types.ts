@@ -95,14 +95,14 @@ export interface PipesPublic {
 }
 export type PuzzlePublic = SafePublic | LightsPublic | PipesPublic;
 
-/** โจทย์เต็ม (อยู่บน server เท่านั้น — มีเฉลย) */
+/** โจทย์เต็ม (อยู่บน server เท่านั้น  มีเฉลย) */
 export interface SafeFull extends SafePublic {
   code: number[];
   cards: SafeCard[];
 }
 export interface LightsFull extends LightsPublic {
   start: boolean[];
-  /** ช่องที่ยังต้องกด (parity) — คำใบ้เลือกจากตรงนี้ */
+  /** ช่องที่ยังต้องกด (parity)  คำใบ้เลือกจากตรงนี้ */
   need: boolean[];
   needStart: boolean[];
 }
@@ -134,10 +134,10 @@ interface GameBase {
   hints: number;
 }
 export interface GameState extends GameBase {
-  /** userId → เกมที่อยากเล่น */
+  /** userId  เกมที่อยากเล่น */
   votes: Record<string, PuzzleId>;
   puzzle: PuzzleFull | null;
-  /** userId → จำนวนครั้งที่ช่วยกด */
+  /** userId  จำนวนครั้งที่ช่วยกด */
   helpers: Record<string, number>;
 }
 export interface GameView extends GameBase {
@@ -154,7 +154,7 @@ export interface RoomView {
   title: string;
   hostUserId: string | null;
   phase: Phase;
-  /** เคย reveal แล้ว — หลัง Unlock โน๊ตใหม่เป็น public ทันที */
+  /** เคย reveal แล้ว  หลัง Unlock โน๊ตใหม่เป็น public ทันที */
   everRevealed: boolean;
   /** server time ที่ reveal จะเกิด (ระหว่างนับถอยหลัง) */
   revealAt: number | null;
@@ -165,7 +165,7 @@ export interface RoomView {
   spotlight: string | null;
   speaker: { spoken: string[]; current: string | null };
   pick: PickState | null;
-  /** userId → mood (check-in) — แสดงเป็นกราฟรวม */
+  /** userId  mood (check-in)  แสดงเป็นกราฟรวม */
   moods: Record<string, Mood>;
   music: MusicState;
   createdAt: number;
@@ -194,7 +194,7 @@ export interface Note {
   color: string;
   text: string;
   visibility: Visibility;
-  /** userId → จำนวนแต้ม */
+  /** userId  จำนวนแต้ม */
   votes: Record<string, number>;
   updatedAt: number;
 }
@@ -217,7 +217,7 @@ export interface ElementExtra {
 }
 
 /**
- * ของที่แปะบนบอร์ดได้ทุกชนิด — key บอกชนิด:
+ * ของที่แปะบนบอร์ดได้ทุกชนิด  key บอกชนิด:
  * - `pack/name` สติ๊กเกอร์จาก manifest
  * - `custom/text` ป้ายข้อความ, `custom/image` รูปภาพ, `shape/*` รูปทรง (ดู elements.ts)
  */
@@ -232,7 +232,7 @@ export interface Sticker extends ElementExtra {
   rotation: number;
 }
 
-// ---------------- Board entities (ที่ client ได้รับ — กรองแล้ว) ----------------
+// ---------------- Board entities (ที่ client ได้รับ  กรองแล้ว) ----------------
 interface NoteViewBase {
   id: string;
   x: number;
@@ -267,7 +267,7 @@ export interface Progress {
   writers: string[];
 }
 
-// ---------------- Intents (client → server, persistent) ----------------
+// ---------------- Intents (client  server, persistent) ----------------
 export type BoardIntent =
   | { t: 'note.create'; id: string; x: number; y: number; color: string }
   | { t: 'note.move'; id: string; x: number; y: number }
@@ -317,10 +317,10 @@ export type MusicIntent =
   | { t: 'music.play' }
   | { t: 'music.pause' }
   | { t: 'music.next' }
-  /** เครื่องที่ฟังอยู่แจ้งว่าเพลงจบ / เล่นไม่ได้ → server ไปเพลงถัดไป (ซ้ำกันได้ ใช้ trackId กันข้ามสองเพลง) */
+  /** เครื่องที่ฟังอยู่แจ้งว่าเพลงจบ / เล่นไม่ได้  server ไปเพลงถัดไป (ซ้ำกันได้ ใช้ trackId กันข้ามสองเพลง) */
   | { t: 'music.ended'; trackId: string; error?: boolean };
 
-// ---------------- Client → Server ----------------
+// ---------------- Client  Server ----------------
 export interface HelloMsg extends UserProfile {
   t: 'hello';
   userId: string;
@@ -345,7 +345,7 @@ export type ClientMessage =
   | (GameIntent & { cid: string })
   | HostIntent;
 
-// ---------------- Server → Client ----------------
+// ---------------- Server  Client ----------------
 export interface InitMsg {
   t: 'init';
   you: { id: string; n: number };
@@ -398,7 +398,7 @@ export interface CreateRoomResponse {
   roomId: string;
   hostKey: string;
 }
-/** GET /api/rooms/:id — ข้อมูลสาธารณะสำหรับหน้า join */
+/** GET /api/rooms/:id  ข้อมูลสาธารณะสำหรับหน้า join */
 export interface RoomInfo {
   title: string;
   template: TemplateId;

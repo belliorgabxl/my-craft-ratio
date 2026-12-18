@@ -24,7 +24,7 @@ export function Board() {
   const locked = useRoomStore((s) => selectPhase(s) !== 'writing');
   const isHost = useRoomStore(selectIsHost);
 
-  // กล้อง → transform ของ world + พื้นหลังจุด (imperative ไม่ผ่าน React)
+  // กล้อง  transform ของ world + พื้นหลังจุด (imperative ไม่ผ่าน React)
   useEffect(() => {
     const board = boardRef.current!;
     const world = worldRef.current!;
@@ -96,7 +96,7 @@ export function Board() {
     };
   });
 
-  // วางรูปจาก clipboard (Ctrl+V) — ที่ตำแหน่ง cursor ถ้าอยู่บนบอร์ด ไม่งั้นกลางจอ
+  // วางรูปจาก clipboard (Ctrl+V)  ที่ตำแหน่ง cursor ถ้าอยู่บนบอร์ด ไม่งั้นกลางจอ
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       if (isTyping(e.target)) return;
@@ -127,7 +127,7 @@ export function Board() {
 
   const createNoteAt = (x: number, y: number) => {
     const s = getRoom();
-    if (selectPhase(s) !== 'writing') return toast('🔒 บอร์ดถูกล็อกอยู่ — เพิ่มโน๊ตไม่ได้');
+    if (selectPhase(s) !== 'writing') return toast('🔒 บอร์ดถูกล็อกอยู่  เพิ่มโน๊ตไม่ได้');
     const palette = NOTE_PALETTES[s.room?.theme ?? 'everyday'];
     const color = localStorage.getItem('retro:noteColor') ?? palette[0]!;
     const id = api.createNote(x, y, palette.includes(color) ? color : palette[0]!);
@@ -244,7 +244,7 @@ const Columns = memo(function Columns({ template }: { template: Parameters<typeo
   );
 });
 
-/** ม่านหรี่ทั้งบอร์ด — อยู่ใต้ของที่ .lit (z-index สูงกว่า) */
+/** ม่านหรี่ทั้งบอร์ด  อยู่ใต้ของที่ .lit (z-index สูงกว่า) */
 function FocusDim() {
   const on = useUi((s) => !!s.speakerFocus);
   return on ? <div className="focus-dim" /> : null;

@@ -1,5 +1,5 @@
 /**
- * YouTube IFrame Player API — โหลด script เฉพาะตอนมีคนกด "ฟังด้วย" (ไม่อยู่ใน bundle แรก)
+ * YouTube IFrame Player API  โหลด script เฉพาะตอนมีคนกด "ฟังด้วย" (ไม่อยู่ใน bundle แรก)
  * https://developers.google.com/youtube/iframe_api_reference
  */
 
@@ -72,7 +72,7 @@ export function loadYouTube(): Promise<YTNamespace> {
 export const ytThumb = (videoId: string) => `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
 export const ytLink = (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`;
 
-/** วินาที → m:ss */
+/** วินาที  m:ss */
 export function fmtTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;

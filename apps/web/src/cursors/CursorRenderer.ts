@@ -20,7 +20,7 @@ interface RemoteCursor {
   ty: number;
   lastMove: number;
   mode: 'active' | 'idle' | 'hidden';
-  /** ค่าที่เขียนลง DOM ล่าสุด — ไม่เขียนซ้ำถ้าไม่เปลี่ยน */
+  /** ค่าที่เขียนลง DOM ล่าสุด  ไม่เขียนซ้ำถ้าไม่เปลี่ยน */
   drawnX: number;
   drawnY: number;
   culled: boolean;
@@ -141,7 +141,7 @@ export class CursorRenderer {
     c.profileKey = key;
     c.arrow.setAttribute('fill', u.color);
     c.label.style.background = u.color;
-    c.label.textContent = `${u.avatar} ${u.name}`; // textContent เสมอ — ไม่ใช้ innerHTML
+    c.label.textContent = `${u.avatar} ${u.name}`; // textContent เสมอ  ไม่ใช้ innerHTML
   }
 
   private frame = (now: number): void => {

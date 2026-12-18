@@ -49,12 +49,12 @@ describe('permissions: role × phase', () => {
     expect(checkSticker('sticker.remove', c, { ownerId: 'x' })).toBeNull();
   });
 
-  it('ปิด hostCanArrangeWhenLocked → host ย้ายการ์ดตอนล็อกไม่ได้', () => {
+  it('ปิด hostCanArrangeWhenLocked  host ย้ายการ์ดตอนล็อกไม่ได้', () => {
     const c = ctx('h', 'revealed', true, { settings: { ...settings, hostCanArrangeWhenLocked: false } });
     expect(checkNote('note.move', c, { authorId: 'x' })).not.toBeNull();
   });
 
-  it('ปิดสติ๊กเกอร์ → participant แปะไม่ได้ แต่ host ได้', () => {
+  it('ปิดสติ๊กเกอร์  participant แปะไม่ได้ แต่ host ได้', () => {
     const off = { ...settings, stickersEnabled: false };
     expect(checkSticker('sticker.add', ctx('p', 'writing', false, { settings: off }), null)).toBe('stickers-disabled');
     expect(checkSticker('sticker.add', ctx('h', 'writing', true, { settings: off }), null)).toBeNull();

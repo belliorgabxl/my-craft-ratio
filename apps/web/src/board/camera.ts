@@ -1,5 +1,5 @@
 /**
- * กล้องของบอร์ด — mutable object (ไม่ผ่าน React) เพราะเปลี่ยนทุกเฟรมตอน pan/zoom
+ * กล้องของบอร์ด  mutable object (ไม่ผ่าน React) เพราะเปลี่ยนทุกเฟรมตอน pan/zoom
  * (x, y) = board coordinate ที่มุมซ้ายบนของจอ
  */
 export const camera = { x: -120, y: -140, zoom: 1 };

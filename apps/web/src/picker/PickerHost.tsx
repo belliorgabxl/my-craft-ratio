@@ -4,7 +4,7 @@ import { prefetchPicker } from './prefetch.ts';
 
 const PickerOverlay = lazy(() => import('./PickerOverlay.tsx'));
 
-/** อยู่ใน bundle แรก (เล็กมาก) — โหลด overlay จริงเมื่อมี pick.start */
+/** อยู่ใน bundle แรก (เล็กมาก)  โหลด overlay จริงเมื่อมี pick.start */
 export function PickerHost() {
   const pick = useRoomStore((s) => s.room?.pick ?? null);
   const phase = useRoomStore((s) => s.room?.phase);

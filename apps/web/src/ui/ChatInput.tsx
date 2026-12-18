@@ -4,7 +4,7 @@ import { pointer } from '../board/pointer.ts';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { setUi, useUi } from '../room/ui.ts';
 
-/** กด / → พิมพ์ข้อความสั้นที่ลอยข้าง cursor (แบบ Figma) */
+/** กด /  พิมพ์ข้อความสั้นที่ลอยข้าง cursor (แบบ Figma) */
 export function ChatInput() {
   const open = useUi((s) => s.chatOpen);
   const api = useRoom();

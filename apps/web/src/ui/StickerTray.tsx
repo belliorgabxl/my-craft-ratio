@@ -40,7 +40,7 @@ export function StickerTray() {
   }, [q, tab, all, ordered]);
 
   if (!open) return null;
-  const blocked = !writing ? '🔒 บอร์ดล็อกอยู่ — แปะสติ๊กเกอร์ไม่ได้' : !enabled && !isHost ? 'host ปิดการแปะสติ๊กเกอร์ไว้' : null;
+  const blocked = !writing ? '🔒 บอร์ดล็อกอยู่  แปะสติ๊กเกอร์ไม่ได้' : !enabled && !isHost ? 'host ปิดการแปะสติ๊กเกอร์ไว้' : null;
   const creating = tab === CREATE_TAB && !q;
 
   return (
@@ -89,13 +89,13 @@ export function StickerTray() {
         </div>
       )}
       <div className="tray-foot muted small">
-        {stampKey ? 'โหมดแปะ: คลิกบนบอร์ดได้เรื่อยๆ · Esc เพื่อเลิก' : creating ? 'ลากไฟล์รูปมาวางบนบอร์ด หรือกด Ctrl+V เพื่อวางรูปได้เลย' : 'เลือกสติ๊กเกอร์ แล้วคลิกบนบอร์ดเพื่อแปะ'} · Stickers: Microsoft Fluent Emoji (MIT)
+        {stampKey ? 'โหมดแปะ: คลิกบนบอร์ดได้เรื่อยๆ  Esc เพื่อเลิก' : creating ? 'ลากไฟล์รูปมาวางบนบอร์ด หรือกด Ctrl+V เพื่อวางรูปได้เลย' : 'เลือกสติ๊กเกอร์ แล้วคลิกบนบอร์ดเพื่อแปะ'}  Stickers: Microsoft Fluent Emoji (MIT)
       </div>
     </div>
   );
 }
 
-/** แถบแท็บเลื่อนซ้าย-ขวาได้ (ปุ่ม ‹ ›, ล้อเมาส์, ลากบนทัชแพด) — ไม่ล้นออกนอกถาด */
+/** แถบแท็บเลื่อนซ้าย-ขวาได้ (ปุ่ม ‹ ›, ล้อเมาส์, ลากบนทัชแพด)  ไม่ล้นออกนอกถาด */
 function TabStrip({ active, children }: { active: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
@@ -109,7 +109,7 @@ function TabStrip({ active, children }: { active: string; children: React.ReactN
   useEffect(() => {
     const el = ref.current!;
     measure();
-    // ล้อเมาส์แนวตั้ง → เลื่อนแท็บแนวนอน
+    // ล้อเมาส์แนวตั้ง  เลื่อนแท็บแนวนอน
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       e.preventDefault();
@@ -168,7 +168,7 @@ function Composer() {
     setColor(nextColor);
     localStorage.setItem('retro:elementText', nextText);
     localStorage.setItem('retro:elementColor', nextColor);
-    // อยู่ในโหมดแปะชิ้นงานที่สร้างเองอยู่ → อัปเดตตามทันที
+    // อยู่ในโหมดแปะชิ้นงานที่สร้างเองอยู่  อัปเดตตามทันที
     const k = stampKey;
     if (k && (k === TEXT_KEY || k.startsWith('shape/'))) {
       const t = cleanElementText(nextText);
@@ -202,7 +202,7 @@ function Composer() {
           onClick={() => pick(TEXT_KEY)}
           data-testid="composer-label"
         >
-          <span className="label-sticker small custom" style={{ background: color, color: elementInk(color) }}>
+          <span className={`label-sticker small custom${elementInk(color) === '#FFFFFF' ? ' ink-light' : ''}`} style={{ background: color, color: elementInk(color) }}>
             {clean || 'ป้ายข้อความ'}
           </span>
         </button>

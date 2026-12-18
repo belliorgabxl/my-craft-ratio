@@ -7,7 +7,7 @@ import { useRoom } from '../room/RoomProvider.tsx';
 import { getRoom, useRoomStore } from '../room/store.ts';
 import { isLite } from '../room/ui.ts';
 
-/** Reveal show: นับถอยหลัง 3-2-1 กลางจอ → การ์ดพลิกเป็นคลื่น → effect ตามธีม */
+/** Reveal show: นับถอยหลัง 3-2-1 กลางจอ  การ์ดพลิกเป็นคลื่น  effect ตามธีม */
 export function RevealOverlay() {
   const revealAt = useRoomStore((s) => s.room?.revealAt ?? null);
   const theme = useRoomStore((s) => s.room?.theme ?? 'everyday');

@@ -9,7 +9,7 @@ import { persistPref, setUi, toast, useUi } from '../room/ui.ts';
 const EMPTY: MusicState = { queue: [], playing: false, startedAt: null, pausedAt: 0 };
 
 /**
- * เครื่องเล่นเพลงของห้อง — มีจุดเดียวมุมขวาล่าง ทุกคนเห็นเพลงเดียวกัน
+ * เครื่องเล่นเพลงของห้อง  มีจุดเดียวมุมขวาล่าง ทุกคนเห็นเพลงเดียวกัน
  * ใครอยากได้ยินต้องกด "ฟังด้วย" ในเครื่องตัวเอง (เบราว์เซอร์ไม่ให้เปิดเสียงเองโดยไม่กด)
  */
 export function MusicDock() {
@@ -51,8 +51,8 @@ export function MusicDock() {
                 <span>{current.title}</span>
               </div>
               <div className="music-sub muted small">
-                {fmtTime(pos)} · {music.playing ? 'กำลังเล่น' : 'หยุดอยู่'}
-                {music.queue.length > 1 && ` · ต่อไปอีก ${music.queue.length - 1} เพลง`}
+                {fmtTime(pos)}  {music.playing ? 'กำลังเล่น' : 'หยุดอยู่'}
+                {music.queue.length > 1 && `  ต่อไปอีก ${music.queue.length - 1} เพลง`}
               </div>
             </>
           ) : (
@@ -161,7 +161,7 @@ function MusicPanel({ canControl }: { canControl: boolean }) {
         </button>
       </div>
       {queue.length === 0 ? (
-        <div className="music-empty muted small">ยังไม่มีเพลงในคิว — ทุกคนเพิ่มเพลงได้ (คนละไม่เกิน 10 เพลง)</div>
+        <div className="music-empty muted small">ยังไม่มีเพลงในคิว  ทุกคนเพิ่มเพลงได้ (คนละไม่เกิน 10 เพลง)</div>
       ) : (
         <ol className="music-queue">
           {queue.map((t, i) => (
@@ -193,7 +193,7 @@ function QueueRow(props: { track: MusicTrack; now: boolean; who?: { avatar: stri
         </a>
         <span className="muted small">
           {track.author}
-          {who && ` · ${who.avatar} ${who.name}`}
+          {who && `  ${who.avatar} ${who.name}`}
         </span>
       </div>
       {props.removable && (
@@ -206,8 +206,8 @@ function QueueRow(props: { track: MusicTrack; now: boolean; who?: { avatar: stri
 }
 
 /**
- * ตัวเล่นจริง (iframe ของ YouTube) — ซิงก์ตำแหน่งกับเวลา server
- * pos เป้าหมาย = (serverNow - startedAt) / 1000; คลาดเกิน MUSIC_DRIFT_S → seek
+ * ตัวเล่นจริง (iframe ของ YouTube)  ซิงก์ตำแหน่งกับเวลา server
+ * pos เป้าหมาย = (serverNow - startedAt) / 1000; คลาดเกิน MUSIC_DRIFT_S  seek
  */
 function YouTubeSync() {
   const api = useRoom();
@@ -246,7 +246,7 @@ function YouTubeSync() {
     }
     const state = p.getPlayerState();
     if (m.playing) {
-      if (target < 0) return; // รอเวลาเริ่มพร้อมกัน — interval จะเรียกอีกรอบ
+      if (target < 0) return; // รอเวลาเริ่มพร้อมกัน  interval จะเรียกอีกรอบ
       if (state === YT_STATE.ENDED) return reportEnded(cur.id);
       const duration = p.getDuration();
       if (duration > 0 && target > duration + 1) return reportEnded(cur.id); // มาทีหลังจนเพลงจบไปแล้ว
@@ -254,7 +254,7 @@ function YouTubeSync() {
       if (state !== YT_STATE.PLAYING && state !== YT_STATE.BUFFERING) p.playVideo();
     } else {
       if (state === YT_STATE.PLAYING || state === YT_STATE.BUFFERING) p.pauseVideo();
-      // seekTo ตอน cued จะทำให้เริ่มเล่น → seek เฉพาะตอน paused
+      // seekTo ตอน cued จะทำให้เริ่มเล่น  seek เฉพาะตอน paused
       if (state === YT_STATE.PAUSED && Math.abs(p.getCurrentTime() - m.pausedAt) > 1) p.seekTo(m.pausedAt, true);
     }
   };
@@ -288,14 +288,14 @@ function YouTubeSync() {
             onError: () => {
               const cur = getRoom().room?.music.queue[0];
               if (!cur || loadedRef.current !== cur.id) return;
-              toast(`🎵 เล่น "${cur.title.slice(0, 40)}" ไม่ได้ (เจ้าของคลิปไม่อนุญาตให้เล่นนอก YouTube) — ข้ามไปเพลงถัดไป`, 4000);
+              toast(`🎵 เล่น "${cur.title.slice(0, 40)}" ไม่ได้ (เจ้าของคลิปไม่อนุญาตให้เล่นนอก YouTube)  ข้ามไปเพลงถัดไป`, 4000);
               reportEnded(cur.id, true);
             },
           },
         });
       })
       .catch(() => {
-        toast('โหลดเครื่องเล่น YouTube ไม่ได้ — เช็กอินเทอร์เน็ตหรือ ad blocker');
+        toast('โหลดเครื่องเล่น YouTube ไม่ได้  เช็กอินเทอร์เน็ตหรือ ad blocker');
         setUi({ musicListening: false });
       });
     return () => {
@@ -307,7 +307,7 @@ function YouTubeSync() {
     };
   }, []);
 
-  // state เพลงของห้องเปลี่ยน / ตัวเล่นพร้อม → ซิงก์ทันที แล้วเช็กซ้ำทุก 2 วิ (กันเพลงคลาด + เริ่มตาม startAt)
+  // state เพลงของห้องเปลี่ยน / ตัวเล่นพร้อม  ซิงก์ทันที แล้วเช็กซ้ำทุก 2 วิ (กันเพลงคลาด + เริ่มตาม startAt)
   useEffect(() => {
     if (!ready) return;
     syncRef.current();

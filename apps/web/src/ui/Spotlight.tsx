@@ -3,7 +3,7 @@ import { useRoom } from '../room/RoomProvider.tsx';
 import { selectIsHost, useRoomStore } from '../room/store.ts';
 import { setUi, useUi } from '../room/ui.ts';
 
-/** host คลิกการ์ด → ขยายกลางจอ ที่เหลือหรี่ลง */
+/** host คลิกการ์ด  ขยายกลางจอ ที่เหลือหรี่ลง */
 export function Spotlight() {
   const id = useRoomStore((s) => s.room?.spotlight ?? null);
   const note = useRoomStore((s) => (id ? s.notes[id] : undefined));

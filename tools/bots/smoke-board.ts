@@ -32,11 +32,11 @@ const upB = await b.waitFor('note.upsert', (m) => m.notes.some((n) => n.id === n
 const seen = upB.notes.find((n) => n.id === n1)!;
 assert.equal(seen.hidden, true);
 assert.ok(!('text' in seen));
-ok('A สร้างโน๊ต private → B ได้การ์ดคว่ำ (hidden, ไม่มี text)');
+ok('A สร้างโน๊ต private  B ได้การ์ดคว่ำ (hidden, ไม่มี text)');
 
 a.send({ t: 'typing', noteId: n1 });
 await b.waitFor('fx', (m) => m.kind === 'typing' && m.noteId === n1);
-ok('A พิมพ์ → B ได้ fx typing (การ์ดดุ๊กดิ๊ก)');
+ok('A พิมพ์  B ได้ fx typing (การ์ดดุ๊กดิ๊ก)');
 
 assert.equal((await b.intent({ t: 'note.text', id: n1, text: 'hack' })).ok, false);
 assert.equal((await b.intent({ t: 'note.move', id: n1, x: 0, y: 0 })).ok, false);
@@ -48,7 +48,7 @@ await a.intent({ t: 'note.create', id: n2, x: 300, y: 120, color: COLOR });
 await a.intent({ t: 'note.text', id: n2, text: 'public ของ A' });
 await a.intent({ t: 'note.visibility', id: n2, visibility: 'public' });
 await b.waitFor('note.upsert', (m) => m.notes.some((n) => n.id === n2 && !n.hidden && n.text === 'public ของ A'));
-ok('A สลับเป็น public → B เห็นข้อความ');
+ok('A สลับเป็น public  B เห็นข้อความ');
 
 a.send({ t: 'note.drag', id: n2, x: 333, y: 140 });
 const drag = await b.waitFor('fx', (m) => m.kind === 'drag' && m.noteId === n2);
@@ -84,7 +84,7 @@ const revealed = payload.notes.find((n) => n.id === n1) as NoteView & { text: st
 assert.equal(revealed.hidden, false);
 assert.equal(revealed.text, SECRET);
 assert.equal(payload.room.phase, 'revealed');
-ok(`Reveal: countdown → payload หลัง ${Date.now() - t0}ms, B เห็นข้อความของ A แล้ว`);
+ok(`Reveal: countdown  payload หลัง ${Date.now() - t0}ms, B เห็นข้อความของ A แล้ว`);
 
 for (const i of [
   { t: 'note.text', id: n1, text: 'แก้หลังล็อก' },
@@ -131,7 +131,7 @@ ok('โหวต: กด = +1, กดซ้ำ = ถอน, A เห็นคะ
 
 host.send({ t: 'host.sort' });
 await b.waitFor('fx', (m) => m.kind === 'sorted');
-ok('Sort by votes → fx sorted + ตำแหน่งใหม่');
+ok('Sort by votes  fx sorted + ตำแหน่งใหม่');
 
 host.send({ t: 'host.timer', seconds: 180 });
 const timer = await b.waitFor('room.patch', (m) => !!m.room.timer?.endsAt);
@@ -143,7 +143,7 @@ const before = b.inbox.length;
 a.send({ t: 'host.phase', phase: 'done' });
 await sleep(300);
 assert.ok(!b.inbox.slice(before).some((m) => m.t === 'room.patch' && m.room.phase === 'done'));
-ok('participant ส่ง host.* → ถูกเมิน');
+ok('participant ส่ง host.*  ถูกเมิน');
 
 // ---------- M7: speaker picker ----------
 host.send({ t: 'host.pick', style: 'gift' });
@@ -156,7 +156,7 @@ assert.ok(pick.startAt > Date.now() - 1000);
 ok(`Picker: ทุกเครื่องได้ winner/seed/startAt เดียวกัน (pool เฉพาะคนที่มีโน๊ต)`);
 host.send({ t: 'host.pickDone' });
 await b.waitFor('room.patch', (m) => m.room.pick === null && m.room.speaker?.spoken.includes(aId.userId) === true);
-ok('pickDone → บันทึกว่าพูดแล้ว');
+ok('pickDone  บันทึกว่าพูดแล้ว');
 
 // ---------- anonymous ----------
 host.send({ t: 'host.settings', settings: { anonymous: true } });

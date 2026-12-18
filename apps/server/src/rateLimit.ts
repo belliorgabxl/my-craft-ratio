@@ -1,6 +1,6 @@
 import { RATE_LIMIT_BURST, RATE_LIMIT_PER_SEC } from '@retro/shared';
 
-/** token bucket ต่อ connection — อยู่ใน memory พอ (หายตอน hibernate ก็ไม่เป็นไร) */
+/** token bucket ต่อ connection  อยู่ใน memory พอ (หายตอน hibernate ก็ไม่เป็นไร) */
 export class RateLimiter {
   private buckets = new Map<string, { tokens: number; at: number }>();
 

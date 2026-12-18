@@ -4,11 +4,11 @@ import { easeInOut, easeOutBack, easeOutCubic, seg } from './common.ts';
 import type { PickPerson, Scene3D, StageOpts } from './types.ts';
 
 /**
- * 🔮 ลูกบอล 3D — ป้ายชื่อทุกคนติดรอบลูกบอล หมุนควงสองแกนเร็วจัดแล้วค่อยๆ ช้าลง
- * จนป้ายของผู้ถูกเลือกหยุดตรงเป้าหน้ากล้อง → ป้ายเด้งออก + คลื่นแสง + ประกายระเบิด
+ * 🔮 ลูกบอล 3D  ป้ายชื่อทุกคนติดรอบลูกบอล หมุนควงสองแกนเร็วจัดแล้วค่อยๆ ช้าลง
+ * จนป้ายของผู้ถูกเลือกหยุดตรงเป้าหน้ากล้อง  ป้ายเด้งออก + คลื่นแสง + ประกายระเบิด
  *
- * ทุกอย่างคำนวณจาก t อย่างเดียว (deterministic): orientation(t) = spin(t) · qFinal
- * โดย spin(t) → identity ตอนจบ และ qFinal หมุนป้ายผู้ชนะมาหน้ากล้องพอดี
+ * ทุกอย่างคำนวณจาก t อย่างเดียว (deterministic): orientation(t) = spin(t)  qFinal
+ * โดย spin(t)  identity ตอนจบ และ qFinal หมุนป้ายผู้ชนะมาหน้ากล้องพอดี
  */
 const INTRO_END = 900;
 const SPIN_END = 4700;
@@ -130,7 +130,7 @@ export function createOrbScene(scene: THREE.Scene, camera: THREE.PerspectiveCame
   // ---------- ป้ายชื่อ ----------
   const people = opts.people.length ? opts.people : [{ id: opts.winnerId, name: '?', avatar: '🙂', color: '#888' }];
   const slotCount = Math.max(MIN_SLOTS, people.length);
-  // คนน้อย → วนซ้ำให้ลูกบอลดูเต็ม (เรียงสลับด้วย seed)
+  // คนน้อย  วนซ้ำให้ลูกบอลดูเต็ม (เรียงสลับด้วย seed)
   const order: PickPerson[] = [];
   for (let i = 0; i < slotCount; i++) order.push(people[i % people.length]!);
   for (let i = order.length - 1; i > 0; i--) {
@@ -347,7 +347,7 @@ export function createOrbScene(scene: THREE.Scene, camera: THREE.PerspectiveCame
       grid.material.opacity = 0.1 + 0.18 * speed;
 
       // ---- วงแหวน: หมุนตามมุมสะสม + เหลือหมุนช้าๆ หลังจบ ----
-      const spinAcc = TURNS_A - a; // สะสมจาก 0 → TURNS_A
+      const spinAcc = TURNS_A - a; // สะสมจาก 0  TURNS_A
       for (const r of rings) {
         r.spinner.rotation.z = (spinAcc * 0.9 + t * 0.0006) * r.speed;
         r.pivot.scale.setScalar(Math.max(0.001, easeOutCubic(seg(t, 150, INTRO_END + 300))));

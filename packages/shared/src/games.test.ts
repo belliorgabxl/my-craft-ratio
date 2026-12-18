@@ -76,7 +76,7 @@ describe('สร้างโจทย์', () => {
     }
   });
 
-  it('rotateMask หมุนตามเข็ม N→E→S→W', () => {
+  it('rotateMask หมุนตามเข็ม NESW', () => {
     expect(rotateMask(1, 1)).toBe(2);
     expect(rotateMask(8, 1)).toBe(1);
     expect(rotateMask(0b0011, 2)).toBe(0b1100);
@@ -101,7 +101,7 @@ describe('แจกการ์ดตู้เซฟ', () => {
 });
 
 describe('applyGame', () => {
-  it('ไม่มีเกม → no-game', () => {
+  it('ไม่มีเกม  no-game', () => {
     expect(applyGame(null, { t: 'game.hint' }, 'u', 0, Math.random)).toEqual({ ok: false, reason: 'no-game' });
   });
 
@@ -182,7 +182,7 @@ describe('applyGame', () => {
 
   it(`คำใบ้ใช้ได้ไม่เกิน ${GAME_HINTS_MAX} ครั้ง; ตู้เซฟเปิดทีละหลัก`, () => {
     const start = generatePuzzle('safe', mulberry32(77)) as SafeFull;
-    // หน้าปัดทุกหลักผิดไว้ก่อน — หลักที่คำใบ้ไม่ได้เปิดจะยังผิด เกมจึงยังไม่จบ
+    // หน้าปัดทุกหลักผิดไว้ก่อน  หลักที่คำใบ้ไม่ได้เปิดจะยังผิด เกมจึงยังไม่จบ
     let g = playing({ ...start, dials: start.code.map((c) => (c + 1) % 10) });
     for (let k = 0; k < GAME_HINTS_MAX; k++) g = ok(applyGame(g, { t: 'game.hint' }, 'a', 1, Math.random));
     const p = g.puzzle as SafeFull;

@@ -18,7 +18,7 @@ interface UiState {
   /** ชิ้นงาน (ป้าย/บับเบิล) ที่กำลังแก้ข้อความบนบอร์ด */
   editingStickerId: string | null;
   musicOpen: boolean;
-  /** เปิดฟังเพลงในเครื่องนี้ (ต้องกดเองทุกครั้งที่เข้าห้อง — นโยบาย autoplay ของเบราว์เซอร์) */
+  /** เปิดฟังเพลงในเครื่องนี้ (ต้องกดเองทุกครั้งที่เข้าห้อง  นโยบาย autoplay ของเบราว์เซอร์) */
   musicListening: boolean;
   musicVolume: number;
   trayOpen: boolean;
@@ -86,7 +86,7 @@ export function toast(text: string, ms = 2600): void {
   setTimeout(() => setUi((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), ms);
 }
 
-/** เฝ้า fps: ต่ำกว่า 40 ต่อเนื่อง 3 วินาที → เปิด Lite mode อัตโนมัติ (BRIEF §6.6) */
+/** เฝ้า fps: ต่ำกว่า 40 ต่อเนื่อง 3 วินาที  เปิด Lite mode อัตโนมัติ (BRIEF §6.6) */
 export function startFpsMonitor(): () => void {
   let raf = 0;
   let frames = 0;
@@ -104,7 +104,7 @@ export function startFpsMonitor(): () => void {
         lowSince ??= now;
         if (now - lowSince >= LITE_FPS_WINDOW_MS && !ui().liteAuto) {
           setUi({ liteAuto: true });
-          if (ui().litePref === 'auto') toast('เครื่องเริ่มหน่วง — เปิด Lite mode ให้อัตโนมัติ');
+          if (ui().litePref === 'auto') toast('เครื่องเริ่มหน่วง  เปิด Lite mode ให้อัตโนมัติ');
         }
       } else lowSince = null;
     }
@@ -121,20 +121,20 @@ const REASON_TEXT: Record<string, string> = {
   exists: 'มีรายการนี้อยู่แล้ว',
   limit: 'ถึงจำนวนสูงสุดแล้ว',
   'not-voting': 'ยังไม่ถึงช่วงโหวต',
-  'no-votes-left': 'แต้มโหวตหมดแล้ว — กดการ์ดที่โหวตไว้เพื่อถอน',
+  'no-votes-left': 'แต้มโหวตหมดแล้ว  กดการ์ดที่โหวตไว้เพื่อถอน',
   'stickers-disabled': 'host ปิดการแปะสติ๊กเกอร์ไว้',
   'already-public': 'หลัง reveal แล้วโน๊ตเป็น public ถาวร',
   invalid: 'ข้อมูลชิ้นงานไม่ถูกต้อง',
   // เพลง
   'not-allowed': '🎵 host ตั้งให้เฉพาะ host ควบคุมเพลงได้',
   'queue-full': '🎵 คิวเพลงเต็มแล้ว',
-  'user-queue-full': '🎵 คุณเพิ่มเพลงในคิวครบโควตาแล้ว — รอให้เพลงของคุณเล่นก่อนนะ',
+  'user-queue-full': '🎵 คุณเพิ่มเพลงในคิวครบโควตาแล้ว  รอให้เพลงของคุณเล่นก่อนนะ',
   'invalid-link': '🎵 ลิงก์นี้ไม่ใช่ลิงก์ YouTube',
   'video-unavailable': '🎵 คลิปนี้เล่นนอก YouTube ไม่ได้ (ถูกลบ / ตั้งเป็นส่วนตัว / ปิดการฝัง)',
   empty: '🎵 ยังไม่มีเพลงในคิว',
   // เกมปริศนา
   'no-game': '🧩 ตอนนี้ไม่มีเกมเปิดอยู่',
-  'not-lobby': '🧩 เลือกเกมไปแล้ว — โหวตไม่ได้แล้ว',
+  'not-lobby': '🧩 เลือกเกมไปแล้ว  โหวตไม่ได้แล้ว',
   'not-playing': '🧩 เกมนี้จบไปแล้ว',
   'wrong-puzzle': '🧩 เกมเปลี่ยนไปแล้ว',
   'no-hints': '💡 คำใบ้หมดแล้ว',

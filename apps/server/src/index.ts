@@ -40,7 +40,7 @@ async function roomInfo(roomId: string, env: Cloudflare.Env): Promise<Response> 
   return info ? json(info) : json({ error: 'room not found' }, 404);
 }
 
-/** POST /api/rooms/:id/images — body = ไฟล์รูปดิบ, ตัวตนอยู่ใน header (เหมือน hello ทาง WebSocket) */
+/** POST /api/rooms/:id/images  body = ไฟล์รูปดิบ, ตัวตนอยู่ใน header (เหมือน hello ทาง WebSocket) */
 async function uploadImage(req: Request, roomId: string, env: Cloudflare.Env): Promise<Response> {
   const userId = req.headers.get('x-user-id') ?? '';
   const userSecret = req.headers.get('x-user-secret') ?? '';
@@ -63,7 +63,7 @@ async function getImage(roomId: string, imageId: string, env: Cloudflare.Env): P
   return new Response(img.data, {
     headers: {
       'content-type': img.type,
-      // id สุ่มและไฟล์ไม่เคยถูกแก้ → cache ได้ตลอด
+      // id สุ่มและไฟล์ไม่เคยถูกแก้  cache ได้ตลอด
       'cache-control': 'public, max-age=31536000, immutable',
       'x-content-type-options': 'nosniff',
       'content-security-policy': "default-src 'none'",

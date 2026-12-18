@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Puzzle } from 'lucide-react';
 import { THEMES, type PickerStyle } from '@retro/shared';
 import { viewCenter } from '../board/camera.ts';
 import { prefetchPicker } from '../picker/prefetch.ts';
@@ -68,7 +69,7 @@ export function HostPanel() {
             )}
           </div>
           <button className="btn reveal-btn" disabled={counting} onClick={() => host({ t: 'host.phase', phase: 'revealed' })} data-testid="reveal-btn">
-            {counting ? 'กำลังนับ…' : room.everRevealed ? '🎴 REVEAL อีกครั้ง' : '🎴 REVEAL'}
+            {counting ? 'กำลังนับ…' : room.everRevealed ? 'REVEAL อีกครั้ง' : 'REVEAL'}
           </button>
         </>
       )}
@@ -110,7 +111,7 @@ export function HostPanel() {
       <div className="hp-section">
         <div className="hp-label">
           🧩 เกมปริศนา
-          {game ? ` · ${game.stage === 'lobby' ? 'กำลังโหวตเลือกเกม' : game.stage === 'playing' ? 'กำลังเล่น' : 'ปลดล็อกแล้ว'}` : ' · ช่วยกันไขหลัง retro'}
+          {game ? `  ${game.stage === 'lobby' ? 'กำลังโหวตเลือกเกม' : game.stage === 'playing' ? 'กำลังเล่น' : 'ปลดล็อกแล้ว'}` : '  ช่วยกันไขหลัง retro'}
         </div>
         <div className="hp-row">
           {game ? (
@@ -126,7 +127,7 @@ export function HostPanel() {
             </>
           ) : (
             <button className="btn primary" onClick={() => host({ t: 'host.game', op: 'open' })} data-testid="game-open">
-              🧩 เริ่มเกม
+              <Puzzle size={17} strokeWidth={2.25} aria-hidden /> เริ่มเกม
             </button>
           )}
         </div>
@@ -135,7 +136,7 @@ export function HostPanel() {
       {room.phase !== 'writing' && (
         <div className="hp-section" onPointerEnter={prefetchPicker}>
           <div className="hp-label">
-            🎲 สุ่มคนพูด · พูดแล้ว {spoken.length} / {eligible.length} คน
+            🎲 สุ่มคนพูด  พูดแล้ว {spoken.length} / {eligible.length} คน
           </div>
           <div className="hp-row">
             <select value={picker} onChange={(e) => setPicker(e.target.value as PickerStyle)}>

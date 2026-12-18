@@ -43,13 +43,13 @@ export function RoomPage({ roomId }: { roomId: string }) {
             <div>
               <h1>{info.title}</h1>
               <p className="muted join-sub">
-                {getTemplate(info.template).name} · ออนไลน์อยู่ {info.onlineCount} คน
+                {getTemplate(info.template).name}  ออนไลน์อยู่ {info.onlineCount} คน
               </p>
             </div>
           )}
           <ProfileForm
             initial={identity}
-            submitLabel="เข้าห้อง →"
+            submitLabel="เข้าห้อง "
             onSubmit={(p) => {
               const next = { ...identity, ...p };
               saveIdentity(next);

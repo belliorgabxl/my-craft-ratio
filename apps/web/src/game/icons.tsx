@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { PuzzleId } from '@retro/shared';
 
-/** ไอคอนเส้นของหน้าเกม (stroke = currentColor) — ไม่พึ่งไลบรารี */
+/** ไอคอนเส้นของหน้าเกม (stroke = currentColor)  ไม่พึ่งไลบรารี */
 type P = { size?: number; className?: string };
 
 const svg = (size: number, className: string | undefined, children: ReactNode) => (

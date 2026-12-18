@@ -37,7 +37,7 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
   const [draft, setDraft] = useState(note && !note.hidden ? note.text : '');
   const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // ข้อความจาก server → draft (เมื่อไม่ได้แก้อยู่)
+  // ข้อความจาก server  draft (เมื่อไม่ได้แก้อยู่)
   const serverText = note && !note.hidden ? note.text : '';
   useEffect(() => {
     if (!editing) setDraft(serverText);
@@ -194,7 +194,7 @@ export const NoteCard = memo(function NoteCard({ id }: { id: string }) {
                 <span />
               )}
               <span className="note-badges">
-                {note.visibility === 'private' && <span title="private — คนอื่นยังไม่เห็น">🔒</span>}
+                {note.visibility === 'private' && <span title="private  คนอื่นยังไม่เห็น">🔒</span>}
                 {(phase === 'voting' || phase === 'done') && note.votes > 0 && (
                   <span className={`vote-badge ${note.myVotes ? 'mine' : ''}`}>● {note.votes}</span>
                 )}

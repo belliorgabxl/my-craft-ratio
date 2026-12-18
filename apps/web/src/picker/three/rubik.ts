@@ -5,8 +5,8 @@ import { easeInOut, easeOutCubic, emojiTexture, seg } from './common.ts';
 import type { Scene3D, StageOpts } from './types.ts';
 
 /**
- * 🧊 รูบิก (BRIEF §7.4) — ไม่ใช้ solver จริง:
- * เริ่มจากสภาพ "แก้แล้ว" + ลำดับสลับ A (ซ่อน) → เล่นสลับ B รัวๆ → เล่น inverse(A+B) = "แก้"
+ * 🧊 รูบิก (BRIEF §7.4)  ไม่ใช้ solver จริง:
+ * เริ่มจากสภาพ "แก้แล้ว" + ลำดับสลับ A (ซ่อน)  เล่นสลับ B รัวๆ  เล่น inverse(A+B) = "แก้"
  * หน้า F ของสภาพแก้แล้วเป็นสีผู้ถูกเลือก + avatar ตรงกลาง
  */
 type Axis = 'x' | 'y' | 'z';
@@ -130,7 +130,7 @@ export function createRubikScene(scene: THREE.Scene, camera: THREE.PerspectiveCa
   let lastMove = -1;
   return {
     update(t) {
-      // คำนวณ state จากศูนย์ทุกเฟรม (27 ชิ้น × ~20 ท่า = ถูกมาก) → late joiner กระโดดไปเวลาไหนก็ได้
+      // คำนวณ state จากศูนย์ทุกเฟรม (27 ชิ้น × ~20 ท่า = ถูกมาก)  late joiner กระโดดไปเวลาไหนก็ได้
       cubies.forEach((c, i) => {
         pos[i]!.copy(c.home);
         quat[i]!.identity();

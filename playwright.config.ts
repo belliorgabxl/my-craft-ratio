@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-/** E2E หลายผู้ใช้ — ใช้ Chrome ในเครื่อง; จะเปิด npm run dev ให้ถ้ายังไม่ได้รัน */
+/** E2E หลายผู้ใช้  ใช้ Chrome ในเครื่อง; จะเปิด npm run dev ให้ถ้ายังไม่ได้รัน */
 export default defineConfig({
   testDir: 'e2e',
   timeout: 60_000,

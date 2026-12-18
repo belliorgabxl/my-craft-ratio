@@ -19,7 +19,7 @@ const RED = ELEMENT_COLORS[0];
 const BLUE = '#1C7ED6';
 
 describe('elements: normalizeElement', () => {
-  it('ป้ายข้อความต้องมีข้อความ, ตัดช่องว่างซ้ำ, สีที่ไม่รู้จัก → สีแรก', () => {
+  it('ป้ายข้อความต้องมีข้อความ, ตัดช่องว่างซ้ำ, สีที่ไม่รู้จัก  สีแรก', () => {
     expect(normalizeElement(TEXT_KEY, { text: '   ' })).toBeNull();
     expect(normalizeElement(TEXT_KEY, { text: '  ไว้   คุยกัน \n', color: '#123456' })).toEqual({ text: 'ไว้ คุยกัน', color: RED });
     expect(normalizeElement(TEXT_KEY, { text: 'x'.repeat(200), color: BLUE })!.text).toHaveLength(ELEMENT_TEXT_MAX);
@@ -55,7 +55,7 @@ describe('elements: reducer + permissions', () => {
     expect(s.stickers.get('el000001')!.text).toBe('Done');
   });
 
-  it('ป้ายไม่มีข้อความ → invalid', () => {
+  it('ป้ายไม่มีข้อความ  invalid', () => {
     const r = applyIntent(fresh(), { t: 'sticker.add', id: 'el000001', key: TEXT_KEY, ...xf, text: '' }, ctx('a'), 0);
     expect(r).toEqual({ ok: false, reason: 'invalid' });
   });
@@ -117,7 +117,7 @@ describe('music: state', () => {
     return r.music;
   };
 
-  it('เล่น → ทุกเครื่องเริ่มพร้อมกันหลัง lead time, หยุด → จำตำแหน่ง, เล่นต่อ → ต่อจากเดิม', () => {
+  it('เล่น  ทุกเครื่องเริ่มพร้อมกันหลัง lead time, หยุด  จำตำแหน่ง, เล่นต่อ  ต่อจากเดิม', () => {
     let m = run(withQueue('t1'), { t: 'music.play' }, any, 1000);
     expect(m).toMatchObject({ playing: true, startedAt: 1000 + MUSIC_LEAD_MS });
     m = run(m, { t: 'music.pause' }, any, 1000 + MUSIC_LEAD_MS + 30_000);
@@ -126,7 +126,7 @@ describe('music: state', () => {
     expect(musicPosition(m, 100_000 + MUSIC_LEAD_MS)).toBeCloseTo(30);
   });
 
-  it('เพลงจบ → ไปเพลงถัดไป, แจ้งซ้ำจากหลายเครื่องไม่ข้ามสองเพลง', () => {
+  it('เพลงจบ  ไปเพลงถัดไป, แจ้งซ้ำจากหลายเครื่องไม่ข้ามสองเพลง', () => {
     let m = run(withQueue('t1', 't2', 't3'), { t: 'music.play' }, any, 0);
     const t = 200_000;
     m = run(m, { t: 'music.ended', trackId: 't1' }, any, t);
@@ -142,12 +142,12 @@ describe('music: state', () => {
     expect(run(m, { t: 'music.ended', trackId: 't1', error: true }, any, 2000).queue[0]!.id).toBe('t2');
   });
 
-  it('เพลงสุดท้ายจบ → หยุด', () => {
+  it('เพลงสุดท้ายจบ  หยุด', () => {
     const m = run(run(withQueue('t1'), { t: 'music.play' }, any, 0), { t: 'music.next' }, any, 10_000);
     expect(m).toEqual(emptyMusic());
   });
 
-  it('สิทธิ์: musicControl=host → คนอื่นเล่น/ข้ามไม่ได้ แต่ลบเพลงตัวเองได้', () => {
+  it('สิทธิ์: musicControl=host  คนอื่นเล่น/ข้ามไม่ได้ แต่ลบเพลงตัวเองได้', () => {
     const guest = { userId: 'b', canControl: false };
     const m: MusicState = { ...emptyMusic(), queue: [track('t1', 'a'), track('t2', 'b')] };
     expect(applyMusic(m, { t: 'music.play' }, guest, 0)).toEqual({ ok: false, reason: 'not-allowed' });

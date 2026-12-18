@@ -26,17 +26,17 @@ const STATUS: Record<GameStage, [string, string]> = {
   solved: ['open', 'UNLOCKED'],
 };
 
-/** หน้าเกมปริศนา: เลือกเกม → ช่วยกันไข → ปลดล็อก (ทุกคนเห็นพร้อมกัน) */
+/** หน้าเกมปริศนา: เลือกเกม  ช่วยกันไข  ปลดล็อก (ทุกคนเห็นพร้อมกัน) */
 export default function GameOverlay() {
   const game = useRoomStore((s) => s.game!);
   const [min, setMin] = useState(false);
   const meta = metaOf(game.puzzle?.kind);
   const [statusCls, statusText] = STATUS[game.stage];
 
-  // เกมเปลี่ยนรอบ/เปลี่ยนขั้น → เปิดหน้าเกมให้ทุกคนเห็น
+  // เกมเปลี่ยนรอบ/เปลี่ยนขั้น  เปิดหน้าเกมให้ทุกคนเห็น
   useEffect(() => setMin(false), [game.stage, game.round]);
 
-  // ปลดล็อกสำเร็จ → confetti (เฉพาะตอนเห็นการเปลี่ยนจริง ไม่ยิงซ้ำตอนเข้าห้องทีหลัง)
+  // ปลดล็อกสำเร็จ  confetti (เฉพาะตอนเห็นการเปลี่ยนจริง ไม่ยิงซ้ำตอนเข้าห้องทีหลัง)
   const prevStage = useRef(game.stage);
   useEffect(() => {
     if (prevStage.current === 'playing' && game.stage === 'solved') {
@@ -104,7 +104,7 @@ function Lobby({ game }: { game: GameView }) {
     <div className="game-body">
       <p className="game-intro">
         โหวตปริศนาที่อยากเล่น
-        {isHost ? ' — คุณเริ่มเกมไหนก็ได้ทันที ไม่ต้องรอโหวตครบ' : ' แล้วรอหัวหน้าห้องเริ่มเกม'}
+        {isHost ? '  คุณเริ่มเกมไหนก็ได้ทันที ไม่ต้องรอโหวตครบ' : ' แล้วรอหัวหน้าห้องเริ่มเกม'}
       </p>
       <div className="puzzle-cards">
         {PUZZLES.map((p, idx) => {
@@ -242,7 +242,7 @@ function Solved({ game, elapsed }: { game: GameView; elapsed: number }) {
           UNLOCKED
         </span>
         <span>
-          ทีมไขได้ใน <b className="g-mono">{clock(elapsed)}</b> · กด <b className="g-mono">{game.moves}</b> ครั้ง · คำใบ้{' '}
+          ทีมไขได้ใน <b className="g-mono">{clock(elapsed)}</b>  กด <b className="g-mono">{game.moves}</b> ครั้ง  คำใบ้{' '}
           <b className="g-mono">{game.hints}</b>
         </span>
       </div>
@@ -320,7 +320,7 @@ function TeamChat() {
           {lines.map((l) => (
             <div key={l.id} className="team-line">
               <span className="g-mono muted">{hhmm(l.at)}</span>
-              <b style={{ color: users[l.by]?.color }}>{users[l.by]?.name ?? '?'}</b>
+              <b style={{ color: `color-mix(in srgb, ${users[l.by]?.color ?? '#000'} 70%, #000)` }}>{users[l.by]?.name ?? '?'}</b>
               <span>{l.text}</span>
             </div>
           ))}

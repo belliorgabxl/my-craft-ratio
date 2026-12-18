@@ -1,4 +1,4 @@
-/** รายการสติ๊กเกอร์ — ชื่อ = ชื่อโฟลเดอร์ใน microsoft/fluentui-emoji (MIT) */
+/** รายการสติ๊กเกอร์  ชื่อ = ชื่อโฟลเดอร์ใน microsoft/fluentui-emoji (MIT) */
 export interface PackDef {
   id: string;
   name: string;

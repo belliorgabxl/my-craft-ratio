@@ -8,11 +8,11 @@ describe('computeClockOffset', () => {
   it('ใช้ sample ที่ RTT ต่ำสุด', () => {
     const r = computeClockOffset([
       { t0: 0, t1: 200, serverNow: 1100 }, // rtt 200
-      { t0: 1000, t1: 1040, serverNow: 2020 }, // rtt 40 → offset = 2020 - 1020 = 1000
+      { t0: 1000, t1: 1040, serverNow: 2020 }, // rtt 40  offset = 2020 - 1020 = 1000
     ]);
     expect(r).toEqual({ offset: 1000, rtt: 40 });
   });
-  it('ไม่มี sample → 0', () => expect(computeClockOffset([]).offset).toBe(0));
+  it('ไม่มี sample  0', () => expect(computeClockOffset([]).offset).toBe(0));
 });
 
 describe('suggestTheme', () => {
@@ -22,7 +22,7 @@ describe('suggestTheme', () => {
     ['2027-01-20', 'everyday'],
     ['2027-04-13', 'songkran'],
     ['2027-07-01', 'everyday'],
-  ])('%s → %s', (d, theme) => expect(suggestTheme(new Date(`${d}T12:00:00`))).toBe(theme));
+  ])('%s  %s', (d, theme) => expect(suggestTheme(new Date(`${d}T12:00:00`))).toBe(theme));
 });
 
 describe('randomId', () => {

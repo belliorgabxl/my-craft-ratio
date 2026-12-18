@@ -4,7 +4,7 @@ import { useRoom } from '../room/RoomProvider.tsx';
 
 const COLS = 'ABCDEFGH';
 
-/** แผงไฟ: กดแล้วไฟดวงนั้นและ 4 ดวงรอบๆ สลับ — ทำให้ติดครบทุกดวง */
+/** แผงไฟ: กดแล้วไฟดวงนั้นและ 4 ดวงรอบๆ สลับ  ทำให้ติดครบทุกดวง */
 export function LightsPuzzle({ p, playing }: { p: LightsPublic; playing: boolean }) {
   const api = useRoom();
   const lit = p.on.filter(Boolean).length;
@@ -57,7 +57,7 @@ export function LightsPuzzle({ p, playing }: { p: LightsPublic; playing: boolean
       </div>
       <p className="g-help">
         กดดวงไหน ดวงนั้นกับดวงบน ล่าง ซ้าย ขวา จะสลับติด/ดับ กดซ้ำดวงเดิมเพื่อย้อนกลับ
-        {p.hint !== null && ' · ดวงที่มีกรอบกระพริบคือคำใบ้'}
+        {p.hint !== null && '  ดวงที่มีกรอบกระพริบคือคำใบ้'}
       </p>
     </div>
   );

@@ -9,7 +9,7 @@ import { PACKS } from './packs.ts';
 const OUT = join(import.meta.dirname, '../../apps/web/public/stickers');
 const RAW = 'https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets';
 
-/** ชื่อไฟล์ใน repo ไม่สม่ำเสมอ — ลองหลายแบบ */
+/** ชื่อไฟล์ใน repo ไม่สม่ำเสมอ  ลองหลายแบบ */
 const fileSlugs = (name: string) => {
   const lower = name.toLowerCase();
   return [
@@ -36,7 +36,7 @@ async function fetchSvg(name: string): Promise<string | null> {
 
 const exists = (p: string) => stat(p).then(() => true, () => false);
 
-const manifest = { credit: 'Microsoft Fluent Emoji (MIT) — https://github.com/microsoft/fluentui-emoji', packs: [] as unknown[] };
+const manifest = { credit: 'Microsoft Fluent Emoji (MIT)  https://github.com/microsoft/fluentui-emoji', packs: [] as unknown[] };
 const missing: string[] = [];
 
 for (const pack of PACKS) {

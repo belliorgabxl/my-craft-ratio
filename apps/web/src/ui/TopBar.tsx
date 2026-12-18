@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link2 } from 'lucide-react';
 import type { Phase, UserView } from '@retro/shared';
 import { selectIsHost, useRoomStore } from '../room/store.ts';
 import { ExportDialog } from './ExportDialog.tsx';
@@ -52,7 +53,7 @@ export function TopBar(props: { onEditProfile: () => void }) {
             {online.length > MAX_FACES && <span className="face more">+{online.length - MAX_FACES}</span>}
           </button>
           <button className="btn primary" onClick={() => toggle('invite')}>
-            🔗 Invite
+            <Link2 size={17} strokeWidth={2.25} aria-hidden /> Invite
           </button>
         </div>
       </header>
