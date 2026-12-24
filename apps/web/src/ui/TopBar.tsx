@@ -37,13 +37,13 @@ export function TopBar() {
           <span className="room-title">{room.title}</span>
           <span className={`phase-pill phase-${room.phase}`}>● {PHASE_LABEL[room.phase]}</span>
           {isHost && <span className="host-badge">● Host</span>}
-          {!isHost && room.phase === 'writing' && <span className="muted small note-count">📝 {noteCount} ใบ</span>}
+          {/* {!isHost && room.phase === 'writing' && <span className="muted small note-count">📝 {noteCount} ใบ</span>} */}
         </div>
         <div className="topbar-right">
           <TimerRing />
           {room.phase !== 'writing' && (
             <button className="btn" onClick={() => setExporting(true)} data-testid="export-btn">
-              📤 Export
+              Export Retro
             </button>
           )}
           <button className="faces" onClick={() => persistPref('membersOpen', !ui().membersOpen)} title="แสดง/ซ่อนรายชื่อคนในห้อง">

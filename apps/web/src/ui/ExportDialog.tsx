@@ -14,7 +14,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="card modal wide" onClick={(e) => e.stopPropagation()}>
-        <h2>📤 Export สรุปรีโทร</h2>
+        <h2>Export Retro Summary</h2>
         <textarea className="export-md" readOnly value={md} />
         <div className="row end">
           <button className="btn" onClick={onClose}>

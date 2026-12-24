@@ -80,37 +80,37 @@ export function HostPanel() {
             <LockOpen size={16} strokeWidth={2.25} aria-hidden /> Unlock
           </button>
           <button className="btn primary" onClick={() => host({ t: 'host.phase', phase: 'voting' })} data-testid="start-voting">
-            🗳️ เริ่มโหวต
+            Start vote
           </button>
         </div>
       )}
       {room.phase === 'voting' && (
         <div className="hp-row">
           <button className="btn" onClick={() => host({ t: 'host.phase', phase: 'revealed' })}>
-            ← ปิดโหวต
+            Close vote
           </button>
           <button className="btn" onClick={() => host({ t: 'host.sort' })}>
-            ↕️ Sort by votes
+            Sort by votes
           </button>
           <button className="btn primary" onClick={() => host({ t: 'host.phase', phase: 'done' })}>
-            ✅ Finish
+            Finish
           </button>
         </div>
       )}
       {room.phase === 'done' && (
         <div className="hp-row">
           <button className="btn" onClick={() => host({ t: 'host.phase', phase: 'voting' })}>
-            ← เปิดโหวตต่อ
+            Continue vote
           </button>
           <button className="btn" onClick={() => host({ t: 'host.sort' })}>
-            ↕️ Sort by votes
+            Sort by votes
           </button>
         </div>
       )}
 
       <div className="hp-section">
         <div className="hp-label">
-          🧩 เกมปริศนา
+          Puzzle Game
           {game ? `  ${game.stage === 'lobby' ? 'กำลังโหวตเลือกเกม' : game.stage === 'playing' ? 'กำลังเล่น' : 'ปลดล็อกแล้ว'}` : '  ช่วยกันไขหลัง retro'}
         </div>
         <div className="hp-row">
@@ -118,11 +118,11 @@ export function HostPanel() {
             <>
               {game.stage !== 'lobby' && (
                 <button className="btn small" onClick={() => host({ t: 'host.game', op: 'open' })}>
-                  🔁 เลือกเกมใหม่
+                  Select new games
                 </button>
               )}
               <button className="btn small" onClick={() => host({ t: 'host.game', op: 'close' })} data-testid="hp-game-close">
-                ✕ ปิดเกม
+                Close game
               </button>
             </>
           ) : (
@@ -136,7 +136,7 @@ export function HostPanel() {
       {room.phase !== 'writing' && (
         <div className="hp-section" onPointerEnter={prefetchPicker}>
           <div className="hp-label">
-            🎲 สุ่มคนพูด  พูดแล้ว {spoken.length} / {eligible.length} คน
+            Radom talk  พูดแล้ว {spoken.length} / {eligible.length} คน
           </div>
           <div className="hp-row">
             <select value={picker} onChange={(e) => setPicker(e.target.value as PickerStyle)}>
@@ -186,7 +186,7 @@ export function HostPanel() {
       </div>
 
       <button className="btn wide-btn" onClick={() => host({ t: 'host.summon', ...viewCenter() })} title="ดึงจอทุกคนมาที่จุดที่คุณมองอยู่">
-        📍 Summon ทุกคนมาที่นี่
+        Summon Everyone.
       </button>
 
       {settings && <SettingsDialog onClose={() => setSettings(false)} />}

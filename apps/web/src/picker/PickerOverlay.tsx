@@ -249,7 +249,7 @@ function SpeakerFocus({ pick, winner }: { pick: PickState; winner: PickPerson })
           </button>
         </div>
       ) : (
-        <div className="muted small">ส่ง reaction ได้ตลอด  กด 1–6</div>
+        <div className="muted small">ส่ง reaction ลองกด 1–6</div>
       )}
     </div>
   );
