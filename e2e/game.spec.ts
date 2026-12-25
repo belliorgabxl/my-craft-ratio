@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { skipAd } from './skipAd.ts';
 
 async function join(ctx: BrowserContext, url: string, name: string): Promise<Page> {
   const page = await ctx.newPage();
@@ -32,6 +33,7 @@ test('เกมปริศนา: host เปิดเกม  โหวต  เ
   const { roomId, hostKey } = await res.json();
   const contexts = await Promise.all([0, 1].map(() => browser.newContext()));
   for (const c of contexts) await c.addInitScript(() => localStorage.setItem('retro:lite', '"on"'));
+  for (const c of contexts) await skipAd(c);
   const host = await join(contexts[0]!, `/r/${roomId}?k=${hostKey}`, 'Host');
   const a = await join(contexts[1]!, `/r/${roomId}`, 'A');
 

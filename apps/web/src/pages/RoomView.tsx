@@ -12,6 +12,7 @@ import { PickerHost } from '../picker/PickerHost.tsx';
 import { useRoom } from '../room/RoomProvider.tsx';
 import { selectIsHost, useRoomStore } from '../room/store.ts';
 import { selectLite, startFpsMonitor, toast, useUi } from '../room/ui.ts';
+import { AdPopup } from '../ui/AdPopup.tsx';
 import { ChatInput } from '../ui/ChatInput.tsx';
 import { ErrorBoundary } from '../ui/ErrorBoundary.tsx';
 import { HostPanel } from '../ui/HostPanel.tsx';
@@ -117,6 +118,7 @@ export function RoomView(props: { identity: Identity; onIdentityChange: (i: Iden
         </>
       )}
       <Toasts />
+      <AdPopup ready={ready && !picking && !gaming} />
       {status !== 'open' && <div className="conn-banner">{status === 'connecting' ? 'กำลังเชื่อมต่อ…' : 'กำลังเชื่อมต่อใหม่…'}</div>}
       {editingProfile && (
         <div className="modal-backdrop" onClick={() => setEditingProfile(false)}>

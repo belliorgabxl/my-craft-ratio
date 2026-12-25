@@ -1,4 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { skipAd } from './skipAd.ts';
 
 const SECRET = 'ความลับสุดยอดของ host 🤫';
 
@@ -19,6 +20,7 @@ test('host + 2 participants: private  reveal  lock  vote  picker', async ({ brow
   const { roomId, hostKey } = await res.json();
   const contexts = await Promise.all([0, 1, 2].map(() => browser.newContext()));
   for (const c of contexts) await c.addInitScript(() => localStorage.setItem('retro:lite', '"on"'));
+  for (const c of contexts) await skipAd(c);
   const host = await join(contexts[0]!, `/r/${roomId}?k=${hostKey}`, 'Host');
   const a = await join(contexts[1]!, `/r/${roomId}`, 'A');
   const b = await join(contexts[2]!, `/r/${roomId}`, 'B');

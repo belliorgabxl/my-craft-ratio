@@ -1048,3 +1048,36 @@ kbd { background: var(--soft); border: 1px solid var(--line); border-bottom-widt
   background: linear-gradient(100deg, #c4b5fd 0%, #f472b6 55%, #fdba74 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.45));
 }
+
+/* ---------- โฆษณาหลังเข้าห้อง (AdPopup) ---------- */
+.ad {
+  width: min(520px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; overflow: auto;
+  border-radius: 16px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32); outline: none;
+  animation: ad-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ad::backdrop { background: rgba(20, 16, 12, 0.6); animation: fade-in 0.2s ease; }
+@keyframes ad-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+.ad-media { position: relative; background: var(--soft); }
+.ad-media a { display: block; }
+.ad-media img { display: block; width: 100%; height: auto; max-height: 56dvh; object-fit: contain; }
+.ad-close {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  border: 0; border-radius: 50%; background: rgba(20, 16, 12, 0.72); color: #fff; cursor: pointer; transition: background 0.15s ease;
+}
+.ad-close:hover { background: #14100c; }
+.ad-info { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 18px 20px; }
+.ad-copy { min-width: 0; }
+.ad-tag { display: inline-block; margin-bottom: 6px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; color: var(--muted); }
+.ad-copy h2 { margin: 0; }
+.ad-copy p { margin: 4px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.ad-cta { flex: none; padding: 10px 20px; text-decoration: none; }
+.ad-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; border-top: 1px solid var(--line); }
+.ad-foot label { display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.ad-foot input { width: 18px; height: 18px; margin: 0; accent-color: var(--btn-bg); cursor: pointer; }
+.ad :is(a, button, input):focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+.ad-close:focus-visible { outline-color: #fff; outline-offset: -5px; }
+@media (max-width: 480px) {
+  .ad-info { flex-direction: column; align-items: stretch; }
+}
+.room.lite .ad, .room.lite .ad::backdrop { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ad, .ad::backdrop { animation: none; } }

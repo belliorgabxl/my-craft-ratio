@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="'IBM Plex Sans Thai','Noto Sans Thai',Thonburi,'Leelawadee UI',sans-serif">
+  <rect width="1200" height="800" fill="#ffe3cf"/>
+  <circle cx="960" cy="190" r="96" fill="#ffc48f"/>
+  <path d="M0 610C200 560 380 590 600 575S1010 540 1200 590V800H0Z" fill="#f4b48a"/>
+  <rect y="690" width="1200" height="110" fill="#5a3527"/>
+  <!-- ตัวร้าน -->
+  <rect x="270" y="290" width="660" height="400" fill="#fff8f0"/>
+  <rect x="250" y="190" width="700" height="100" rx="10" fill="#5a3527"/>
+  <text x="600" y="257" text-anchor="middle" font-size="50" font-weight="700" fill="#fff3e4">ร้านตัวอย่าง</text>
+  <!-- กันสาด -->
+  <g>
+    <path d="M250 290h100v70a50 50 0 0 1-100 0ZM450 290h100v70a50 50 0 0 1-100 0ZM650 290h100v70a50 50 0 0 1-100 0ZM850 290h100v70a50 50 0 0 1-100 0Z" fill="#d9480f"/>
+    <path d="M350 290h100v70a50 50 0 0 1-100 0ZM550 290h100v70a50 50 0 0 1-100 0ZM750 290h100v70a50 50 0 0 1-100 0Z" fill="#fff"/>
+  </g>
+  <!-- หน้าต่าง + ของบนเคาน์เตอร์ -->
+  <rect x="320" y="440" width="350" height="170" rx="8" fill="#ffd9a8"/>
+  <rect x="305" y="605" width="380" height="20" rx="6" fill="#8a5238"/>
+  <g fill="#fff">
+    <path d="M365 540h70v35a30 30 0 0 1-30 30h-10a30 30 0 0 1-30-30Z"/>
+    <path d="M435 550h10a16 16 0 0 1 0 34h-12" fill="none" stroke="#fff" stroke-width="9"/>
+  </g>
+  <path d="M385 525c-10-14 10-22 0-38M412 525c-10-14 10-22 0-38" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M500 605l12-60h76l12 60Z" fill="#d9480f"/>
+  <path d="M506 545a44 38 0 0 1 88 0Z" fill="#fff3e4"/>
+  <circle cx="550" cy="502" r="11" fill="#c92a2a"/>
+  <!-- ประตู -->
+  <rect x="730" y="440" width="140" height="250" rx="8" fill="#8a5238"/>
+  <rect x="752" y="464" width="96" height="120" rx="6" fill="#ffd9a8"/>
+  <circle cx="848" cy="612" r="8" fill="#ffd166"/>
+  <!-- ต้นไม้ -->
+  <g><rect x="180" y="630" width="60" height="60" rx="8" fill="#d9480f"/><path d="M210 632c-60-30-50-100-20-120 10 30 20 60 20 120Zm0 0c60-30 50-100 20-120-10 30-20 60-20 120Z" fill="#4f7a4a"/></g>
+  <text x="600" y="758" text-anchor="middle" font-size="30" fill="#ffd9a8">ภาพตัวอย่าง (mock) รอเปลี่ยนเป็นรูปร้านจริง</text>
+</svg>
