@@ -46,5 +46,13 @@ describe('ClientMessageSchema', () => {
     expect(ClientMessageSchema.safeParse({ t: 'c', x: 1.5, y: 0 }).success).toBe(false);
     expect(ClientMessageSchema.safeParse({ t: 'c', x: 1e9, y: 0 }).success).toBe(false);
   });
+  it('สีโน๊ตชุดเก่าถูกแปลงเป็นสีสดชุดใหม่ สีนอก palette ถูกปฏิเสธ', () => {
+    const msg = { t: 'note.color', cid: 'c1', id: 'note00001' };
+    const old = ClientMessageSchema.safeParse({ ...msg, color: '#FFF3B0' });
+    expect(old.success && old.data.t === 'note.color' && old.data.color).toBe('#FFD43B');
+    const cur = ClientMessageSchema.safeParse({ ...msg, color: '#7DE2C9' });
+    expect(cur.success && cur.data.t === 'note.color' && cur.data.color).toBe('#7DE2C9');
+    expect(ClientMessageSchema.safeParse({ ...msg, color: '#123456' }).success).toBe(false);
+  });
   it('ปฏิเสธ type ที่ไม่รู้จัก', () => expect(ClientMessageSchema.safeParse({ t: 'nope' }).success).toBe(false));
 });

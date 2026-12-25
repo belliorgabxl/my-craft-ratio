@@ -25,7 +25,7 @@ import {
   USER_SECRET_LENGTH,
 } from './config.ts';
 import type { ClientMessage, CreateRoomRequest } from './types.ts';
-import { ALL_NOTE_COLORS, AVATARS, REACTIONS, USER_COLORS } from './palette.ts';
+import { ALL_NOTE_COLORS, AVATARS, REACTIONS, USER_COLORS, normalizeNoteColor } from './palette.ts';
 import { ELEMENT_COLORS } from './elements.ts';
 import { PUZZLE_IDS } from './games.ts';
 import { TEMPLATE_IDS } from './templates.ts';
@@ -61,6 +61,8 @@ const elementExtra = {
   color: elementColor.optional(),
   img: z.object({ id: token(IMAGE_ID_LENGTH), w: imageDim, h: imageDim }).optional(),
 };
+/** สีโน๊ต: สีชุดเก่าถูกแปลงเป็นชุดใหม่ก่อนเข้า reducer */
+const noteColor = z.enum(ALL_NOTE_COLORS).transform(normalizeNoteColor);
 const trackId = z.string().regex(/^[A-Za-z0-9_-]{8,24}$/);
 
 export const ClientMessageSchema = z.discriminatedUnion('t', [
@@ -77,10 +79,10 @@ export const ClientMessageSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('mood'), mood: z.enum(['sunny', 'cloudy', 'rainy', 'stormy']) }),
 
   // board (persistent)
-  z.object({ t: z.literal('note.create'), cid, id: entityId, x: coord, y: coord, color: z.enum(ALL_NOTE_COLORS) }),
+  z.object({ t: z.literal('note.create'), cid, id: entityId, x: coord, y: coord, color: noteColor }),
   z.object({ t: z.literal('note.move'), cid, id: entityId, x: coord, y: coord }),
   z.object({ t: z.literal('note.text'), cid, id: entityId, text: z.string().max(NOTE_TEXT_MAX) }),
-  z.object({ t: z.literal('note.color'), cid, id: entityId, color: z.enum(ALL_NOTE_COLORS) }),
+  z.object({ t: z.literal('note.color'), cid, id: entityId, color: noteColor }),
   z.object({ t: z.literal('note.visibility'), cid, id: entityId, visibility }),
   z.object({ t: z.literal('note.delete'), cid, id: entityId }),
   z.object({ t: z.literal('sticker.add'), cid, id: entityId, key: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/).max(64), ...stickerXform, ...elementExtra }),

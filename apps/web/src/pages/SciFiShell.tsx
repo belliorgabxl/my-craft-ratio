@@ -2,12 +2,12 @@ import { useRef, type ReactNode } from 'react';
 
 /** โน๊ตที่ลอยหมุนเป็นวงแหวน 3D ในหน้าแรก / หน้าเข้าห้อง (ตกแต่งล้วน) */
 const RING_NOTES = [
-  { text: 'อยากได้ PM ว้อย', color: '#CDEBFF' },
-  { text: 'ขับเคลื่อนด้วยเงิน', color: '#FFD6E0' },
-  { text: 'ประชุมน้อยๆ', color: '#D7F9D0' },
-  { text: 'เดี๋ยวพี่ assign card ให้', color: '#FFF3B0' },
-  { text: 'Motor is coming.', color: '#E5D9FF' },
-  { text: 'บูดเลยครับ', color: '#FFE2C2' },
+  { text: 'อยากได้ PM ว้อย', color: '#A6BFF7' },
+  { text: 'ขับเคลื่อนด้วยเงิน', color: '#FFB0CB' },
+  { text: 'ประชุมน้อยๆ', color: '#C9EE7C' },
+  { text: 'เดี๋ยวพี่ assign card ให้', color: '#FFD43B' },
+  { text: 'Motor is coming.', color: '#C7B2F7' },
+  { text: 'บูดเลยครับ', color: '#FF9F7A' },
 ];
 
 /**

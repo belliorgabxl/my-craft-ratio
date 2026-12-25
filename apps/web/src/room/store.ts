@@ -1,5 +1,11 @@
 import { create } from 'zustand';
-import type { FatalCode, GameView, NoteView, Progress, RoomView, ServerMessage, StickerView, UserView } from '@retro/shared';
+import { normalizeNoteColor, type FatalCode, type GameView, type NoteView, type Progress, type RoomView, type ServerMessage, type StickerView, type UserView } from '@retro/shared';
+
+/** โน๊ตในห้องเก่ายังเก็บสีพาสเทลชุดเดิม  แปลงเป็นสีสดชุดใหม่ตอนรับเข้า store */
+const withColor = (n: NoteView): NoteView => {
+  const color = normalizeNoteColor(n.color);
+  return color === n.color ? n : { ...n, color };
+};
 
 export type ConnStatus = 'connecting' | 'open' | 'reconnecting' | 'fatal';
 
@@ -72,7 +78,7 @@ function upsertNotes(s: RoomState, list: NoteView[]): Partial<RoomState> {
   const notes = { ...s.notes };
   let remoteDrag = s.remoteDrag;
   for (const n of list) {
-    notes[n.id] = n;
+    notes[n.id] = withColor(n);
     remoteDrag = without(remoteDrag, n.id);
   }
   return { notes, remoteDrag };
@@ -89,7 +95,7 @@ export function applyServerMessage(msg: ServerMessage): void {
         you: msg.you,
         room: msg.room,
         users: Object.fromEntries(msg.users.map((u) => [u.id, u])),
-        notes: Object.fromEntries(msg.notes.map((n) => [n.id, n])),
+        notes: Object.fromEntries(msg.notes.map((n) => [n.id, withColor(n)])),
         stickers: Object.fromEntries(msg.stickers.map((s) => [s.id, s])),
         progress: msg.progress,
         game: msg.game,

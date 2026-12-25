@@ -9,7 +9,7 @@ import { Bot, createRoom, makeIdentity, sleep } from './lib.ts';
 
 const ok = (s: string) => console.log(`  ✅ ${s}`);
 const SECRET = 'ความลับของ A ห้ามรั่ว 🤫';
-const COLOR = '#FFF6E0';
+const COLOR = '#FFE3A3';
 const id = (p: string) => `${p}${Math.random().toString(36).slice(2, 10)}`.padEnd(10, 'x');
 
 const { roomId, hostKey } = await createRoom('Smoke board');

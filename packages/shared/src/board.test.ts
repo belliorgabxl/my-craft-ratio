@@ -13,7 +13,7 @@ const ctx = (userId: string, phase: Phase, isHost = false, extra: Partial<ActorC
   userId, isHost, phase, everRevealed: false, settings, ...extra,
 });
 const fresh = (): BoardState => ({ notes: new Map(), stickers: new Map(), nextZ: 1 });
-const COLOR = '#FFF3B0';
+const COLOR = '#FFD43B';
 
 function withNote(author = 'alice', text = 'ความลับ'): BoardState {
   const s = fresh();
